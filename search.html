@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
   <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang521_main.css">
   <style>
     /* 搜索页私有样式: 头部 logo / 搜索历史卡片 / 历史标签 chips / 结果标题 */
@@ -90,11 +92,11 @@
     <header class="zhang521_header zhang521_header--sticky">
       <img class="zhang521_logo" src="images/logo.svg" alt="微博 logo">
       <div class="zhang521_search-bar">
-        <i class="ri-search-line"></i>
+        <i class="iconfont icon-sousuo"></i>
         <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
         <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
       </div>
-      <a class="zhang521_header__side" href="profile.html" aria-label="个人中心"><i class="ri-user-line"></i></a>
+      <a class="zhang521_header__side" href="profile.html" aria-label="个人中心"><i class="iconfont icon-my"></i></a>
     </header>
 
     <main class="zhang521_main">
@@ -119,7 +121,7 @@
           <p id="zhang521_result-empty-msg">没有找到相关微博</p>
         </div>
         <div class="zhang521_pagination" id="zhang521_result-pager">
-          <button type="button" class="zhang521_page-btn" id="zhang521_result-prev"><i class="ri-arrow-left-line"></i> 上一页</button>
+          <button type="button" class="zhang521_page-btn" id="zhang521_result-prev"><i class="iconfont icon-fanhui"></i> 上一页</button>
           <span class="zhang521_page-info" id="zhang521_result-info">第 1 / 1 页</span>
           <button type="button" class="zhang521_page-btn" id="zhang521_result-next">下一页 <i class="ri-arrow-right-line"></i></button>
         </div>
@@ -135,19 +137,19 @@
     <!-- 底部 Tab 栏: 当前页「搜索」高亮 -->
     <nav class="zhang521_tabbar" aria-label="底部导航">
       <a class="zhang521_tabbar__item" href="index.html">
-        <i class="ri-home-line"></i><span>首页</span>
+        <i class="iconfont icon-shouye"></i><span>首页</span>
       </a>
       <a class="zhang521_tabbar__item" href="list.html">
-        <i class="ri-price-tag-3-line"></i><span>话题</span>
+        <i class="iconfont icon-faxian"></i><span>话题</span>
       </a>
       <a class="zhang521_tabbar__item zhang521_tabbar__item--active" href="search.html">
-        <i class="ri-search-line"></i><span>搜索</span>
+        <i class="iconfont icon-sousuo"></i><span>搜索</span>
       </a>
       <a class="zhang521_tabbar__item" href="ai_create.html">
-        <i class="ri-edit-circle-line"></i><span>发布</span>
+        <i class="iconfont icon-bianji"></i><span>发布</span>
       </a>
       <a class="zhang521_tabbar__item" href="profile.html">
-        <i class="ri-user-line"></i><span>我的</span>
+        <i class="iconfont icon-my"></i><span>我的</span>
       </a>
     </nav>
   </div>

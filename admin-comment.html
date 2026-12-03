@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="css/lib/animate.min.css">
   <!-- 本地图标字体: remixicon -->
   <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
   <!-- 项目公共样式(含 .zhang521_admin_* 后台管理样式区) -->
   <link rel="stylesheet" href="css/zhang521_main.css">
   <style>
@@ -82,26 +84,26 @@
     <header class="zhang521_admin-header">
       <h1 class="zhang521_admin-header__title">微博移动端后台管理系统</h1>
       <div class="zhang521_admin-header__side">
-        <i class="ri-user-line"></i>
+        <i class="iconfont icon-my"></i>
         <span id="zhang521_admin_name">管理员</span>
       </div>
     </header>
 
     <nav class="zhang521_admin-nav" aria-label="后台导航">
       <a class="zhang521_admin-nav__item" href="admin-dashboard.html">
-        <i class="ri-line-chart-line"></i> 仪表盘
+        <i class="iconfont icon-tuijian"></i> 仪表盘
       </a>
       <a class="zhang521_admin-nav__item" href="admin-weibo.html">
-        <i class="ri-edit-circle-line"></i> 微博管理
+        <i class="iconfont icon-bianji"></i> 微博管理
       </a>
       <a class="zhang521_admin-nav__item" href="admin-user.html">
-        <i class="ri-user-line"></i> 用户管理
+        <i class="iconfont icon-my"></i> 用户管理
       </a>
       <a class="zhang521_admin-nav__item zhang521_admin-nav__item--active" href="admin-comment.html">
-        <i class="ri-chat-3-line"></i> 评论管理
+        <i class="iconfont icon-xinxi"></i> 评论管理
       </a>
       <a class="zhang521_admin-nav__item" id="zhang521_logout_btn" href="javascript:void(0);">
-        <i class="ri-logout-box-line"></i> 退出登录
+        <i class="iconfont icon-fanhui"></i> 退出登录
       </a>
     </nav>
 
@@ -121,7 +123,7 @@
             <input class="zhang521_input" type="number" id="zhang521_comment_wid"
                    placeholder="按所属微博 id 过滤" min="1" style="max-width:150px">
             <button class="zhang521_btn zhang521_btn--primary zhang521_btn--small" id="zhang521_comment_search_btn" type="button">
-              <i class="ri-search-line"></i> 搜索
+              <i class="iconfont icon-sousuo"></i> 搜索
             </button>
           </div>
 

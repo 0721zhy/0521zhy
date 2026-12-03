@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="css/lib/animate.min.css">
   <!-- 本地图标字体: remixicon -->
   <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
   <!-- 项目公共样式(含 .zhang521_admin_* 后台管理样式区) -->
   <link rel="stylesheet" href="css/zhang521_main.css">
 </head>
@@ -26,7 +28,7 @@
     <header class="zhang521_admin-header">
       <h1 class="zhang521_admin-header__title">微博移动端后台管理系统</h1>
       <div class="zhang521_admin-header__side">
-        <i class="ri-user-line"></i>
+        <i class="iconfont icon-my"></i>
         <span id="zhang521_admin_name">管理员</span>
       </div>
     </header>
@@ -34,19 +36,19 @@
     <!-- 横向导航: 当前页高亮, 末项为退出登录 -->
     <nav class="zhang521_admin-nav" aria-label="后台导航">
       <a class="zhang521_admin-nav__item zhang521_admin-nav__item--active" href="admin-dashboard.html">
-        <i class="ri-line-chart-line"></i> 仪表盘
+        <i class="iconfont icon-tuijian"></i> 仪表盘
       </a>
       <a class="zhang521_admin-nav__item" href="admin-weibo.html">
-        <i class="ri-edit-circle-line"></i> 微博管理
+        <i class="iconfont icon-bianji"></i> 微博管理
       </a>
       <a class="zhang521_admin-nav__item" href="admin-user.html">
-        <i class="ri-user-line"></i> 用户管理
+        <i class="iconfont icon-my"></i> 用户管理
       </a>
       <a class="zhang521_admin-nav__item" href="admin-comment.html">
-        <i class="ri-chat-3-line"></i> 评论管理
+        <i class="iconfont icon-xinxi"></i> 评论管理
       </a>
       <a class="zhang521_admin-nav__item" id="zhang521_logout_btn" href="javascript:void(0);">
-        <i class="ri-logout-box-line"></i> 退出登录
+        <i class="iconfont icon-fanhui"></i> 退出登录
       </a>
     </nav>
 
@@ -59,15 +61,15 @@
           <div class="zhang521_admin-stat-grid">
             <div class="zhang521_admin-stat">
               <div class="zhang521_admin-stat__num" id="zhang521_stat_user">--</div>
-              <div class="zhang521_admin-stat__label"><i class="ri-user-line"></i> 用户总数</div>
+              <div class="zhang521_admin-stat__label"><i class="iconfont icon-my"></i> 用户总数</div>
             </div>
             <div class="zhang521_admin-stat">
               <div class="zhang521_admin-stat__num" id="zhang521_stat_weibo">--</div>
-              <div class="zhang521_admin-stat__label"><i class="ri-edit-circle-line"></i> 微博总数</div>
+              <div class="zhang521_admin-stat__label"><i class="iconfont icon-bianji"></i> 微博总数</div>
             </div>
             <div class="zhang521_admin-stat">
               <div class="zhang521_admin-stat__num" id="zhang521_stat_comment">--</div>
-              <div class="zhang521_admin-stat__label"><i class="ri-chat-3-line"></i> 评论总数</div>
+              <div class="zhang521_admin-stat__label"><i class="iconfont icon-xinxi"></i> 评论总数</div>
             </div>
           </div>
         </section>
