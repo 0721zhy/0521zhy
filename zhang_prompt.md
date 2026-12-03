@@ -36,5 +36,5 @@
 
 > 根据提示词完成内容（上传《全栈提示词(1).docx》：frontend/ 结构、端口 521、MySQL、zhang_ 前缀、RESTful+MVC、统一响应 {code,msg,data}、记录文件与文件头规范）
 
-- AI 产出：目录重构为 `frontend/` + `backend/`；全项目 `zhang521_` → `zhang_`；响应字段 `message` → `msg`；端口 3000 → 521；后端由 SQLite 迁移到 MySQL 并按 MVC 分层重写（config/models/controllers/routes/middlewares）；生成 AGENTS.md、zhang_prompt.md、backend/zhang_interface.md、backend/zhang_database.md。
+- AI 产出：目录重构为 `frontend/` + `backend/`；全项目 `zhang521_` → `zhang_`；响应字段 `message` → `msg`；端口 3000 → 521；后端由 SQLite 迁移到 MySQL 并按 MVC 分层重写（config/models/controllers/routes/middlewares）；生成 agents.md、zhang_prompt.md、backend/zhang_interface.md、backend/zhang_database.md。
 - 人工修改：核对 17 个接口实测结果与数据库行数（13/18/24）。

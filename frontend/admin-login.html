@@ -32,8 +32,11 @@
   <!-- 后台登录: 全屏渐变背景 + 居中卡片(样式见 zhang_main.css 后台管理样式区) -->
   <main class="zhang_admin-login">
     <section class="zhang_admin-login__card animate__animated animate__fadeInUp">
-      <img class="zhang_admin-login__logo" src="images/logo.svg" alt="微博移动端后台管理系统 logo">
-      <h1 class="zhang_admin-login__title">微博移动端后台管理系统</h1>
+      <!-- 页头: 系统标识与标题 -->
+      <header class="zhang_admin-login__head">
+        <img class="zhang_admin-login__logo" src="images/logo.svg" alt="微博移动端后台管理系统 logo">
+        <h1 class="zhang_admin-login__title">微博移动端后台管理系统</h1>
+      </header>
 
       <!-- 登录表单: 前端正则校验通过后才请求接口 -->
       <form id="zhang_login_form" class="zhang_form" novalidate>

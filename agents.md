@@ -1,4 +1,4 @@
-# AGENTS.md
+# agents.md
 
 > 项目：微博移动端的模仿与制作（《高级网页设计 I》三级项目）
 > 本文件为项目开发规范，参与开发的所有 Agent 与开发者必须遵守。
@@ -13,7 +13,7 @@
 - 后端支持所有跨域访问（`Access-Control-Allow-Origin: *`，放行 `Authorization`、`Content-Type`，处理 `OPTIONS` 预检）。
 - 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`。
 - 数据库：MySQL（库名 `zhang_weibo_mobile_db`），通过 `mysql2` 连接池访问。
-- 数据库凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），不得出现在代码或 AGENTS.md 中；`.env` 同时加入 `.gitignore`。
+- 数据库凭据写入 `backend/.env`（变量名：`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），不得出现在代码或 agents.md 中；`.env` 同时加入 `.gitignore`。
 - 根据后端的要求自行建立和修改数据库表，每张表建立后，插入至少 8 条有真实业务意义的测试数据。
 
 ## 命名与注释
