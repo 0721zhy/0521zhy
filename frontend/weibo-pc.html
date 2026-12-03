@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 微博网页版发现页高保真还原页(评分项4 页面相似度)
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发现 - 微博网页版</title>
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* ============================================================
+       微博网页版发现页私有样式(类名统一 zhang_ 前缀)
+       深色主题: 页面 #15181c / 卡片 #22262b / 主色 #ff8200
+       ============================================================ */
+    body.zhang_pc-page {
+      min-width: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+        'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      color: #eaeaea;
+      background-color: #15181c;
+      overflow-x: auto;
+    }
+
+    /* ---------------- 一、顶部横幅(350px 星空地球) ---------------- */
+    .zhang_pc-banner {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      height: 350px;
+      overflow: hidden;
+      background:
+        radial-gradient(1100px 700px at 66% 48%, rgba(105, 187, 242, 0.5) 0%, rgba(41, 124, 186, 0.38) 22%, rgba(11, 45, 78, 0.5) 46%, rgba(4, 10, 18, 0.97) 74%),
+        radial-gradient(700px 420px at 18% 74%, rgba(255, 176, 76, 0.08) 0%, rgba(255, 176, 76, 0) 66%),
+        linear-gradient(150deg, #03060b 0%, #061321 36%, #0a2033 66%, #02050a 100%);
+    }
+
+    /* 星空/城市灯光: 全部由 radial-gradient 光点合成, 不引用任何图片 */
+    .zhang_pc-banner__stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.6px 1.6px at 7% 16%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 13% 44%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.3px 1.3px at 21% 9%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 29% 27%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 38% 5%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1px 1px at 47% 18%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.2px 1.2px at 56% 7%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1px 1px at 67% 21%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.4px 1.4px at 76% 12%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 88% 6%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.2px 1.2px at 95% 24%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 5% 62%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 91% 58%, rgba(255, 255, 255, 0.45), transparent);
+      opacity: 0.85;
+    }
+
+    /* 城市灯光(暖橙光点, 集中在下半部) */
+    .zhang_pc-banner__cities {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(220px 110px at 14% 86%, rgba(255, 178, 70, 0.16), transparent 70%),
+        radial-gradient(180px 90px at 30% 92%, rgba(255, 186, 82, 0.12), transparent 70%),
+        radial-gradient(160px 80px at 70% 95%, rgba(255, 194, 96, 0.1), transparent 70%),
+        radial-gradient(2px 2px at 9% 82%, rgba(255, 196, 96, 0.9), transparent),
+        radial-gradient(1.4px 1.4px at 12% 88%, rgba(255, 210, 130, 0.8), transparent),
+        radial-gradient(1.7px 1.7px at 16% 76%, rgba(255, 188, 80, 0.75), transparent),
+        radial-gradient(1.4px 1.4px at 19% 91%, rgba(255, 220, 150, 0.7), transparent),
+        radial-gradient(1.8px 1.8px at 23% 84%, rgba(255, 190, 88, 0.8), transparent),
+        radial-gradient(1.4px 1.4px at 27% 95%, rgba(255, 206, 120, 0.65), transparent),
+        radial-gradient(1.6px 1.6px at 32% 88%, rgba(255, 176, 70, 0.7), transparent),
+        radial-gradient(1.4px 1.4px at 37% 96%, rgba(255, 214, 140, 0.6), transparent),
+        radial-gradient(1.7px 1.7px at 44% 92%, rgba(255, 198, 100, 0.6), transparent),
+        radial-gradient(1.4px 1.4px at 52% 97%, rgba(255, 222, 160, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 63% 90%, rgba(255, 190, 92, 0.6), transparent),
+        radial-gradient(1.6px 1.6px at 72% 96%, rgba(255, 206, 120, 0.55), transparent),
+        radial-gradient(1.4px 1.4px at 81% 92%, rgba(255, 184, 80, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 4% 20%, rgba(255, 206, 120, 0.8), transparent),
+        radial-gradient(1.2px 1.2px at 7% 31%, rgba(255, 190, 88, 0.7), transparent),
+        radial-gradient(1.4px 1.4px at 10% 16%, rgba(255, 214, 140, 0.75), transparent),
+        radial-gradient(1.2px 1.2px at 5% 44%, rgba(255, 196, 96, 0.65), transparent),
+        radial-gradient(1.4px 1.4px at 13% 35%, rgba(255, 204, 116, 0.7), transparent),
+        radial-gradient(1.2px 1.2px at 8% 58%, rgba(255, 188, 80, 0.6), transparent),
+        radial-gradient(1.4px 1.4px at 18% 49%, rgba(255, 210, 132, 0.6), transparent),
+        radial-gradient(1.2px 1.2px at 22% 62%, rgba(255, 196, 96, 0.55), transparent);
+      opacity: 0.9;
+    }
+
+    /* 大陆/海洋纹理: 大范围柔光斑, 模拟地球表面 */
+    .zhang_pc-banner__globe {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(780px 400px at 62% 66%, rgba(150, 220, 255, 0.42) 0%, rgba(64, 156, 220, 0.4) 28%, rgba(18, 72, 118, 0.4) 52%, rgba(6, 20, 36, 0) 74%),
+        radial-gradient(820px 440px at 64% 104%, rgba(150, 220, 255, 0.55) 0%, rgba(62, 152, 216, 0.48) 26%, rgba(18, 72, 118, 0.5) 50%, rgba(6, 20, 36, 0) 74%),
+        radial-gradient(280px 130px at 46% 60%, rgba(196, 236, 255, 0.16), transparent 72%),
+        radial-gradient(430px 260px at 24% 66%, rgba(214, 170, 110, 0.26), transparent 70%),
+        radial-gradient(360px 220px at 30% 28%, rgba(150, 152, 122, 0.2), transparent 70%),
+        radial-gradient(420px 230px at 80% 62%, rgba(52, 122, 92, 0.22), transparent 70%),
+        radial-gradient(300px 180px at 90% 32%, rgba(126, 156, 186, 0.18), transparent 70%),
+        radial-gradient(240px 56px at 56% 54%, rgba(255, 255, 255, 0.13), transparent 72%),
+        radial-gradient(180px 42px at 36% 42%, rgba(255, 255, 255, 0.08), transparent 72%);
+      filter: blur(12px);
+      opacity: 0.95;
+    }
+
+    /* 上下压暗, 保证标题与搜索框可读 */
+    .zhang_pc-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.5) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 右上角登录/注册按钮 */
+    .zhang_pc-login {
+      position: absolute;
+      top: 12px;
+      right: 40px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 32px;
+      padding: 0 16px;
+      font-size: 13px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffa626 0%, #ff8200 100%);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(255, 130, 0, 0.3);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .zhang_pc-login:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* 横幅内容: logo 与搜索框居中 */
+    .zhang_pc-banner__inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 88px;
+    }
+
+    .zhang_pc-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .zhang_pc-logo__eye {
+      width: 64px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .zhang_pc-logo__text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      color: #ffffff;
+    }
+
+    .zhang_pc-logo__cn {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      line-height: 1.1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .zhang_pc-logo__en {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    /* 搜索框 + 橙色搜索按钮 */
+    .zhang_pc-search {
+      display: flex;
+      align-items: center;
+      width: 740px;
+      height: 54px;
+      margin-top: 44px;
+      background-color: rgba(36, 36, 36, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .zhang_pc-search > i {
+      margin: 0 12px 0 22px;
+      font-size: 22px;
+      color: #c9c9c9;
+    }
+
+    .zhang_pc-search input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      font-size: 16px;
+      color: #f1f1f1;
+    }
+
+    .zhang_pc-search input::placeholder {
+      color: #b3b3b3;
+    }
+
+    .zhang_pc-search button {
+      width: 96px;
+      height: 100%;
+      flex-shrink: 0;
+      font-size: 17px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffa92e 0%, #ff8200 100%);
+      border: 0;
+      cursor: pointer;
+      transition: filter 0.3s ease;
+    }
+
+    .zhang_pc-search button:hover {
+      filter: brightness(1.08);
+    }
+
+    /* ---------------- 二、三栏布局(1180px) ---------------- */
+    .zhang_pc-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      max-width: 1180px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 12px 12px 28px;
+    }
+
+    /* 窄屏(≈1024)时隐藏右栏, 与微博真实页面在 1024 宽度下的表现保持一致 */
+    @media (max-width: 1179px) {
+      .zhang_pc-hot { display: none; }
+      .zhang_pc-side { width: 190px; }
+    }
+
+    /* 左栏: 竖向菜单 */
+    .zhang_pc-side {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 12px 0 18px;
+      background-color: #22262b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .zhang_pc-side__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 22px;
+      font-size: 15px;
+      color: #d2d6db;
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .zhang_pc-side__item i {
+      font-size: 18px;
+      color: #9aa0a8;
+    }
+
+    .zhang_pc-side__item:hover {
+      color: #ff8200;
+      background-color: #282d33;
+    }
+
+    /* 选中态: 橙色文字 + 橙色火焰图标 */
+    .zhang_pc-side__item--active,
+    .zhang_pc-side__item--active i {
+      font-weight: 600;
+      color: #ff8200;
+    }
+
+    .zhang_pc-side__divider {
+      height: 1px;
+      margin: 8px 18px;
+      background-color: #2f343a;
+    }
+
+    .zhang_pc-side__sub {
+      padding: 2px 0;
+    }
+
+    .zhang_pc-side__sub a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 24px;
+      font-size: 15px;
+      color: #c3c8cf;
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .zhang_pc-side__sub a:hover {
+      color: #ff8200;
+      background-color: #282d33;
+    }
+
+    .zhang_pc-side__dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: #c3c8cf;
+    }
+
+    /* 中栏: Tab + 信息流 */
+    .zhang_pc-feed-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zhang_pc-tabs {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 56px;
+      padding-right: 14px;
+      background-color: #22262b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .zhang_pc-tabs__inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding-left: 6px;
+    }
+
+    .zhang_pc-tab {
+      position: relative;
+      height: 100%;
+      padding: 0 25px;
+      font-size: 15px;
+      color: #c7ccd2;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .zhang_pc-tab:hover {
+      color: #ffffff;
+    }
+
+    .zhang_pc-tab--active {
+      font-weight: 600;
+      color: #ff8200;
+    }
+
+    /* Tab 下划线: 由 JS 计算位置, left/width 平滑过渡 */
+    .zhang_pc-tabs__ink {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: #ff8200;
+      border-radius: 3px 3px 0 0;
+      transition: left 0.3s ease, width 0.3s ease;
+    }
+
+    .zhang_pc-tabs__view {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+      color: #9aa0a8;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .zhang_pc-tabs__view:hover {
+      color: #ff8200;
+      background-color: #2b3037;
+    }
+
+    .zhang_pc-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .zhang_pc-feed__loading,
+    .zhang_pc-feed__tip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 48px 0;
+      font-size: 14px;
+      color: #8a8f99;
+      background-color: #22262b;
+      border-radius: 12px;
+    }
+
+    .zhang_pc-feed__loading i {
+      font-size: 22px;
+      color: #ff8200;
+      animation: zhangSpin 0.8s linear infinite;
+    }
+
+    /* 微博卡片 */
+    .zhang_pc-card {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      padding: 18px 20px 16px;
+      background-color: #22262b;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .zhang_pc-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 130, 0, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .zhang_pc-card__avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .zhang_pc-card__avatar {
+      display: block;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #2b3037;
+    }
+
+    /* 头像右下角认证小徽章 */
+    .zhang_pc-card__badge {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      font-size: 11px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffab2e 0%, #ff8200 100%);
+      border: 2px solid #22262b;
+      border-radius: 50%;
+    }
+
+    .zhang_pc-card__body {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zhang_pc-card__follow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 28px;
+      padding: 0 14px;
+      font-size: 13px;
+      color: #ff8200;
+      background-color: transparent;
+      border: 1px solid rgba(255, 130, 0, 0.85);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .zhang_pc-card__follow:hover {
+      color: #ffffff;
+      background-color: rgba(255, 130, 0, 0.9);
+    }
+
+    .zhang_pc-card__follow--done {
+      color: #8a8f99;
+      border-color: #3a4047;
+    }
+
+    .zhang_pc-card__follow--done:hover {
+      color: #c7ccd2;
+      background-color: #2b3037;
+    }
+
+    .zhang_pc-card__name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      padding-right: 90px;
+    }
+
+    .zhang_pc-card__name {
+      max-width: 320px;
+      overflow: hidden;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .zhang_pc-card__vip {
+      font-size: 17px;
+      color: #ff8200;
+    }
+
+    .zhang_pc-card__time {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #8a8f99;
+    }
+
+    .zhang_pc-card__text {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #eaeaea;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 正文话题: 橙色高亮 */
+    .zhang_pc-topic {
+      color: #ff8200;
+      cursor: pointer;
+    }
+
+    .zhang_pc-topic:hover {
+      text-decoration: underline;
+    }
+
+    /* 配图: 单图 320×200, 多图九宫格 */
+    .zhang_pc-card__pics {
+      margin-top: 12px;
+    }
+
+    .zhang_pc-card__pics--one {
+      width: 320px;
+      max-width: 100%;
+    }
+
+    .zhang_pc-card__pics--one img {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .zhang_pc-card__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      max-width: 520px;
+    }
+
+    .zhang_pc-card__grid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      background-color: #2b3037;
+    }
+
+    /* 互动数据行 */
+    .zhang_pc-card__actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #8a8f99;
+    }
+
+    .zhang_pc-card__action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.3s ease;
+    }
+
+    .zhang_pc-card__action i {
+      font-size: 16px;
+    }
+
+    .zhang_pc-card__action:hover {
+      color: #ff8200;
+    }
+
+    /* 浏览量: 推到最右侧 */
+    .zhang_pc-card__views {
+      margin-left: auto;
+      color: #6f757e;
+    }
+
+    /* 右栏: 微博热搜榜 */
+    .zhang_pc-hot {
+      width: 260px;
+      flex-shrink: 0;
+      padding: 14px 0 10px;
+      background-color: #22262b;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .zhang_pc-hot__head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+
+    .zhang_pc-hot__head i {
+      font-size: 18px;
+      color: #ff8200;
+    }
+
+    .zhang_pc-hot__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #eaeaea;
+    }
+
+    .zhang_pc-hot__more {
+      margin-left: auto;
+      font-size: 12px;
+      color: #8a8f99;
+    }
+
+    .zhang_pc-hot__more:hover {
+      color: #ff8200;
+    }
+
+    .zhang_pc-hot__item a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .zhang_pc-hot__item a:hover {
+      background-color: #2b3037;
+    }
+
+    .zhang_pc-hot__rank {
+      width: 18px;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8a8f99;
+      text-align: center;
+    }
+
+    .zhang_pc-hot__rank--1 {
+      color: #ff4d4f;
+    }
+
+    .zhang_pc-hot__rank--2 {
+      color: #ff8200;
+    }
+
+    .zhang_pc-hot__rank--3 {
+      color: #ffa94d;
+    }
+
+    .zhang_pc-hot__name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 13.5px;
+      color: #d7dbe0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .zhang_pc-hot__item a:hover .zhang_pc-hot__name {
+      color: #ff8200;
+    }
+
+    .zhang_pc-hot__num {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      color: #8a8f99;
+    }
+
+    /* 页脚 */
+    .zhang_pc-footer {
+      min-width: 0;
+      padding: 18px 0;
+      font-size: 13px;
+      color: #8a8f99;
+      text-align: center;
+      background-color: #101317;
+      border-top: 1px solid #24282e;
+    }
+
+    .zhang_pc-footer a {
+      color: #ff8200;
+    }
+  </style>
+</head>
+<body class="zhang_pc-page">
+  <!-- 顶部横幅: 星空地球背景 + logo + 搜索框 + 登录按钮 -->
+  <header class="zhang_pc-banner">
+    <div class="zhang_pc-banner__globe" aria-hidden="true"></div>
+    <div class="zhang_pc-banner__stars" aria-hidden="true"></div>
+    <div class="zhang_pc-banner__cities" aria-hidden="true"></div>
+    <a class="zhang_pc-login" href="login.html">登录/注册</a>
+
+    <div class="zhang_pc-banner__inner">
+      <a class="zhang_pc-logo" href="index.html" aria-label="微博首页">
+        <!-- 纯矢量绘制的白色眼睛 logo, 不引用任何外部资源 -->
+        <svg class="zhang_pc-logo__eye" viewBox="0 0 72 64" aria-hidden="true">
+          <path d="M5 33C11 20 24 11 39 10c13-1 23 4 26 13 3 8-2 16-12 21-13 6-30 6-41 0C7 41 5 37 5 33Z"
+            fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round"/>
+          <path d="M8 35c10-6 22-8 33-6" fill="none" stroke="#ffffff" stroke-width="2.6"
+            stroke-linecap="round" opacity="0.7"/>
+          <circle cx="34" cy="30" r="6.4" fill="#ffffff"/>
+          <path d="M58 14c3-4 7-4 9-1" fill="none" stroke="#ffffff" stroke-width="3"
+            stroke-linecap="round"/>
+        </svg>
+        <span class="zhang_pc-logo__text">
+          <span class="zhang_pc-logo__cn">微博</span>
+          <span class="zhang_pc-logo__en">weibo.com</span>
+        </span>
+      </a>
+
+      <div class="zhang_pc-search" role="search">
+        <i class="ri-search-line" aria-hidden="true"></i>
+        <input id="zhang_pc-search-input" type="search" placeholder="搜索微博" aria-label="搜索微博">
+        <button id="zhang_pc-search-btn" type="button">搜索</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体: 左菜单 / 中信息流 / 右热搜榜 -->
+  <main class="zhang_pc-main">
+    <aside class="zhang_pc-side" aria-label="发现页导航">
+      <nav class="zhang_pc-side__nav">
+        <a class="zhang_pc-side__item zhang_pc-side__item--active" href="index.html" aria-current="page">
+          <i class="ri-fire-line"></i><span>热门推荐</span>
+        </a>
+        <a class="zhang_pc-side__item" href="list.html">
+          <i class="ri-history-line"></i><span>热门榜单</span>
+        </a>
+        <a class="zhang_pc-side__item" href="search.html">
+          <i class="ri-search-line"></i><span>微博热搜</span>
+        </a>
+      </nav>
+      <div class="zhang_pc-side__divider"></div>
+      <ul class="zhang_pc-side__sub">
+        <li><a href="profile.html"><span class="zhang_pc-side__dot"></span>我的</a></li>
+        <li><a href="search.html?kw=热搜"><span class="zhang_pc-side__dot"></span>热搜</a></li>
+        <li><a href="list.html?topic=影视娱乐"><span class="zhang_pc-side__dot"></span>文娱</a></li>
+        <li><a href="list.html?topic=社会"><span class="zhang_pc-side__dot"></span>社会</a></li>
+        <li><a href="list.html?topic=数码科技"><span class="zhang_pc-side__dot"></span>科技</a></li>
+        <li><a href="list.html?topic=美食探店"><span class="zhang_pc-side__dot"></span>生活</a></li>
+        <li><a href="list.html?topic=体育"><span class="zhang_pc-side__dot"></span>体育</a></li>
+        <li><a href="list.html?topic=ACG"><span class="zhang_pc-side__dot"></span>ACG</a></li>
+        <li><a href="list.html?topic=旅行日记"><span class="zhang_pc-side__dot"></span>同城</a></li>
+      </ul>
+    </aside>
+
+    <section class="zhang_pc-feed-col" aria-label="发现页信息流">
+      <nav class="zhang_pc-tabs" aria-label="信息流分类">
+        <div class="zhang_pc-tabs__inner" id="zhang_pc-tabs">
+          <button class="zhang_pc-tab zhang_pc-tab--active" type="button">热门</button>
+          <button class="zhang_pc-tab" type="button">同城</button>
+          <button class="zhang_pc-tab" type="button">实时</button>
+          <button class="zhang_pc-tab" type="button">榜单</button>
+          <button class="zhang_pc-tab" type="button">明星</button>
+          <button class="zhang_pc-tab" type="button">搞笑</button>
+          <button class="zhang_pc-tab" type="button">考研</button>
+          <span class="zhang_pc-tabs__ink" id="zhang_pc-tab-ink"></span>
+        </div>
+        <button class="zhang_pc-tabs__view" id="zhang_pc-view" type="button" title="列表视图" aria-label="切换列表视图">
+          <i class="ri-list-check-2"></i>
+        </button>
+      </nav>
+
+      <div class="zhang_pc-feed" id="zhang_pc-feed">
+        <div class="zhang_pc-feed__loading"><i class="ri-loader-4-line"></i><span>正在加载微博…</span></div>
+      </div>
+    </section>
+
+    <aside class="zhang_pc-hot" aria-label="微博热搜榜">
+      <div class="zhang_pc-hot__head">
+        <i class="ri-fire-line"></i>
+        <h2 class="zhang_pc-hot__title">微博热搜</h2>
+        <a class="zhang_pc-hot__more" href="search.html?kw=热搜">更多</a>
+      </div>
+      <ol class="zhang_pc-hot__list">
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=微博之夜">
+          <span class="zhang_pc-hot__rank zhang_pc-hot__rank--1">1</span>
+          <span class="zhang_pc-hot__name">微博之夜阵容官宣</span><span class="zhang_pc-hot__num">342万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=跨年晚会">
+          <span class="zhang_pc-hot__rank zhang_pc-hot__rank--2">2</span>
+          <span class="zhang_pc-hot__name">跨年晚会节目单</span><span class="zhang_pc-hot__num">298万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=考研">
+          <span class="zhang_pc-hot__rank zhang_pc-hot__rank--3">3</span>
+          <span class="zhang_pc-hot__name">考研倒计时冲刺</span><span class="zhang_pc-hot__num">256万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=折叠屏">
+          <span class="zhang_pc-hot__rank">4</span>
+          <span class="zhang_pc-hot__name">新款折叠屏上手体验</span><span class="zhang_pc-hot__num">213万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=旅行">
+          <span class="zhang_pc-hot__rank">5</span>
+          <span class="zhang_pc-hot__name">冬日旅行目的地推荐</span><span class="zhang_pc-hot__num">187万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=银杏">
+          <span class="zhang_pc-hot__rank">6</span>
+          <span class="zhang_pc-hot__name">初冬银杏最佳观赏地</span><span class="zhang_pc-hot__num">164万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=美食">
+          <span class="zhang_pc-hot__rank">7</span>
+          <span class="zhang_pc-hot__name">巷子里的宝藏小店</span><span class="zhang_pc-hot__num">132万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=电影">
+          <span class="zhang_pc-hot__rank">8</span>
+          <span class="zhang_pc-hot__name">年度科幻片二刷细节</span><span class="zhang_pc-hot__num">109万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=骑行">
+          <span class="zhang_pc-hot__rank">9</span>
+          <span class="zhang_pc-hot__name">滨海路骑行路线分享</span><span class="zhang_pc-hot__num">86万</span></a></li>
+        <li class="zhang_pc-hot__item"><a href="search.html?kw=考研数学">
+          <span class="zhang_pc-hot__rank">10</span>
+          <span class="zhang_pc-hot__name">考研数学答题技巧</span><span class="zhang_pc-hot__num">72万</span></a></li>
+      </ol>
+    </aside>
+  </main>
+
+  <!-- 页脚: 课程与作者信息 -->
+  <footer class="zhang_pc-footer">
+    <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 姓名：张海玉 · 学号：24001010521</p>
+  </footer>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_weibo_pc.js"></script>
+</body>
+</html>
