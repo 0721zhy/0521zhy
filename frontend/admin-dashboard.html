@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 后台数据仪表盘(后台 5 页之二)
+  功能: 访问守卫 → GET /api/admin/stat → 三张统计卡片 + ECharts 近 7 天新增微博折线图
+        + 三实体总数柱状图(全部真实接口数据, 禁止写死) / 退出登录
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>数据仪表盘 - 微博移动端后台管理系统</title>
+  <!-- 本地第三方样式: animate.css 动画库 -->
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <!-- 本地图标字体: remixicon -->
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <!-- 项目公共样式(含 .zhang_admin_* 后台管理样式区) -->
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body>
+  <!-- 后台整体布局: 顶栏 + 横向导航(≥720px 升级为侧边栏) + 主体 + 页脚 -->
+  <div class="zhang_admin-layout">
+    <!-- 页头: 标题 + 管理员信息 + 退出按钮 -->
+    <header class="zhang_admin-header">
+      <h1 class="zhang_admin-header__title">微博移动端后台管理系统</h1>
+      <div class="zhang_admin-header__side">
+        <i class="iconfont icon-my"></i>
+        <span id="zhang_admin_name">管理员</span>
+      </div>
+    </header>
+
+    <!-- 横向导航: 当前页高亮, 末项为退出登录 -->
+    <nav class="zhang_admin-nav" aria-label="后台导航">
+      <a class="zhang_admin-nav__item zhang_admin-nav__item--active" href="admin-dashboard.html">
+        <i class="iconfont icon-tuijian"></i> 仪表盘
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-weibo.html">
+        <i class="iconfont icon-bianji"></i> 微博管理
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-user.html">
+        <i class="iconfont icon-my"></i> 用户管理
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-comment.html">
+        <i class="iconfont icon-xinxi"></i> 评论管理
+      </a>
+      <a class="zhang_admin-nav__item" id="zhang_logout_btn" href="javascript:void(0);">
+        <i class="iconfont icon-fanhui"></i> 退出登录
+      </a>
+    </nav>
+
+    <div class="zhang_admin-body">
+      <!-- 主体: 统计卡片 + 两个 ECharts 图表 -->
+      <main class="zhang_admin-main">
+        <!-- 统计卡片: 用户总数 / 微博总数 / 评论总数(数据来自 /api/admin/stat) -->
+        <section class="zhang_admin-panel animate__animated animate__fadeIn"
+                 aria-label="统计数据">
+          <div class="zhang_admin-stat-grid">
+            <div class="zhang_admin-stat">
+              <div class="zhang_admin-stat__num" id="zhang_stat_user">--</div>
+              <div class="zhang_admin-stat__label"><i class="iconfont icon-my"></i> 用户总数</div>
+            </div>
+            <div class="zhang_admin-stat">
+              <div class="zhang_admin-stat__num" id="zhang_stat_weibo">--</div>
+              <div class="zhang_admin-stat__label"><i class="iconfont icon-bianji"></i> 微博总数</div>
+            </div>
+            <div class="zhang_admin-stat">
+              <div class="zhang_admin-stat__num" id="zhang_stat_comment">--</div>
+              <div class="zhang_admin-stat__label"><i class="iconfont icon-xinxi"></i> 评论总数</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 图表 1: 近 7 天新增微博折线图(last7days 字段) -->
+        <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="近 7 天新增微博趋势">
+          <div class="zhang_admin-panel__head">
+            <h2 class="zhang_admin-panel__title">近 7 天新增微博趋势</h2>
+            <button class="zhang_admin-btn" id="zhang_stat_refresh" type="button">
+              <i class="ri-refresh-line"></i> 刷新
+            </button>
+          </div>
+          <div class="zhang_chart" id="zhang_chart_line" role="img" aria-label="近 7 天新增微博折线图"></div>
+        </section>
+
+        <!-- 图表 2: 用户 / 微博 / 评论总数柱状图(user_total 等字段) -->
+        <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="实体数量统计">
+          <div class="zhang_admin-panel__head">
+            <h2 class="zhang_admin-panel__title">用户 / 微博 / 评论数量对比</h2>
+          </div>
+          <div class="zhang_chart" id="zhang_chart_bar" role="img" aria-label="实体总数柱状图"></div>
+        </section>
+      </main>
+
+      <!-- 页脚: 课程与作者信息 -->
+      <footer class="zhang_footer">
+        《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 设计制作: zhang
+      </footer>
+    </div>
+  </div>
+
+  <!-- 本地第三方与公共脚本: ECharts 需在业务脚本前加载 -->
+  <script src="js/lib/echarts.min.js"></script>
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_admin_dashboard.js"></script>
+</body>
+</html>

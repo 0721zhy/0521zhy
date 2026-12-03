@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 后台微博管理页(后台 5 页之三)
+  功能: 访问守卫 / 内容+话题关键字搜索 / 分页 / 新增与编辑弹层表单 / 删除(级联删评论)
+  数据: 列表走前台接口 GET /api/weibo/list 与 /api/weibo/search(后端 admin 路由未提供微博列表);
+        增删改走管理接口 POST /api/admin/weibo/add 等
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>微博管理 - 微博移动端后台管理系统</title>
+  <!-- 本地第三方样式: animate.css 动画库 -->
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <!-- 本地图标字体: remixicon -->
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <!-- 项目公共样式(含 .zhang_admin_* 后台管理样式区) -->
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* 页面级补充样式(公共样式区未含弹层, 类名仍遵循 zhang 前缀) */
+    .zhang_admin-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .zhang_admin-modal[hidden] { display: none; }
+
+    .zhang_admin-modal__mask {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .zhang_admin-modal__card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--zhang-bg-card);
+      border-radius: var(--zhang-radius);
+      box-shadow: var(--zhang-shadow-deep);
+    }
+
+    .zhang_admin-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--zhang-border);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .zhang_admin-modal__close {
+      border: 0;
+      background: none;
+      font-size: 20px;
+      color: var(--zhang-text-light);
+      cursor: pointer;
+    }
+
+    .zhang_admin-modal__foot { display: flex; gap: 10px; }
+
+    .zhang_admin-modal__foot .zhang_btn { flex: 1; }
+
+    .zhang_admin-form .zhang_form { padding: 0; }
+
+    /* 表单内图片预览小图 */
+    .zhang_admin-form-img {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .zhang_admin-form-img img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      background-color: var(--zhang-bg-page);
+    }
+  </style>
+</head>
+<body>
+  <!-- 后台整体布局: 顶栏 + 横向导航 + 主体 + 页脚 -->
+  <div class="zhang_admin-layout">
+    <header class="zhang_admin-header">
+      <h1 class="zhang_admin-header__title">微博移动端后台管理系统</h1>
+      <div class="zhang_admin-header__side">
+        <i class="iconfont icon-my"></i>
+        <span id="zhang_admin_name">管理员</span>
+      </div>
+    </header>
+
+    <nav class="zhang_admin-nav" aria-label="后台导航">
+      <a class="zhang_admin-nav__item" href="admin-dashboard.html">
+        <i class="iconfont icon-tuijian"></i> 仪表盘
+      </a>
+      <a class="zhang_admin-nav__item zhang_admin-nav__item--active" href="admin-weibo.html">
+        <i class="iconfont icon-bianji"></i> 微博管理
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-user.html">
+        <i class="iconfont icon-my"></i> 用户管理
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-comment.html">
+        <i class="iconfont icon-xinxi"></i> 评论管理
+      </a>
+      <a class="zhang_admin-nav__item" id="zhang_logout_btn" href="javascript:void(0);">
+        <i class="iconfont icon-fanhui"></i> 退出登录
+      </a>
+    </nav>
+
+    <div class="zhang_admin-body">
+      <main class="zhang_admin-main">
+        <!-- 微博列表面板: 工具条(搜索+新增) / 表格(横向滚动) / 分页 -->
+        <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="微博管理">
+          <div class="zhang_admin-panel__head">
+            <h2 class="zhang_admin-panel__title">微博管理</h2>
+            <button class="zhang_admin-btn" id="zhang_weibo_add_btn" type="button">
+              <i class="ri-add-line"></i> 新增微博
+            </button>
+          </div>
+
+          <!-- 工具条: 关键字(内容/话题)搜索, 回车或点击按钮回到第 1 页 -->
+          <div class="zhang_admin-toolbar">
+            <input class="zhang_input" type="search" id="zhang_weibo_kw"
+                   placeholder="按内容 / 话题关键字搜索" maxlength="30">
+            <button class="zhang_btn zhang_btn--primary zhang_btn--small" id="zhang_weibo_search_btn" type="button">
+              <i class="iconfont icon-sousuo"></i> 搜索
+            </button>
+          </div>
+
+          <!-- 表格字段覆盖前台主要内容: 作者/内容/配图/话题/浏览量/发布时间 -->
+          <div class="zhang_admin-table-wrap">
+            <table class="zhang_admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>作者</th>
+                  <th>内容</th>
+                  <th>配图</th>
+                  <th>话题</th>
+                  <th>浏览量</th>
+                  <th>发布时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhang_weibo_tbody">
+                <tr><td colspan="8">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 分页器: 上一页 / 下一页 + 页码与总数 -->
+          <div class="zhang_pagination zhang_admin-pagination">
+            <button class="zhang_page-btn" id="zhang_weibo_prev" type="button">上一页</button>
+            <span class="zhang_page-info" id="zhang_weibo_pager_info">- / - 页 · 共 - 条</span>
+            <button class="zhang_page-btn" id="zhang_weibo_next" type="button">下一页</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="zhang_footer">
+        《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 设计制作: zhang
+      </footer>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑微博弹层(页面内 div, 不引入新库) -->
+  <div class="zhang_admin-modal" id="zhang_weibo_modal" hidden>
+    <div class="zhang_admin-modal__mask" id="zhang_weibo_modal_mask"></div>
+    <div class="zhang_admin-modal__card animate__animated animate__fadeInUp">
+      <div class="zhang_admin-modal__head">
+        <span id="zhang_weibo_modal_title">新增微博</span>
+        <button class="zhang_admin-modal__close" id="zhang_weibo_modal_close" type="button" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <form id="zhang_weibo_form" class="zhang_admin-form" novalidate>
+        <div class="zhang_form">
+          <!-- 作者: 新增时从用户列表下拉选择; 编辑时后端不支持改作者, 只读展示 -->
+          <div class="zhang_form-item" id="zhang_weibo_author_item">
+            <label class="zhang_label" for="zhang_weibo_author">作者</label>
+            <select class="zhang_input" id="zhang_weibo_author">
+              <option value="">加载用户列表中...</option>
+            </select>
+          </div>
+          <div class="zhang_form-item" id="zhang_weibo_author_readonly" hidden>
+            <label class="zhang_label">作者(不可修改)</label>
+            <input class="zhang_input" id="zhang_weibo_author_text" type="text" readonly>
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_weibo_content">微博内容</label>
+            <textarea class="zhang_textarea" id="zhang_weibo_content" maxlength="500"
+                      placeholder="请输入微博正文, 支持 #话题# 格式"></textarea>
+          </div>
+
+          <!-- 配图: 下拉候选(images/weibo_1.svg ~ weibo_8.svg)也可手动输入路径 -->
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_weibo_image">配图路径(可选)</label>
+            <input class="zhang_input" id="zhang_weibo_image" list="zhang_weibo_img_list"
+                   placeholder="可选预置配图或输入自定义路径" maxlength="100">
+            <datalist id="zhang_weibo_img_list">
+              <option value="images/weibo_1.svg"></option>
+              <option value="images/weibo_2.svg"></option>
+              <option value="images/weibo_3.svg"></option>
+              <option value="images/weibo_4.svg"></option>
+              <option value="images/weibo_5.svg"></option>
+              <option value="images/weibo_6.svg"></option>
+              <option value="images/weibo_7.svg"></option>
+              <option value="images/weibo_8.svg"></option>
+            </datalist>
+            <div class="zhang_admin-form-img">
+              <img id="zhang_weibo_img_preview" src="images/empty.svg" alt="配图预览">
+              <span class="zhang_page-info">留空表示无配图</span>
+            </div>
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_weibo_topic">话题(可选)</label>
+            <input class="zhang_input" id="zhang_weibo_topic" type="text"
+                   placeholder="如: 数码科技(不含 # 号)" maxlength="30">
+          </div>
+
+          <div class="zhang_admin-modal__foot">
+            <button class="zhang_btn" id="zhang_weibo_cancel" type="button">取消</button>
+            <button class="zhang_btn zhang_btn--primary" id="zhang_weibo_save" type="submit">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 本地第三方与公共脚本 -->
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_admin_weibo.js"></script>
+</body>
+</html>

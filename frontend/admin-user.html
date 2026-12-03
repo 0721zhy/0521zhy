@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 后台用户管理页(后台 5 页之四)
+  功能: 访问守卫 / 用户名+昵称关键字搜索 / 分页 / 编辑弹层(昵称+头像) /
+        删除二次确认(级联删除其微博与评论) / 表格不含密码列
+  数据: GET /api/admin/user/list(不返回 password) / PUT /api/admin/user/:id / DELETE /api/admin/user/:id
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>用户管理 - 微博移动端后台管理系统</title>
+  <!-- 本地第三方样式: animate.css 动画库 -->
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <!-- 本地图标字体: remixicon -->
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <!-- 项目公共样式(含 .zhang_admin_* 后台管理样式区) -->
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* 页面级补充样式(公共样式区未含弹层, 类名仍遵循 zhang 前缀) */
+    .zhang_admin-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .zhang_admin-modal[hidden] { display: none; }
+
+    .zhang_admin-modal__mask {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .zhang_admin-modal__card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background-color: var(--zhang-bg-card);
+      border-radius: var(--zhang-radius);
+      box-shadow: var(--zhang-shadow-deep);
+    }
+
+    .zhang_admin-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--zhang-border);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .zhang_admin-modal__close {
+      border: 0;
+      background: none;
+      font-size: 20px;
+      color: var(--zhang-text-light);
+      cursor: pointer;
+    }
+
+    .zhang_admin-modal__foot { display: flex; gap: 10px; }
+
+    .zhang_admin-modal__foot .zhang_btn { flex: 1; }
+
+    .zhang_admin-form .zhang_form { padding: 0; }
+
+    /* 编辑弹层头像预览 */
+    .zhang_admin-form-img {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .zhang_admin-form-img img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--zhang-bg-page);
+    }
+  </style>
+</head>
+<body>
+  <!-- 后台整体布局: 顶栏 + 横向导航 + 主体 + 页脚 -->
+  <div class="zhang_admin-layout">
+    <header class="zhang_admin-header">
+      <h1 class="zhang_admin-header__title">微博移动端后台管理系统</h1>
+      <div class="zhang_admin-header__side">
+        <i class="iconfont icon-my"></i>
+        <span id="zhang_admin_name">管理员</span>
+      </div>
+    </header>
+
+    <nav class="zhang_admin-nav" aria-label="后台导航">
+      <a class="zhang_admin-nav__item" href="admin-dashboard.html">
+        <i class="iconfont icon-tuijian"></i> 仪表盘
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-weibo.html">
+        <i class="iconfont icon-bianji"></i> 微博管理
+      </a>
+      <a class="zhang_admin-nav__item zhang_admin-nav__item--active" href="admin-user.html">
+        <i class="iconfont icon-my"></i> 用户管理
+      </a>
+      <a class="zhang_admin-nav__item" href="admin-comment.html">
+        <i class="iconfont icon-xinxi"></i> 评论管理
+      </a>
+      <a class="zhang_admin-nav__item" id="zhang_logout_btn" href="javascript:void(0);">
+        <i class="iconfont icon-fanhui"></i> 退出登录
+      </a>
+    </nav>
+
+    <div class="zhang_admin-body">
+      <main class="zhang_admin-main">
+        <!-- 用户列表面板: 用户无新增(由前台注册产生), 仅搜索 / 编辑 / 删除 -->
+        <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="用户管理">
+          <div class="zhang_admin-panel__head">
+            <h2 class="zhang_admin-panel__title">用户管理</h2>
+            <span class="zhang_page-info">用户由前台注册产生, 支持编辑与删除</span>
+          </div>
+
+          <!-- 工具条: 用户名 / 昵称关键字搜索 -->
+          <div class="zhang_admin-toolbar">
+            <input class="zhang_input" type="search" id="zhang_user_kw"
+                   placeholder="按用户名 / 昵称关键字搜索" maxlength="30">
+            <button class="zhang_btn zhang_btn--primary zhang_btn--small" id="zhang_user_search_btn" type="button">
+              <i class="iconfont icon-sousuo"></i> 搜索
+            </button>
+          </div>
+
+          <!-- 表格不含密码列(后端接口亦不回传 password) -->
+          <div class="zhang_admin-table-wrap">
+            <table class="zhang_admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>头像</th>
+                  <th>用户名</th>
+                  <th>昵称</th>
+                  <th>微博数</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="zhang_user_tbody">
+                <tr><td colspan="7">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 分页器: 上一页 / 下一页 + 页码与总数 -->
+          <div class="zhang_pagination zhang_admin-pagination">
+            <button class="zhang_page-btn" id="zhang_user_prev" type="button">上一页</button>
+            <span class="zhang_page-info" id="zhang_user_pager_info">- / - 页 · 共 - 条</span>
+            <button class="zhang_page-btn" id="zhang_user_next" type="button">下一页</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="zhang_footer">
+        《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 设计制作: zhang
+      </footer>
+    </div>
+  </div>
+
+  <!-- 编辑用户弹层(昵称 / 头像) -->
+  <div class="zhang_admin-modal" id="zhang_user_modal" hidden>
+    <div class="zhang_admin-modal__mask" id="zhang_user_modal_mask"></div>
+    <div class="zhang_admin-modal__card animate__animated animate__fadeInUp">
+      <div class="zhang_admin-modal__head">
+        <span>编辑用户</span>
+        <button class="zhang_admin-modal__close" id="zhang_user_modal_close" type="button" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <form id="zhang_user_form" class="zhang_admin-form" novalidate>
+        <div class="zhang_form">
+          <!-- 用户名只读展示, 接口仅支持改昵称与头像 -->
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_username">用户名(不可修改)</label>
+            <input class="zhang_input" id="zhang_user_username" type="text" readonly>
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_nickname">昵称</label>
+            <input class="zhang_input" id="zhang_user_nickname" type="text"
+                   placeholder="请输入新昵称" maxlength="20">
+          </div>
+
+          <!-- 头像路径: 下拉候选(avatar1~12.svg)也可手动输入 -->
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_avatar">头像路径</label>
+            <input class="zhang_input" id="zhang_user_avatar" list="zhang_user_avatar_list"
+                   placeholder="可选预置头像或输入自定义路径" maxlength="100">
+            <datalist id="zhang_user_avatar_list">
+              <option value="images/avatar1.svg"></option>
+              <option value="images/avatar2.svg"></option>
+              <option value="images/avatar3.svg"></option>
+              <option value="images/avatar4.svg"></option>
+              <option value="images/avatar5.svg"></option>
+              <option value="images/avatar6.svg"></option>
+              <option value="images/avatar7.svg"></option>
+              <option value="images/avatar8.svg"></option>
+              <option value="images/avatar9.svg"></option>
+              <option value="images/avatar10.svg"></option>
+              <option value="images/avatar11.svg"></option>
+              <option value="images/avatar12.svg"></option>
+            </datalist>
+            <div class="zhang_admin-form-img">
+              <img id="zhang_user_avatar_preview" src="images/avatar1.svg" alt="头像预览">
+              <span class="zhang_page-info">留空将清除自定义头像</span>
+            </div>
+          </div>
+
+          <div class="zhang_admin-modal__foot">
+            <button class="zhang_btn" id="zhang_user_cancel" type="button">取消</button>
+            <button class="zhang_btn zhang_btn--primary" id="zhang_user_save" type="submit">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 本地第三方与公共脚本 -->
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_admin_user.js"></script>
+</body>
+</html>

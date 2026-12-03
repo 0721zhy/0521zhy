@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 后台管理员登录页(后台 5 页之一)
+  功能: 用户名/密码正则校验 → POST /api/user/login → 写入 token → 跳转 admin-dashboard.html
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>管理员登录 - 微博移动端后台管理系统</title>
+  <!-- 本地第三方样式: animate.css 动画库 -->
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <!-- 本地图标字体: remixicon -->
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 项目公共样式(含 .zhang_admin-login_* 后台登录样式区) -->
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* 页面级补充样式(公共样式区未覆盖部分, 类名仍遵循 zhang 前缀):
+       登录卡片内表单去掉自带内边距 + 预置账号提示行 */
+    .zhang_admin-login__card .zhang_form { padding: 0; }
+    .zhang_admin-login__tip {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--zhang-text-light);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- 后台登录: 全屏渐变背景 + 居中卡片(样式见 zhang_main.css 后台管理样式区) -->
+  <main class="zhang_admin-login">
+    <section class="zhang_admin-login__card animate__animated animate__fadeInUp">
+      <img class="zhang_admin-login__logo" src="images/logo.svg" alt="微博移动端后台管理系统 logo">
+      <h1 class="zhang_admin-login__title">微博移动端后台管理系统</h1>
+
+      <!-- 登录表单: 前端正则校验通过后才请求接口 -->
+      <form id="zhang_login_form" class="zhang_form" novalidate>
+        <div class="zhang_form-item">
+          <label class="zhang_label" for="zhang_login_username">用户名</label>
+          <input class="zhang_input" type="text" id="zhang_login_username"
+                 placeholder="请输入管理员用户名" autocomplete="username" maxlength="16">
+          <p class="zhang_error" id="zhang_login_username_error">用户名需为 4~16 位字母数字下划线</p>
+        </div>
+
+        <div class="zhang_form-item">
+          <label class="zhang_label" for="zhang_login_password">密码</label>
+          <input class="zhang_input" type="password" id="zhang_login_password"
+                 placeholder="请输入密码" autocomplete="current-password" maxlength="18">
+          <p class="zhang_error" id="zhang_login_password_error">密码长度需为 6~18 位</p>
+        </div>
+
+        <button type="submit" class="zhang_btn zhang_btn--primary zhang_btn--block"
+                id="zhang_login_submit">
+          <i class="ri-login-box-line"></i> 登 录
+        </button>
+      </form>
+
+      <!-- 预置管理员账号提示(课程演示用, 答辩时说明管理员判定方式) -->
+      <p class="zhang_admin-login__tip">
+        <i class="ri-shield-check-line"></i>
+        预置管理员: zhang_admin / Admin@521
+      </p>
+    </section>
+  </main>
+
+  <!-- 页脚版权信息 -->
+  <footer class="zhang_footer">
+    《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 设计制作: zhang
+  </footer>
+
+  <!-- 本地第三方与公共脚本 -->
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_admin_login.js"></script>
+</body>
+</html>

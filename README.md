@@ -1,66 +1,105 @@
 # 微博移动端的模仿与制作
 
-《高级网页设计 I》课程三级项目 · 命名前缀 zhang521
+《高级网页设计 I》课程三级项目 · 命名前缀 `zhang_`
+
+> 姓名：【张海玉】 | 学号：【24001010521】 | 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 
 ## 一、项目简介
 
-本项目以移动端 H5 形式模仿并还原微博 App 的核心功能，主要包括：
+以移动端 H5 形式模仿微博 App 的核心功能：
 
-- **信息流**：首页微博列表浏览与分页加载
-- **话题**：热门话题榜与话题详情页
+- **信息流**：首页微博列表、话题轮播与滚动加载
+- **话题**：话题筛选与分页列表
 - **搜索**：关键词搜索与搜索历史（localStorage 持久化）
-- **详情与评论**：微博详情页、评论列表与发表评论
-- **登录注册**：用户注册、登录、退出（token 鉴权）
-- **个人中心**：个人资料、我的微博与关注/粉丝数据
-- **AI 文案生成**：调用大模型接口辅助生成微博文案
-- **后台管理**：管理员登录、用户/微博/评论管理与数据统计
+- **详情与评论**：URL 传参详情页、评论列表与浏览量
+- **登录注册**：正则校验、bcrypt 密码加密、token 鉴权
+- **个人中心**：个人资料、我的微博 / 我的收藏、资料修改
+- **AI 文案生成**：后端中转调用大模型生成微博文案，一键复制
+- **后台管理**：管理员登录、微博 / 用户 / 评论增删改查、ECharts 数据仪表盘
 
 ## 二、技术架构
 
 | 层次 | 技术选型 |
 | --- | --- |
-| 前端 | HTML5 + CSS3 + 原生 JavaScript（ES6+） |
-| 后端 | Node.js + Express + SQLite |
-| 本地第三方库 | ECharts、Swiper、animate.css、iconfont（均存放于 `css/lib`、`js/lib`，不依赖外网 CDN） |
+| 前端 | HTML5 + CSS3 + 原生 JavaScript（ES6+），位于 `frontend/` |
+| 后端 | Node.js + Express，RESTful + MVC 分层，位于 `backend/`，端口 **521** |
+| 数据库 | MySQL 8.0（库名 `zhang_weibo_mobile_db`），`mysql2` 连接池 |
+| 本地资源 | ECharts、Swiper、animate.css、iconfont（全部本地文件，无 CDN） |
+| 安全 | bcryptjs 密码加密 + 服务端 token 鉴权 |
 
-- 前后端分离：前端为静态页面，后端独立运行在 3000 端口，通过 RESTful 接口交互。
-- 数据库为 SQLite 单文件数据库，建库建表脚本见根目录 `zhang521.sql`。
+- 前后端分离：后端以 `express.static` 托管 `frontend/`，接口统一 `/api/` 前缀，响应格式 `{ code, msg, data }`。
+- 数据库凭据存放于 `backend/.env`（`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`），不入仓库。
 
 ## 三、本地运行步骤
 
-1. 进入后端目录并安装依赖：
+1. 确认本机 MySQL 已启动，并核对 `backend/.env` 中的数据库连接配置。
+
+2. 进入后端目录并安装依赖：
 
    ```bash
-   cd weibo_project/backend
+   cd backend
    npm install
    ```
 
-2. 初始化并启动后端服务（首次运行自动建库建表，监听 3000 端口）：
+3. 初始化数据库（新建库、建表并写入测试数据）：
+
+   ```bash
+   mysql -uroot -p < sql/zhang_init.sql
+   ```
+
+   也可直接使用 `backend/zhang_database.md` 中记录的 SQL 重建。
+
+4. 启动后端服务（监听 521 端口）：
 
    ```bash
    node app.js
    ```
 
-3. 使用 VSCode 的 Live Server 插件打开根目录 `index.html`（或使用任意静态服务器托管项目根目录）。
+5. 浏览器访问：
 
-4. 前台功能演示入口：从 `index.html` 进入，依次演示信息流、话题、搜索、微博详情、评论、登录注册与个人中心等页面。
+   - 前台首页：<http://localhost:521/index.html>
+   - 后台入口：<http://localhost:521/admin-login.html>
 
-5. 后台管理入口：浏览器打开 `admin-login.html`，使用预置管理员账号登录 —— 用户名 `zhang521_admin`，密码 `Admin@521`。
+6. 演示账号：
 
-6. AI 文案生成功能需先配置大模型密钥：在 `backend/.env` 中填入大模型 API Key 后重启后端服务，AI 相关功能方可正常使用。
+   - 普通用户：`zhang_szhang` / `Passw0rd521`
+   - 管理员：`zhang_admin` / `Admin@521`
+
+7. AI 文案生成需在 `backend/.env` 中配置 `ZHANG_AI_KEY`（密钥仅存后端，前端不可见）。
 
 ## 四、开发文档清单
 
 | 文档 | 说明 |
 | --- | --- |
-| `agents.md` | 项目开发规范（命名约定、目录约定、代码风格、文件头模板） |
-| `interface.md` | 前后端接口文档（请求方式、参数、返回格式） |
-| `database.md` | 数据库设计文档（表结构、字段说明） |
-| `prompt.md` | AI 功能提示词设计与说明 |
-| `zhang521.sql` | 数据库建库建表与初始数据脚本 |
+| `AGENTS.md` | 项目开发规范（命名、目录、代码风格、记录文件约定） |
+| `zhang_prompt.md` | AI 提示词记录（时间 / 提示词全文 / 大模型） |
+| `backend/zhang_interface.md` | 接口文档（路径 / 方法 / 请求参数 / 响应示例 / 修改时间） |
+| `backend/zhang_database.md` | 数据库文档（可独立重建的建表与测试数据 SQL） |
+| `backend/sql/zhang_init.sql` | 一键初始化脚本 |
+| `微博移动端项目开发规划.md`（上级目录） | 依据 20 项评分标准的项目开发规划 |
 
-（其中接口、数据库、提示词三份 md 文档与 SQL 脚本随开发进度补充至项目根目录。）
+## 五、项目结构
 
-## 五、Git 仓库地址
+```
+weibo_project/
+├── AGENTS.md / README.md / zhang_prompt.md / .gitignore
+├── frontend/
+│   ├── index.html / list.html / detail.html / login.html / register.html
+│   ├── profile.html / search.html / ai_create.html / about.html
+│   ├── admin-login.html / admin-dashboard.html / admin-weibo.html
+│   ├── admin-user.html / admin-comment.html
+│   ├── css/ (zhang_main.css, lib/)
+│   ├── js/ (zhang_*.js, lib/)
+│   ├── fonts/ (iconfont.*, remixicon.*)
+│   └── images/
+└── backend/
+    ├── app.js
+    ├── config/ models/ controllers/ routes/ middlewares/
+    ├── sql/zhang_init.sql
+    ├── zhang_interface.md / zhang_database.md
+    └── .env（不入库）
+```
+
+## 六、Git 仓库地址
 
 待发布后填写

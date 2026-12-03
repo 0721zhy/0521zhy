@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 微博详情页(URLSearchParams 解析 ?id= / 完整正文 + 大图 + 评论列表 + 收藏)
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微博 - 详情</title>
+  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* 详情页私有样式: 返回按钮 / 详情大图 / 统计行 / 操作按钮 / 评论区 */
+    .zhang_header__back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+      color: var(--zhang-text-main);
+    }
+
+    .zhang_detail-card {
+      margin-top: var(--zhang-gap);
+    }
+
+    /* 详情大图: 单张全宽展示, 区别于列表三列小图 */
+    .zhang_detail-pic {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: var(--zhang-radius-sm);
+      background-color: var(--zhang-bg-page);
+    }
+
+    .zhang_detail-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--zhang-text-sub);
+    }
+
+    .zhang_detail-stats i {
+      color: var(--zhang-primary);
+    }
+
+    .zhang_detail-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .zhang_detail-actions .zhang_btn {
+      flex: 1;
+    }
+
+    /* 收藏后的高亮态 */
+    .zhang_fav-btn--active {
+      color: var(--zhang-primary);
+      border-color: var(--zhang-primary);
+      background-color: rgba(230, 22, 45, 0.08);
+    }
+
+    /* 评论区容器与评论项 */
+    .zhang_comment-sec {
+      margin: var(--zhang-gap);
+      padding: var(--zhang-gap);
+      background-color: var(--zhang-bg-card);
+      border-radius: var(--zhang-radius);
+      box-shadow: var(--zhang-shadow);
+    }
+
+    .zhang_comment-sec__title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--zhang-border);
+    }
+
+    .zhang_comment-sec__title i {
+      color: var(--zhang-primary);
+    }
+
+    .zhang_comment-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--zhang-border);
+    }
+
+    .zhang_comment-item:last-child {
+      border-bottom: 0;
+    }
+
+    .zhang_comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: var(--zhang-bg-page);
+    }
+
+    .zhang_comment-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zhang_comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .zhang_comment-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--zhang-accent);
+    }
+
+    .zhang_comment-time {
+      font-size: 12px;
+      color: var(--zhang-text-light);
+    }
+
+    .zhang_comment-text {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--zhang-text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 空状态附加操作按钮 */
+    .zhang_empty .zhang_btn {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="zhang_app">
+    <!-- 页头: 返回上一页 + 标题(详情页无底部 Tab 栏) -->
+    <header class="zhang_header">
+      <button class="zhang_header__back" type="button" id="zhang_back-btn" aria-label="返回">
+        <i class="iconfont icon-fanhui"></i>
+      </button>
+      <h1 class="zhang_header__title">微博详情</h1>
+      <a class="zhang_header__side" href="index.html" aria-label="回首页"><i class="iconfont icon-shouye"></i></a>
+    </header>
+
+    <main class="zhang_main">
+      <!-- 加载中 -->
+      <div class="zhang_loading" id="zhang_detail-loading">
+        <i class="ri-loader-4-line"></i><span>加载中…</span>
+      </div>
+
+      <!-- 详情正文卡片(由脚本渲染) -->
+      <div id="zhang_detail-box"></div>
+
+      <!-- 评论列表 -->
+      <section class="zhang_comment-sec zhang_hidden" id="zhang_comment-sec" aria-label="评论区">
+        <h2 class="zhang_comment-sec__title">
+          <i class="iconfont icon-xinxi"></i>全部评论
+          <span class="zhang_topic" id="zhang_comment-count">0</span>
+        </h2>
+        <ul id="zhang_comment-list"></ul>
+        <div class="zhang_empty zhang_hidden" id="zhang_comment-empty">
+          <img src="images/empty.svg" alt="暂无评论">
+          <p>还没有评论, 来抢沙发吧</p>
+        </div>
+      </section>
+
+      <!-- 错误/空参容错提示(缺 id 或微博不存在) -->
+      <div class="zhang_empty zhang_hidden" id="zhang_detail-error">
+        <img src="images/empty.svg" alt="内容不存在">
+        <p id="zhang_detail-error-msg">参数错误</p>
+        <a class="zhang_btn zhang_btn--primary zhang_btn--small" href="index.html">返回首页</a>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="zhang_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
+      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+    </footer>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_detail.js"></script>
+</body>
+</html>

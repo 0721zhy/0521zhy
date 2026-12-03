@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 搜索结果页(URLSearchParams 取 kw / 搜索历史 chips 读写清空 / 结果分页)
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微博 - 搜索</title>
+  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <style>
+    /* 搜索页私有样式: 头部 logo / 搜索历史卡片 / 历史标签 chips / 结果标题 */
+    .zhang_logo {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .zhang_history {
+      margin: var(--zhang-gap);
+      padding: var(--zhang-gap);
+      background-color: var(--zhang-bg-card);
+      border-radius: var(--zhang-radius);
+      box-shadow: var(--zhang-shadow);
+    }
+
+    .zhang_history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--zhang-text-main);
+    }
+
+    .zhang_history-head button {
+      font-size: 12px;
+      color: var(--zhang-text-light);
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* 历史关键词 chips: 点击重新搜索 */
+    .zhang_chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .zhang_chip {
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--zhang-text-sub);
+      background-color: var(--zhang-bg-page);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .zhang_chip:active {
+      color: #ffffff;
+      background-color: var(--zhang-primary);
+    }
+
+    .zhang_section-title {
+      margin: 0 var(--zhang-gap) 8px;
+      font-size: 15px;
+      color: var(--zhang-text-sub);
+    }
+
+    .zhang_section-title strong {
+      color: var(--zhang-primary);
+      font-weight: 600;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="zhang_app">
+    <!-- 页头: 吸顶搜索栏, 输入默认回填当前 kw -->
+    <header class="zhang_header zhang_header--sticky">
+      <img class="zhang_logo" src="images/logo.svg" alt="微博 logo">
+      <div class="zhang_search-bar">
+        <i class="iconfont icon-sousuo"></i>
+        <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+        <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+      </div>
+      <a class="zhang_header__side" href="profile.html" aria-label="个人中心"><i class="iconfont icon-my"></i></a>
+    </header>
+
+    <main class="zhang_main">
+      <!-- 搜索历史(localStorage 读写, 可单点重搜/一键清空) -->
+      <section class="zhang_history animate__animated animate__fadeIn" aria-label="搜索历史">
+        <div class="zhang_history-head">
+          <span><i class="ri-time-line"></i> 搜索历史</span>
+          <button type="button" id="zhang_history-clear"><i class="ri-delete-bin-line"></i> 清空</button>
+        </div>
+        <div class="zhang_chips" id="zhang_chips"></div>
+        <div class="zhang_empty zhang_hidden" id="zhang_history-empty" style="padding: 12px 0 0;">
+          <p>暂无搜索历史</p>
+        </div>
+      </section>
+
+      <!-- 搜索结果列表 -->
+      <section aria-label="搜索结果">
+        <p class="zhang_section-title" id="zhang_result-title"></p>
+        <div id="zhang_result-box"></div>
+        <div class="zhang_empty zhang_hidden" id="zhang_result-empty">
+          <img src="images/empty.svg" alt="暂无结果">
+          <p id="zhang_result-empty-msg">没有找到相关微博</p>
+        </div>
+        <div class="zhang_pagination" id="zhang_result-pager">
+          <button type="button" class="zhang_page-btn" id="zhang_result-prev"><i class="iconfont icon-fanhui"></i> 上一页</button>
+          <span class="zhang_page-info" id="zhang_result-info">第 1 / 1 页</span>
+          <button type="button" class="zhang_page-btn" id="zhang_result-next">下一页 <i class="ri-arrow-right-line"></i></button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="zhang_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
+      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+    </footer>
+
+    <!-- 底部 Tab 栏: 当前页「搜索」高亮 -->
+    <nav class="zhang_tabbar" aria-label="底部导航">
+      <a class="zhang_tabbar__item" href="index.html">
+        <i class="iconfont icon-shouye"></i><span>首页</span>
+      </a>
+      <a class="zhang_tabbar__item" href="list.html">
+        <i class="iconfont icon-faxian"></i><span>话题</span>
+      </a>
+      <a class="zhang_tabbar__item zhang_tabbar__item--active" href="search.html">
+        <i class="iconfont icon-sousuo"></i><span>搜索</span>
+      </a>
+      <a class="zhang_tabbar__item" href="ai_create.html">
+        <i class="iconfont icon-bianji"></i><span>发布</span>
+      </a>
+      <a class="zhang_tabbar__item" href="profile.html">
+        <i class="iconfont icon-my"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_search.js"></script>
+</body>
+</html>
