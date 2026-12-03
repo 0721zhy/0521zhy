@@ -58,16 +58,16 @@ function zhang521FormatTime(zhang521Date) {
 
 // 测试用户数据: [序号, 用户名, 昵称, 头像, 注册时间(距今天数)]
 const zhang521SeedUsers = [
-  [1, 'zhang521_shuzhang', '数码老张', '/images/avatar1.png', 32],
+  [1, 'zhang521_szhang', '数码老张', '/images/avatar1.png', 32],
   [2, 'zhang521_lvyou', '旅游笔记', '/images/avatar2.png', 30],
   [3, 'zhang521_meishi', '美食侦探小王', '/images/avatar3.png', 28],
   [4, 'zhang521_yingshi', '影视杂谈', '/images/avatar4.png', 27],
-  [5, 'zhang521_jianshen', '健身打卡人', '/images/avatar5.png', 25],
+  [5, 'zhang521_jsuser', '健身打卡人', '/images/avatar5.png', 25],
   [6, 'zhang521_kaoyan', '考研日记', '/images/avatar6.png', 22],
   [7, 'zhang521_kafei', '咖啡因依赖', '/images/avatar7.png', 20],
   [8, 'zhang521_sheying', '摄影手记', '/images/avatar8.png', 18],
   [9, 'zhang521_shenye', '深夜食堂常客', '/images/avatar9.png', 15],
-  [10, 'zhang521_zhichang', '职场新人V', '/images/avatar10.png', 12],
+  [10, 'zhang521_zcuser', '职场新人V', '/images/avatar10.png', 12],
   [11, 'zhang521_zhuiju', '追剧少女', '/images/avatar11.png', 10],
   [12, 'zhang521_chengye', '城野漫步', '/images/avatar12.png', 8],
   [13, 'zhang521_admin', '管理员', '/images/avatar_admin.png', 45]

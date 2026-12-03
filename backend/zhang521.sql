@@ -51,16 +51,16 @@ CREATE INDEX idx_zhang521_weibo_user ON zhang521_weibo(user_id);
 CREATE INDEX idx_zhang521_comment_weibo ON zhang521_comment(weibo_id);
 
 -- zhang521_user 测试数据（13 条）
-INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (1, 'zhang521_shuzhang', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '数码老张', '/images/avatar1.png', '2026-11-01 15:44:33');
+INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (1, 'zhang521_szhang', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '数码老张', '/images/avatar1.png', '2026-11-01 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (2, 'zhang521_lvyou', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '旅游笔记', '/images/avatar2.png', '2026-11-03 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (3, 'zhang521_meishi', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '美食侦探小王', '/images/avatar3.png', '2026-11-05 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (4, 'zhang521_yingshi', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '影视杂谈', '/images/avatar4.png', '2026-11-06 15:44:33');
-INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (5, 'zhang521_jianshen', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '健身打卡人', '/images/avatar5.png', '2026-11-08 15:44:33');
+INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (5, 'zhang521_jsuser', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '健身打卡人', '/images/avatar5.png', '2026-11-08 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (6, 'zhang521_kaoyan', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '考研日记', '/images/avatar6.png', '2026-11-11 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (7, 'zhang521_kafei', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '咖啡因依赖', '/images/avatar7.png', '2026-11-13 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (8, 'zhang521_sheying', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '摄影手记', '/images/avatar8.png', '2026-11-15 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (9, 'zhang521_shenye', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '深夜食堂常客', '/images/avatar9.png', '2026-11-18 15:44:33');
-INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (10, 'zhang521_zhichang', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '职场新人V', '/images/avatar10.png', '2026-11-21 15:44:33');
+INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (10, 'zhang521_zcuser', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '职场新人V', '/images/avatar10.png', '2026-11-21 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (11, 'zhang521_zhuiju', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '追剧少女', '/images/avatar11.png', '2026-11-23 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (12, 'zhang521_chengye', '$2b$10$M6f3SQxDMyfkB6sciFurUeGLtxqhN3Kp98BhrG3cB.nZIpLWnci6e', '城野漫步', '/images/avatar12.png', '2026-11-25 15:44:33');
 INSERT INTO zhang521_user (id, username, password, nickname, avatar, created_at) VALUES (13, 'zhang521_admin', '$2b$10$ouiCA7vCd1hGhniTx2xch.7swWnTSw1KpPFQI3ENssOF5ZGih7HUe', '管理员', '/images/avatar_admin.png', '2026-10-19 15:44:33');

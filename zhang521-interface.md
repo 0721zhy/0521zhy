@@ -517,7 +517,7 @@ Authorization: Bearer <token>
     "list": [
       {
         "id": 1,
-        "username": "zhang521_shuzhang",
+        "username": "zhang521_szhang",
         "nickname": "数码老张",
         "avatar": "/images/avatar1.png",
         "created_at": "2026-11-01 15:44:33",

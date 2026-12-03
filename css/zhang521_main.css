@@ -684,30 +684,22 @@ select {
   background-color: var(--zhang521-primary);
 }
 
-/* PC 调试(≥720px): 升级为侧边栏布局 */
+/* PC 调试(≥720px): 布局改为纵向 flex, 导航保持顶部横向, 避免行向 flex 压缩主体宽度 */
 @media (min-width: 720px) {
   .zhang521_admin-layout {
     display: flex;
-  }
-
-  .zhang521_admin-nav {
     flex-direction: column;
-    width: 200px;
-    padding: var(--zhang521-gap-lg) 8px;
-    border-bottom: 0;
-    border-right: 1px solid var(--zhang521-border);
-    overflow-x: visible;
-  }
-
-  .zhang521_admin-header {
-    width: 100%;
   }
 
   .zhang521_admin-body {
     flex: 1;
-    display: flex;
-    flex-direction: column;
     min-width: 0;
+  }
+
+  .zhang521_admin-main {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
   }
 }
 
