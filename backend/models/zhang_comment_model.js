@@ -62,6 +62,15 @@ async function zhangList({ kw, page, size }) {
   return zhangRows;
 }
 
+// 新增评论，返回新评论 id
+async function zhangCreate({ weiboId, userId, content, createdAt }) {
+  const [zhangResult] = await zhangPool.query(
+    'INSERT INTO zhang_comment (weibo_id, user_id, content, created_at) VALUES (?, ?, ?, ?)',
+    [weiboId, userId, content, createdAt]
+  );
+  return zhangResult.insertId;
+}
+
 // 按 id 查询评论是否存在
 async function zhangFindById(zhangId) {
   const [zhangRows] = await zhangPool.query('SELECT id FROM zhang_comment WHERE id = ?', [zhangId]);
@@ -112,6 +121,7 @@ module.exports = {
   zhangCountByWeibo,
   zhangCount,
   zhangList,
+  zhangCreate,
   zhangFindById,
   zhangUpdate,
   zhangRemove,

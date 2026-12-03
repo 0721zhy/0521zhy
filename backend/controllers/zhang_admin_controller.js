@@ -3,6 +3,7 @@
  * 姓名：【张海玉】 | 学号：【24001010521】
  * 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
  */
+const bcrypt = require('bcryptjs');
 const zhangUserModel = require('../models/zhang_user_model');
 const zhangWeiboModel = require('../models/zhang_weibo_model');
 const zhangCommentModel = require('../models/zhang_comment_model');
@@ -146,6 +147,81 @@ async function zhangStat(req, res) {
   });
 }
 
+// 扩展: POST /api/admin/user/add 后台新增用户（密码为空时默认 Passw0rd521，bcrypt 加密入库）
+async function zhangUserAdd(req, res) {
+  const { username, nickname, password, avatar } = req.body || {};
+  if (!username || !String(username).trim() || !nickname || !String(nickname).trim()) {
+    return res.json({ code: 1003, msg: '用户名与昵称不能为空', data: null });
+  }
+  const zhangUsername = String(username).trim();
+  const zhangExists = await zhangUserModel.zhangFindByUsername(zhangUsername);
+  if (zhangExists) {
+    return res.json({ code: 1001, msg: '用户名已存在', data: null });
+  }
+  // 密码留空时使用默认密码，沿用注册接口的 bcrypt 加密方式
+  const zhangPassword = (password && String(password).trim()) || 'Passw0rd521';
+  const zhangHash = bcrypt.hashSync(zhangPassword, 10);
+  const zhangNickname = String(nickname).trim();
+  const zhangAvatar = (avatar && String(avatar).trim()) || 'images/avatar1.svg';
+  const zhangCreatedAt = zhangFormatTime(new Date());
+  const zhangId = await zhangUserModel.zhangCreate({
+    username: zhangUsername,
+    password: zhangHash,
+    nickname: zhangNickname,
+    avatar: zhangAvatar,
+    createdAt: zhangCreatedAt
+  });
+  res.json({
+    code: 0,
+    msg: '新增成功',
+    data: {
+      id: zhangId,
+      username: zhangUsername,
+      nickname: zhangNickname,
+      avatar: zhangAvatar,
+      created_at: zhangCreatedAt
+    }
+  });
+}
+
+// 扩展: POST /api/admin/comment/add 后台新增评论（校验微博与用户存在）
+async function zhangCommentAdd(req, res) {
+  const { weibo_id, user_id, content } = req.body || {};
+  const zhangWeiboId = parseInt(weibo_id, 10);
+  const zhangUserId = parseInt(user_id, 10);
+  if (!zhangWeiboId || !zhangUserId || !content || !String(content).trim()) {
+    return res.json({ code: 1003, msg: '微博ID、用户ID与评论内容不能为空', data: null });
+  }
+  const zhangWeibo = await zhangWeiboModel.zhangFindById(zhangWeiboId);
+  if (!zhangWeibo) {
+    return res.json({ code: 1004, msg: '微博不存在', data: null });
+  }
+  const zhangUser = await zhangUserModel.zhangFindById(zhangUserId);
+  if (!zhangUser) {
+    return res.json({ code: 1004, msg: '用户不存在', data: null });
+  }
+  const zhangContent = String(content).trim();
+  const zhangCreatedAt = zhangFormatTime(new Date());
+  const zhangId = await zhangCommentModel.zhangCreate({
+    weiboId: zhangWeiboId,
+    userId: zhangUserId,
+    content: zhangContent,
+    createdAt: zhangCreatedAt
+  });
+  res.json({
+    code: 0,
+    msg: '新增成功',
+    data: {
+      id: zhangId,
+      weibo_id: zhangWeiboId,
+      user_id: zhangUserId,
+      nickname: zhangUser.nickname,
+      content: zhangContent,
+      created_at: zhangCreatedAt
+    }
+  });
+}
+
 // 扩展: PUT /api/admin/user/:id 后台编辑用户（昵称 / 头像）
 async function zhangUserUpdate(req, res) {
   const zhangId = parseInt(req.params.id, 10);
@@ -217,8 +293,10 @@ module.exports = {
   zhangUserList,
   zhangCommentList,
   zhangStat,
+  zhangUserAdd,
   zhangUserUpdate,
   zhangUserDelete,
+  zhangCommentAdd,
   zhangCommentUpdate,
   zhangCommentDelete
 };

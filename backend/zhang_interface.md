@@ -1,6 +1,6 @@
 <!--
 /**
- * 文件说明: 微博移动端项目后端接口文档（17 个接口的路径、方法、参数、响应与修改时间）
+ * 文件说明: 微博移动端项目后端接口文档（19 个接口的路径、方法、参数、响应与修改时间）
  * 姓名：【张海玉】 | 学号：【24001010521】
  * 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
  */
@@ -232,4 +232,34 @@
 
 ```json
 {"code":0,"msg":"删除成功","data":null}
+```
+
+### 18. POST /api/admin/user/add
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/admin/user/add` | POST | JSON：`{"username":"zhang_addtest","nickname":"后台新增用户","password":"","avatar":"images/avatar1.svg"}`；password 留空默认 `Passw0rd521`，avatar 可选 | `data:{id,username,nickname,avatar,created_at}`；缺参 → 1003；重名 → 1001；未登录 → HTTP 401 | 2026-11-30 |
+
+响应示例：
+
+```json
+{"code":0,"msg":"新增成功","data":{"id":14,"username":"zhang_addtest","nickname":"后台新增用户","avatar":"images/avatar1.svg","created_at":"2026-12-03 18:30:00"}}
+```
+
+用户名重复示例：
+
+```json
+{"code":1001,"msg":"用户名已存在","data":null}
+```
+
+### 19. POST /api/admin/comment/add
+
+| 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
+| --- | --- | --- | --- | --- |
+| `/api/admin/comment/add` | POST | JSON：`{"weibo_id":1,"user_id":2,"content":"后台新增的一条评论"}` | `data:{id,weibo_id,user_id,nickname,content,created_at}`；缺参 → 1003；微博/用户不存在 → 1004；未登录 → HTTP 401 | 2026-11-30 |
+
+响应示例：
+
+```json
+{"code":0,"msg":"新增成功","data":{"id":25,"weibo_id":1,"user_id":2,"nickname":"旅游笔记","content":"后台新增的一条评论","created_at":"2026-12-03 18:30:00"}}
 ```

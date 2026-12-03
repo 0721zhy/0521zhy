@@ -13,6 +13,7 @@
 - 字符集：`utf8mb4`
 - 表：`zhang_user`、`zhang_weibo`、`zhang_comment`、`zhang_token`
 - 测试数据：用户 13 条、微博 18 条、评论 24 条
+- 后台新增用户 / 评论直接写入现有 `zhang_user` / `zhang_comment` 表，无新增表结构，不影响下方重建 SQL
 
 ## 一、重建步骤
 

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!--
   文件说明: 后台用户管理页(后台 5 页之四)
-  功能: 访问守卫 / 用户名+昵称关键字搜索 / 分页 / 编辑弹层(昵称+头像) /
-        删除二次确认(级联删除其微博与评论) / 表格不含密码列
-  数据: GET /api/admin/user/list(不返回 password) / PUT /api/admin/user/:id / DELETE /api/admin/user/:id
+  功能: 访问守卫 / 用户名+昵称关键字搜索 / 分页 / 新增弹层(用户名+昵称+密码+头像) /
+        编辑弹层(昵称+头像) / 删除二次确认(级联删除其微博与评论) / 表格不含密码列
+  数据: GET /api/admin/user/list(不返回 password) / POST /api/admin/user/add /
+        PUT /api/admin/user/:id / DELETE /api/admin/user/:id
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
@@ -123,19 +124,22 @@
 
     <div class="zhang_admin-body">
       <main class="zhang_admin-main">
-        <!-- 用户列表面板: 用户无新增(由前台注册产生), 仅搜索 / 编辑 / 删除 -->
+        <!-- 用户列表面板: 工具条(搜索+新增) / 表格 / 分页 -->
         <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="用户管理">
           <div class="zhang_admin-panel__head">
             <h2 class="zhang_admin-panel__title">用户管理</h2>
-            <span class="zhang_page-info">用户由前台注册产生, 支持编辑与删除</span>
+            <span class="zhang_page-info">支持新增、编辑与删除</span>
           </div>
 
-          <!-- 工具条: 用户名 / 昵称关键字搜索 -->
+          <!-- 工具条: 用户名 / 昵称关键字搜索 + 新增用户 -->
           <div class="zhang_admin-toolbar">
             <input class="zhang_input" type="search" id="zhang_user_kw"
                    placeholder="按用户名 / 昵称关键字搜索" maxlength="30">
             <button class="zhang_btn zhang_btn--primary zhang_btn--small" id="zhang_user_search_btn" type="button">
               <i class="iconfont icon-sousuo"></i> 搜索
+            </button>
+            <button class="zhang_admin-btn" id="zhang_user_add_btn" type="button">
+              <i class="ri-add-line"></i> 新增用户
             </button>
           </div>
 
@@ -226,6 +230,70 @@
           <div class="zhang_admin-modal__foot">
             <button class="zhang_btn" id="zhang_user_cancel" type="button">取消</button>
             <button class="zhang_btn zhang_btn--primary" id="zhang_user_save" type="submit">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新增用户弹层(用户名 / 昵称 / 密码 / 头像) -->
+  <div class="zhang_admin-modal" id="zhang_user_add_modal" hidden>
+    <div class="zhang_admin-modal__mask" id="zhang_user_add_mask"></div>
+    <div class="zhang_admin-modal__card animate__animated animate__fadeInUp">
+      <div class="zhang_admin-modal__head">
+        <span>新增用户</span>
+        <button class="zhang_admin-modal__close" id="zhang_user_add_close" type="button" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <form id="zhang_user_add_form" class="zhang_admin-form" novalidate>
+        <div class="zhang_form">
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_add_username">用户名</label>
+            <input class="zhang_input" id="zhang_user_add_username" type="text"
+                   placeholder="登录用户名, 需唯一" maxlength="16">
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_add_nickname">昵称</label>
+            <input class="zhang_input" id="zhang_user_add_nickname" type="text"
+                   placeholder="显示昵称" maxlength="20">
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_add_password">密码</label>
+            <input class="zhang_input" id="zhang_user_add_password" type="password"
+                   placeholder="留空默认 Passw0rd521" maxlength="18">
+          </div>
+
+          <!-- 头像路径: 下拉候选(avatar1~12.svg)也可手动输入 -->
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_user_add_avatar">头像路径(可选)</label>
+            <input class="zhang_input" id="zhang_user_add_avatar" list="zhang_user_add_avatar_list"
+                   placeholder="可选预置头像或输入自定义路径" maxlength="100">
+            <datalist id="zhang_user_add_avatar_list">
+              <option value="images/avatar1.svg"></option>
+              <option value="images/avatar2.svg"></option>
+              <option value="images/avatar3.svg"></option>
+              <option value="images/avatar4.svg"></option>
+              <option value="images/avatar5.svg"></option>
+              <option value="images/avatar6.svg"></option>
+              <option value="images/avatar7.svg"></option>
+              <option value="images/avatar8.svg"></option>
+              <option value="images/avatar9.svg"></option>
+              <option value="images/avatar10.svg"></option>
+              <option value="images/avatar11.svg"></option>
+              <option value="images/avatar12.svg"></option>
+            </datalist>
+            <div class="zhang_admin-form-img">
+              <img id="zhang_user_add_avatar_preview" src="images/avatar1.svg" alt="头像预览">
+              <span class="zhang_page-info">留空使用默认头像</span>
+            </div>
+          </div>
+
+          <div class="zhang_admin-modal__foot">
+            <button class="zhang_btn" id="zhang_user_add_cancel" type="button">取消</button>
+            <button class="zhang_btn zhang_btn--primary" id="zhang_user_add_save" type="submit">保存</button>
           </div>
         </div>
       </form>

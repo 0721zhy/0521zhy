@@ -2,9 +2,9 @@
 <!--
   文件说明: 后台评论管理页(后台 5 页之五)
   功能: 访问守卫 / 内容关键字搜索 + 所属微博 id 过滤 / 分页 /
-        编辑弹层(修改评论内容) / 删除二次确认
+        新增弹层(微博ID+用户ID+评论内容) / 编辑弹层(修改评论内容) / 删除二次确认
   数据: GET /api/admin/comment/list(含 weibo_id, weibo_content, 评论人昵称) /
-        PUT /api/admin/comment/:id / DELETE /api/admin/comment/:id
+        POST /api/admin/comment/add / PUT /api/admin/comment/:id / DELETE /api/admin/comment/:id
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
@@ -108,14 +108,14 @@
 
     <div class="zhang_admin-body">
       <main class="zhang_admin-main">
-        <!-- 评论列表面板: 评论无新增(由前台详情页产生), 仅搜索 / 编辑 / 删除 -->
+        <!-- 评论列表面板: 工具条(搜索+新增) / 表格 / 分页 -->
         <section class="zhang_admin-panel animate__animated animate__fadeIn" aria-label="评论管理">
           <div class="zhang_admin-panel__head">
             <h2 class="zhang_admin-panel__title">评论管理</h2>
-            <span class="zhang_page-info">评论由前台详情页产生, 支持编辑与删除</span>
+            <span class="zhang_page-info">支持新增、编辑与删除</span>
           </div>
 
-          <!-- 工具条: 内容关键字(走后端 kw 参数) + 所属微博 id(前端当前页过滤) -->
+          <!-- 工具条: 内容关键字(走后端 kw 参数) + 所属微博 id(前端当前页过滤) + 新增评论 -->
           <div class="zhang_admin-toolbar">
             <input class="zhang_input" type="search" id="zhang_comment_kw"
                    placeholder="按评论内容关键字搜索" maxlength="30">
@@ -123,6 +123,9 @@
                    placeholder="按所属微博 id 过滤" min="1" style="max-width:150px">
             <button class="zhang_btn zhang_btn--primary zhang_btn--small" id="zhang_comment_search_btn" type="button">
               <i class="iconfont icon-sousuo"></i> 搜索
+            </button>
+            <button class="zhang_admin-btn" id="zhang_comment_add_btn" type="button">
+              <i class="ri-add-line"></i> 新增评论
             </button>
           </div>
 
@@ -187,6 +190,45 @@
           <div class="zhang_admin-modal__foot">
             <button class="zhang_btn" id="zhang_comment_cancel" type="button">取消</button>
             <button class="zhang_btn zhang_btn--primary" id="zhang_comment_save" type="submit">保存</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新增评论弹层(微博ID / 用户ID / 评论内容) -->
+  <div class="zhang_admin-modal" id="zhang_comment_add_modal" hidden>
+    <div class="zhang_admin-modal__mask" id="zhang_comment_add_mask"></div>
+    <div class="zhang_admin-modal__card animate__animated animate__fadeInUp">
+      <div class="zhang_admin-modal__head">
+        <span>新增评论</span>
+        <button class="zhang_admin-modal__close" id="zhang_comment_add_close" type="button" aria-label="关闭">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <form id="zhang_comment_add_form" class="zhang_admin-form" novalidate>
+        <div class="zhang_form">
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_comment_add_wid">微博ID</label>
+            <input class="zhang_input" id="zhang_comment_add_wid" type="number"
+                   placeholder="评论所属微博的 id" min="1">
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_comment_add_uid">用户ID</label>
+            <input class="zhang_input" id="zhang_comment_add_uid" type="number"
+                   placeholder="评论人的用户 id" min="1">
+          </div>
+
+          <div class="zhang_form-item">
+            <label class="zhang_label" for="zhang_comment_add_content">评论内容</label>
+            <textarea class="zhang_textarea" id="zhang_comment_add_content" maxlength="300"
+                      placeholder="请输入评论内容"></textarea>
+          </div>
+
+          <div class="zhang_admin-modal__foot">
+            <button class="zhang_btn" id="zhang_comment_add_cancel" type="button">取消</button>
+            <button class="zhang_btn zhang_btn--primary" id="zhang_comment_add_save" type="submit">保存</button>
           </div>
         </div>
       </form>

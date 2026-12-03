@@ -1,8 +1,10 @@
 /**
  * 文件说明: 后台用户管理页脚本
  *          访问守卫 / 用户名+昵称关键字搜索 / 分页 /
- *          编辑弹层(昵称+头像路径, 头像实时预览) / 删除二次确认(级联删其微博与评论)
- *          数据: GET /api/admin/user/list(不含 password) / PUT /api/admin/user/:id / DELETE /api/admin/user/:id
+ *          新增弹层(用户名+昵称+密码+头像路径) / 编辑弹层(昵称+头像路径, 头像实时预览) /
+ *          删除二次确认(级联删其微博与评论)
+ *          数据: GET /api/admin/user/list(不含 password) / POST /api/admin/user/add /
+ *                PUT /api/admin/user/:id / DELETE /api/admin/user/:id
  * 姓名：【张海玉】 | 学号：【24001010521】
  * 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
  */
@@ -168,7 +170,65 @@ function zhangRefreshAvatarPreview() {
 }
 
 /* ============================================================
-   八、弹层提交: PUT /api/admin/user/:id {nickname, avatar}, 成功后刷新当前页
+   八、新增用户弹层: 打开时清空表单并设置默认头像;
+   提交 POST /api/admin/user/add, 密码留空由后端使用默认密码
+   ============================================================ */
+function zhangOpenUserAddModal() {
+  document.getElementById('zhang_user_add_username').value = '';
+  document.getElementById('zhang_user_add_nickname').value = '';
+  document.getElementById('zhang_user_add_password').value = '';
+  document.getElementById('zhang_user_add_avatar').value = 'images/avatar1.svg';
+  zhangRefreshAddAvatarPreview();
+  document.getElementById('zhang_user_add_modal').removeAttribute('hidden');
+}
+
+function zhangCloseUserAddModal() {
+  document.getElementById('zhang_user_add_modal').setAttribute('hidden', '');
+}
+
+/* 新增弹层头像输入变化时更新预览 */
+function zhangRefreshAddAvatarPreview() {
+  var preview = document.getElementById('zhang_user_add_avatar_preview');
+  var path = document.getElementById('zhang_user_add_avatar').value.trim();
+  preview.style.display = '';
+  preview.src = path || 'images/avatar1.svg';
+}
+
+async function zhangSubmitUserAdd(event) {
+  event.preventDefault();
+  var username = document.getElementById('zhang_user_add_username').value.trim();
+  var nickname = document.getElementById('zhang_user_add_nickname').value.trim();
+  var password = document.getElementById('zhang_user_add_password').value.trim();
+  var avatar = document.getElementById('zhang_user_add_avatar').value.trim();
+
+  if (!username) {
+    zhangToast('用户名不能为空');
+    return;
+  }
+  if (!nickname) {
+    zhangToast('昵称不能为空');
+    return;
+  }
+
+  try {
+    var json = await zhangHttp('/api/admin/user/add', {
+      method: 'POST',
+      data: { username: username, nickname: nickname, password: password, avatar: avatar }
+    });
+    if (json.code !== 0) {
+      zhangToast(json.msg || '新增失败');
+      return;
+    }
+    zhangToast('用户已新增');
+    zhangCloseUserAddModal();
+    zhangLoadUserList();
+  } catch (err) {
+    /* 网络异常: zhangHttp 已统一 toast */
+  }
+}
+
+/* ============================================================
+   九、弹层提交: PUT /api/admin/user/:id {nickname, avatar}, 成功后刷新当前页
    ============================================================ */
 async function zhangSubmitUser(event) {
   event.preventDefault();
@@ -197,7 +257,7 @@ async function zhangSubmitUser(event) {
 }
 
 /* ============================================================
-   九、删除用户: confirm 二次确认 → DELETE /api/admin/user/:id;
+   十、删除用户: confirm 二次确认 → DELETE /api/admin/user/:id;
    后端会级联删除其微博、评论与登录 token; 当前页删空时回退一页
    ============================================================ */
 async function zhangDeleteUser(id, nickname) {
@@ -223,7 +283,7 @@ async function zhangDeleteUser(id, nickname) {
 }
 
 /* ============================================================
-   十、表格操作事件委托(编辑 / 删除按钮)
+   十一、表格操作事件委托(编辑 / 删除按钮)
    ============================================================ */
 function zhangBindTableActions() {
   document.getElementById('zhang_user_tbody').addEventListener('click', function (e) {
@@ -244,7 +304,7 @@ function zhangBindTableActions() {
 }
 
 /* ============================================================
-   十一、退出登录与初始化
+   十二、退出登录与初始化
    ============================================================ */
 function zhangLogout() {
   if (!window.confirm('确定退出后台管理系统吗?')) {
@@ -271,6 +331,18 @@ function zhangInitUserPage() {
       this.style.display = 'none';
     });
   document.getElementById('zhang_user_form').addEventListener('submit', zhangSubmitUser);
+
+  // 新增弹层: 打开 / 取消 / 关闭 / 点遮罩关闭 / 头像路径实时预览
+  document.getElementById('zhang_user_add_btn').addEventListener('click', zhangOpenUserAddModal);
+  document.getElementById('zhang_user_add_cancel').addEventListener('click', zhangCloseUserAddModal);
+  document.getElementById('zhang_user_add_close').addEventListener('click', zhangCloseUserAddModal);
+  document.getElementById('zhang_user_add_mask').addEventListener('click', zhangCloseUserAddModal);
+  document.getElementById('zhang_user_add_avatar').addEventListener('input', zhangRefreshAddAvatarPreview);
+  document.getElementById('zhang_user_add_avatar_preview')
+    .addEventListener('error', function () {
+      this.style.display = 'none';
+    });
+  document.getElementById('zhang_user_add_form').addEventListener('submit', zhangSubmitUserAdd);
 
   document.getElementById('zhang_logout_btn').addEventListener('click', zhangLogout);
 

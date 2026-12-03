@@ -30,6 +30,8 @@ zhangRouter.get('/admin/user/list', zhangAuth, zhangAdminController.zhangUserLis
 zhangRouter.get('/admin/comment/list', zhangAuth, zhangAdminController.zhangCommentList);
 zhangRouter.get('/admin/stat', zhangAuth, zhangAdminController.zhangStat);
 // 扩展接口
+zhangRouter.post('/admin/user/add', zhangAuth, zhangAdminController.zhangUserAdd);
+zhangRouter.post('/admin/comment/add', zhangAuth, zhangAdminController.zhangCommentAdd);
 zhangRouter.put('/admin/user/:id', zhangAuth, zhangAdminController.zhangUserUpdate);
 zhangRouter.delete('/admin/user/:id', zhangAuth, zhangAdminController.zhangUserDelete);
 zhangRouter.put('/admin/comment/:id', zhangAuth, zhangAdminController.zhangCommentUpdate);

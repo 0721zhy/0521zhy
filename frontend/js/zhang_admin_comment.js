@@ -1,8 +1,9 @@
 /**
  * 文件说明: 后台评论管理页脚本
  *          访问守卫 / 内容关键字搜索(后端 kw) + 所属微博 id 过滤(前端当前页过滤) /
- *          分页 / 编辑弹层(修改评论内容) / 删除二次确认
- *          数据: GET /api/admin/comment/list / PUT /api/admin/comment/:id / DELETE /api/admin/comment/:id
+ *          分页 / 新增弹层(微博ID+用户ID+评论内容) / 编辑弹层(修改评论内容) / 删除二次确认
+ *          数据: GET /api/admin/comment/list / POST /api/admin/comment/add /
+ *                PUT /api/admin/comment/:id / DELETE /api/admin/comment/:id
  *          说明: 后端列表接口仅支持 kw 参数, 故 weibo_id 过滤在当前页数据上本地完成
  * 姓名：【张海玉】 | 学号：【24001010521】
  * 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
@@ -175,7 +176,58 @@ function zhangCloseCommentModal() {
 }
 
 /* ============================================================
-   八、弹层提交: PUT /api/admin/comment/:id {content}, 成功后刷新当前页
+   八、新增评论弹层: 打开时清空表单;
+   提交 POST /api/admin/comment/add {weibo_id, user_id, content}
+   ============================================================ */
+function zhangOpenCommentAddModal() {
+  document.getElementById('zhang_comment_add_wid').value = '';
+  document.getElementById('zhang_comment_add_uid').value = '';
+  document.getElementById('zhang_comment_add_content').value = '';
+  document.getElementById('zhang_comment_add_modal').removeAttribute('hidden');
+}
+
+function zhangCloseCommentAddModal() {
+  document.getElementById('zhang_comment_add_modal').setAttribute('hidden', '');
+}
+
+async function zhangSubmitCommentAdd(event) {
+  event.preventDefault();
+  var wid = parseInt(document.getElementById('zhang_comment_add_wid').value, 10);
+  var uid = parseInt(document.getElementById('zhang_comment_add_uid').value, 10);
+  var content = document.getElementById('zhang_comment_add_content').value.trim();
+
+  if (!wid) {
+    zhangToast('请输入微博ID');
+    return;
+  }
+  if (!uid) {
+    zhangToast('请输入用户ID');
+    return;
+  }
+  if (!content) {
+    zhangToast('评论内容不能为空');
+    return;
+  }
+
+  try {
+    var json = await zhangHttp('/api/admin/comment/add', {
+      method: 'POST',
+      data: { weibo_id: wid, user_id: uid, content: content }
+    });
+    if (json.code !== 0) {
+      zhangToast(json.msg || '新增失败');
+      return;
+    }
+    zhangToast('评论已新增');
+    zhangCloseCommentAddModal();
+    zhangLoadCommentList();
+  } catch (err) {
+    /* 网络异常: zhangHttp 已统一 toast */
+  }
+}
+
+/* ============================================================
+   九、弹层提交: PUT /api/admin/comment/:id {content}, 成功后刷新当前页
    ============================================================ */
 async function zhangSubmitComment(event) {
   event.preventDefault();
@@ -202,7 +254,7 @@ async function zhangSubmitComment(event) {
 }
 
 /* ============================================================
-   九、删除评论: confirm 二次确认 → DELETE /api/admin/comment/:id;
+   十、删除评论: confirm 二次确认 → DELETE /api/admin/comment/:id;
    当前页删空时回退一页
    ============================================================ */
 async function zhangDeleteComment(id) {
@@ -229,7 +281,7 @@ async function zhangDeleteComment(id) {
 }
 
 /* ============================================================
-   十、表格操作事件委托(编辑 / 删除按钮)
+   十一、表格操作事件委托(编辑 / 删除按钮)
    ============================================================ */
 function zhangBindTableActions() {
   document.getElementById('zhang_comment_tbody').addEventListener('click', function (e) {
@@ -250,7 +302,7 @@ function zhangBindTableActions() {
 }
 
 /* ============================================================
-   十一、退出登录与初始化
+   十二、退出登录与初始化
    ============================================================ */
 function zhangLogout() {
   if (!window.confirm('确定退出后台管理系统吗?')) {
@@ -272,6 +324,13 @@ function zhangInitCommentPage() {
   document.getElementById('zhang_comment_modal_close').addEventListener('click', zhangCloseCommentModal);
   document.getElementById('zhang_comment_modal_mask').addEventListener('click', zhangCloseCommentModal);
   document.getElementById('zhang_comment_form').addEventListener('submit', zhangSubmitComment);
+
+  // 新增弹层: 打开 / 取消 / 关闭 / 点遮罩关闭
+  document.getElementById('zhang_comment_add_btn').addEventListener('click', zhangOpenCommentAddModal);
+  document.getElementById('zhang_comment_add_cancel').addEventListener('click', zhangCloseCommentAddModal);
+  document.getElementById('zhang_comment_add_close').addEventListener('click', zhangCloseCommentAddModal);
+  document.getElementById('zhang_comment_add_mask').addEventListener('click', zhangCloseCommentAddModal);
+  document.getElementById('zhang_comment_add_form').addEventListener('submit', zhangSubmitCommentAdd);
 
   document.getElementById('zhang_logout_btn').addEventListener('click', zhangLogout);
 
