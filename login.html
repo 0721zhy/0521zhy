@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微博 - 登录</title>
+  <!--
+    文件说明: 登录页(用户名/密码正则校验 + submit 拦截 + blur 即时校验 + token 写入)
+    姓名: zhang521（请替换为真实姓名拼音）
+    学号: zhang521（请替换为真实学号）
+    时间: 2026-12
+  -->
+  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/zhang521_main.css">
+  <style>
+    /* 登录页私有样式: 品牌区 / 登录卡片 / 底部链接 / 演示账号提示 */
+    .zhang521_auth-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 36px var(--zhang521-gap) 12px;
+    }
+
+    .zhang521_auth-hero img {
+      width: 72px;
+    }
+
+    .zhang521_auth-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--zhang521-text-main);
+    }
+
+    .zhang521_auth-sub {
+      font-size: 13px;
+      color: var(--zhang521-text-light);
+    }
+
+    .zhang521_auth-card {
+      margin: var(--zhang521-gap);
+      padding: var(--zhang521-gap-lg);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    .zhang521_auth-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--zhang521-gap);
+      font-size: 13px;
+      color: var(--zhang521-text-sub);
+    }
+
+    .zhang521_auth-foot a {
+      color: var(--zhang521-primary);
+      font-weight: 600;
+    }
+
+    .zhang521_form-tip {
+      margin-top: var(--zhang521-gap);
+      padding: 0 var(--zhang521-gap);
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--zhang521-text-light);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="zhang521_app">
+    <!-- 页头: 返回 + 标题 -->
+    <header class="zhang521_header">
+      <a class="zhang521_header__side" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-line"></i></a>
+      <h1 class="zhang521_header__title">登录</h1>
+      <a class="zhang521_header__side" href="about.html" aria-label="关于本站"><i class="ri-information-line"></i></a>
+    </header>
+
+    <main class="zhang521_main">
+      <!-- 品牌区 -->
+      <section class="zhang521_auth-hero animate__animated animate__fadeInDown">
+        <img src="images/logo.svg" alt="微博 logo">
+        <h2 class="zhang521_auth-title">欢迎回来</h2>
+        <p class="zhang521_auth-sub">登录后可发布 AI 文案、收藏喜欢的微博</p>
+      </section>
+
+      <!-- 登录表单(JS 效果3, 规划 6.1-3: 正则校验 + blur 即时校验) -->
+      <section class="zhang521_auth-card">
+        <form id="zhang521_login-form" novalidate>
+          <div class="zhang521_form-item">
+            <label class="zhang521_label" for="zhang521_login-username">用户名</label>
+            <input class="zhang521_input" type="text" id="zhang521_login-username"
+                   placeholder="4~16 位字母数字下划线" autocomplete="username">
+            <p class="zhang521_error" id="zhang521_login-username-err">用户名需为 4~16 位字母数字下划线</p>
+          </div>
+          <div class="zhang521_form-item">
+            <label class="zhang521_label" for="zhang521_login-password">密码</label>
+            <input class="zhang521_input" type="password" id="zhang521_login-password"
+                   placeholder="6~18 位" autocomplete="current-password">
+            <p class="zhang521_error" id="zhang521_login-password-err">密码长度需为 6~18 位</p>
+          </div>
+          <p class="zhang521_error" id="zhang521_login-form-err"></p>
+          <button class="zhang521_btn zhang521_btn--primary zhang521_btn--block" type="submit" id="zhang521_login-btn">
+            登 录
+          </button>
+          <div class="zhang521_auth-foot">
+            <span>还没有账号?</span>
+            <a href="register.html">去注册 <i class="ri-arrow-right-line"></i></a>
+          </div>
+        </form>
+      </section>
+
+      <!-- 演示账号提示(便于课程演示验收) -->
+      <p class="zhang521_form-tip">
+        演示账号: zhang521_shuzhang / Passw0rd521<br>
+        更多演示账号详见 backend/zhang521_db.js 测试数据
+      </p>
+    </main>
+
+    <!-- 页脚: 版权信息 -->
+    <footer class="zhang521_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
+      <p>作者: zhang521 · 2026-12 · <a href="about.html">关于本站</a></p>
+    </footer>
+  </div>
+
+  <script src="js/zhang521_common.js"></script>
+  <script src="js/zhang521_login.js"></script>
+</body>
+</html>

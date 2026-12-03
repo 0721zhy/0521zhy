@@ -13,13 +13,24 @@ const zhang521Router = express.Router();
 const zhang521Fields =
   'w.id, w.user_id, u.nickname, u.avatar, w.content, w.image, w.topic, w.views, w.created_at';
 
-// 1. GET /api/weibo/list?page=1&size=10&topic=xxx 微博分页列表（topic 模糊筛选，created_at 倒序）
+// 1. GET /api/weibo/list?page=1&size=10&topic=xxx&user_id=2
+//    微博分页列表（topic 模糊筛选、user_id 可选按作者过滤，created_at 倒序）
 zhang521Router.get('/list', (req, res) => {
   const zhang521Page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const zhang521Size = Math.max(1, parseInt(req.query.size, 10) || 10);
   const zhang521Topic = String(req.query.topic || '').trim();
-  const zhang521Where = zhang521Topic ? 'WHERE w.topic LIKE ?' : '';
-  const zhang521Params = zhang521Topic ? [`%${zhang521Topic}%`] : [];
+  const zhang521UserId = parseInt(req.query.user_id, 10) || 0;
+  const zhang521Conds = [];
+  const zhang521Params = [];
+  if (zhang521Topic) {
+    zhang521Conds.push('w.topic LIKE ?');
+    zhang521Params.push(`%${zhang521Topic}%`);
+  }
+  if (zhang521UserId) {
+    zhang521Conds.push('w.user_id = ?');
+    zhang521Params.push(zhang521UserId);
+  }
+  const zhang521Where = zhang521Conds.length ? 'WHERE ' + zhang521Conds.join(' AND ') : '';
 
   const zhang521Total = zhang521Db
     .prepare(`SELECT COUNT(*) AS c FROM zhang521_weibo w ${zhang521Where}`)

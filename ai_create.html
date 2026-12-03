@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微博 - AI 文案生成</title>
+  <!--
+    文件说明: AI 文案生成页(Canvas 粒子背景 / 主题输入生成 / 防重复提交 /
+              fallback 提示 / navigator.clipboard 一键复制)
+    姓名: zhang521（请替换为真实姓名拼音）
+    学号: zhang521（请替换为真实学号）
+    时间: 2026-12
+  -->
+  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/zhang521_main.css">
+  <style>
+    /* AI 页私有样式: 应用容器透明露出粒子 Canvas / 生成面板 / 结果卡片 / 使用说明 */
+    .zhang521_logo {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    /* 让应用容器透明, 露出底层粒子 Canvas(动画3, 规划 6.2-3) */
+    .zhang521_app {
+      background-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(160deg, #fff2f2 0%, #f5f6f7 55%);
+    }
+
+    .zhang521_ai-hero {
+      margin: var(--zhang521-gap);
+      padding: 22px var(--zhang521-gap);
+      text-align: center;
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    .zhang521_ai-hero i {
+      font-size: 42px;
+      color: var(--zhang521-primary);
+    }
+
+    .zhang521_ai-hero h2 {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--zhang521-text-main);
+    }
+
+    .zhang521_ai-hero p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--zhang521-text-light);
+    }
+
+    .zhang521_ai-panel {
+      margin: var(--zhang521-gap);
+      padding: var(--zhang521-gap-lg);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    /* 生成中加载图标旋转(复用全局 zhang521Spin 关键帧) */
+    .zhang521_ai-spin {
+      animation: zhang521Spin 0.8s linear infinite;
+    }
+
+    .zhang521_ai-result {
+      margin: var(--zhang521-gap);
+      padding: var(--zhang521-gap-lg);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    .zhang521_ai-result__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .zhang521_ai-result__head h3 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--zhang521-text-main);
+    }
+
+    .zhang521_ai-result__head h3 i {
+      color: var(--zhang521-primary);
+    }
+
+    .zhang521_ai-result__text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--zhang521-text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* fallback 降级提示条 */
+    .zhang521_ai-notice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--zhang521-accent);
+      background-color: rgba(255, 130, 0, 0.08);
+      border-radius: var(--zhang521-radius-sm);
+    }
+
+    .zhang521_ai-ops {
+      margin-top: 12px;
+    }
+
+    /* 使用说明 */
+    .zhang521_ai-tips {
+      margin: var(--zhang521-gap);
+      padding: var(--zhang521-gap);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    .zhang521_ai-tips h3 {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--zhang521-text-main);
+    }
+
+    .zhang521_ai-tips li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--zhang521-text-sub);
+    }
+
+    .zhang521_ai-tips li i {
+      color: var(--zhang521-primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas 粒子背景容器(动画3, 规划 6.2-3, 由 zhang521InitParticles 驱动) -->
+  <canvas class="zhang521_particles"></canvas>
+
+  <div class="zhang521_app">
+    <!-- 页头 -->
+    <header class="zhang521_header">
+      <a class="zhang521_header__side" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-line"></i></a>
+      <h1 class="zhang521_header__title">AI 文案生成</h1>
+      <a class="zhang521_header__side" href="about.html" aria-label="关于本站"><i class="ri-information-line"></i></a>
+    </header>
+
+    <main class="zhang521_main">
+      <!-- 功能说明区 -->
+      <section class="zhang521_ai-hero animate__animated animate__fadeInDown" aria-label="功能说明">
+        <i class="ri-robot-line"></i>
+        <h2>AI 微博文案助手</h2>
+        <p>输入一个主题, AI 帮你生成一条可直接发布的微博文案</p>
+      </section>
+
+      <!-- 主题输入与生成(JS 效果: 防重复提交 + loading 态) -->
+      <section class="zhang521_ai-panel" aria-label="生成表单">
+        <form id="zhang521_ai-form" novalidate>
+          <div class="zhang521_form-item">
+            <label class="zhang521_label" for="zhang521_ai-topic">微博主题</label>
+            <input class="zhang521_input" type="text" id="zhang521_ai-topic" maxlength="30"
+                   placeholder="例如: 秋天的第一杯奶茶">
+            <p class="zhang521_error" id="zhang521_ai-topic-err">主题不能为空</p>
+          </div>
+          <button class="zhang521_btn zhang521_btn--primary zhang521_btn--block" type="submit" id="zhang521_ai-btn">
+            <i class="ri-send-plane-line"></i> 生成文案
+          </button>
+        </form>
+      </section>
+
+      <!-- 生成结果卡片(成功后渲染) -->
+      <section class="zhang521_ai-result zhang521_hidden" id="zhang521_ai-result" aria-label="生成结果">
+        <div class="zhang521_ai-result__head">
+          <h3><i class="ri-double-quotes-l"></i>生成结果</h3>
+          <span class="zhang521_topic zhang521_breathe" id="zhang521_ai-result-topic"># 主题 #</span>
+        </div>
+        <p class="zhang521_ai-result__text" id="zhang521_ai-result-text"></p>
+        <div class="zhang521_ai-notice zhang521_hidden" id="zhang521_ai-fallback">
+          <i class="ri-information-line"></i>已使用本地备用文案(大模型服务暂不可用)
+        </div>
+        <div class="zhang521_ai-ops">
+          <button class="zhang521_btn zhang521_btn--ghost zhang521_btn--block" type="button" id="zhang521_ai-copy">
+            <i class="ri-file-copy-line"></i> 一键复制
+          </button>
+        </div>
+      </section>
+
+      <!-- 使用说明 -->
+      <section class="zhang521_ai-tips" aria-label="使用说明">
+        <h3>使用说明</h3>
+        <ul>
+          <li><i class="ri-checkbox-circle-line"></i><span>输入 30 字以内的微博主题, 点击「生成文案」;</span></li>
+          <li><i class="ri-checkbox-circle-line"></i><span>生成由后端中转调用大模型完成, 约 3~10 秒, 请耐心等待;</span></li>
+          <li><i class="ri-checkbox-circle-line"></i><span>生成后可一键复制, 直接去发布页粘贴使用;</span></li>
+          <li><i class="ri-checkbox-circle-line"></i><span>每用户每分钟最多生成 5 次, 大模型不可用时自动降级为本地模板文案。</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="zhang521_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
+      <p>作者: zhang521 · 2026-12 · <a href="about.html">关于本站</a></p>
+    </footer>
+
+    <!-- 底部 Tab 栏: 当前页「发布」高亮 -->
+    <nav class="zhang521_tabbar" aria-label="底部导航">
+      <a class="zhang521_tabbar__item" href="index.html">
+        <i class="ri-home-line"></i><span>首页</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="list.html">
+        <i class="ri-price-tag-3-line"></i><span>话题</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="search.html">
+        <i class="ri-search-line"></i><span>搜索</span>
+      </a>
+      <a class="zhang521_tabbar__item zhang521_tabbar__item--active" href="ai_create.html">
+        <i class="ri-edit-circle-line"></i><span>发布</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="profile.html">
+        <i class="ri-user-line"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/zhang521_common.js"></script>
+  <script src="js/zhang521_ai.js"></script>
+</body>
+</html>

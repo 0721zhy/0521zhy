@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微博 - 我的</title>
+  <!--
+    文件说明: 个人中心(token 守卫 / 个人信息 / 我的微博-我的收藏 Tab 选项卡 /
+              收藏读写 localStorage / 资料修改弹层 / 退出登录)
+    姓名: zhang521（请替换为真实姓名拼音）
+    学号: zhang521（请替换为真实学号）
+    时间: 2026-12
+  -->
+  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="css/zhang521_main.css">
+  <style>
+    /* 个人中心私有样式: 渐变用户卡 / Tab 选项卡 / 收藏列表 / 弹层 / 头像选择网格 */
+    .zhang521_user-card {
+      padding: 26px var(--zhang521-gap) 18px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #e6162d 0%, #ff8200 100%);
+    }
+
+    .zhang521_user-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .zhang521_user-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .zhang521_user-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .zhang521_user-id {
+      margin-top: 2px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .zhang521_user-join {
+      margin-top: 6px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .zhang521_user-stats {
+      display: flex;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .zhang521_user-stat {
+      flex: 1;
+      text-align: center;
+    }
+
+    .zhang521_user-stat strong {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .zhang521_user-stat span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* Tab 选项卡(JS 效果2, 规划 6.1-2): 点击切换 active 类 */
+    .zhang521_tabs {
+      display: flex;
+      background-color: var(--zhang521-bg-card);
+      border-bottom: 1px solid var(--zhang521-border);
+    }
+
+    .zhang521_tab {
+      flex: 1;
+      padding: 12px 0;
+      font-size: 15px;
+      text-align: center;
+      color: var(--zhang521-text-sub);
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .zhang521_tab--active {
+      color: var(--zhang521-primary);
+      font-weight: 600;
+      border-bottom-color: var(--zhang521-primary);
+    }
+
+    .zhang521_panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: var(--zhang521-gap) var(--zhang521-gap) 0;
+      font-size: 14px;
+      color: var(--zhang521-text-light);
+    }
+
+    .zhang521_panel-title button {
+      font-size: 12px;
+      color: var(--zhang521-primary);
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* 收藏项卡片 */
+    .zhang521_fav-item {
+      display: flex;
+      gap: 10px;
+      margin: var(--zhang521-gap);
+      padding: var(--zhang521-gap);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius);
+      box-shadow: var(--zhang521-shadow);
+    }
+
+    .zhang521_fav-avatar {
+      width: 36px;
+      height: 36px;
+    }
+
+    .zhang521_fav-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zhang521_fav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .zhang521_fav-text {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--zhang521-text-main);
+      word-break: break-word;
+    }
+
+    .zhang521_fav-ops {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .zhang521_fav-remove {
+      color: var(--zhang521-primary);
+      background-color: transparent;
+      border: 1px solid var(--zhang521-primary);
+    }
+
+    /* 资料修改弹层: 底部上滑面板 */
+    .zhang521_modal {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 500;
+    }
+
+    .zhang521_modal__mask {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .zhang521_modal__sheet {
+      position: relative;
+      width: 100%;
+      max-width: 750px;
+      padding: var(--zhang521-gap-lg);
+      background-color: var(--zhang521-bg-card);
+      border-radius: var(--zhang521-radius) var(--zhang521-radius) 0 0;
+      animation: zhang521SheetUp 0.3s ease;
+    }
+
+    @keyframes zhang521SheetUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .zhang521_modal__sheet h3 {
+      margin-bottom: var(--zhang521-gap-lg);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .zhang521_modal__ops {
+      display: flex;
+      gap: 10px;
+      margin-top: var(--zhang521-gap);
+    }
+
+    .zhang521_modal__ops .zhang521_btn {
+      flex: 1;
+    }
+
+    /* 头像选择网格: 点击选中红框 */
+    .zhang521_avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .zhang521_avatar-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      background-color: var(--zhang521-bg-page);
+      border: 2px solid transparent;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .zhang521_avatar-grid img.zhang521_avatar--selected {
+      border-color: var(--zhang521-primary);
+      transform: scale(1.06);
+    }
+
+    .zhang521_logout-wrap {
+      padding: var(--zhang521-gap-lg) var(--zhang521-gap);
+    }
+
+    .zhang521_load-status {
+      padding: 4px 0 16px;
+      font-size: 13px;
+      color: var(--zhang521-text-light);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="zhang521_app">
+    <!-- 页头: 标题 + 关于入口 -->
+    <header class="zhang521_header">
+      <a class="zhang521_header__side" href="index.html" aria-label="返回首页"><i class="ri-arrow-left-line"></i></a>
+      <h1 class="zhang521_header__title">个人中心</h1>
+      <a class="zhang521_header__side" href="about.html" aria-label="关于本站"><i class="ri-information-line"></i></a>
+    </header>
+
+    <main class="zhang521_main">
+      <!-- 个人信息卡(接口渲染: 头像/昵称/用户名/注册时间/微博数) -->
+      <section class="zhang521_user-card animate__animated animate__fadeIn" id="zhang521_user-card" aria-label="个人信息">
+        <div class="zhang521_user-row">
+          <img class="zhang521_user-avatar" id="zhang521_user-avatar" src="images/avatar1.svg" alt="我的头像">
+          <div>
+            <h2 class="zhang521_user-name" id="zhang521_user-name">加载中…</h2>
+            <p class="zhang521_user-id" id="zhang521_user-id"></p>
+            <p class="zhang521_user-join" id="zhang521_user-join"></p>
+          </div>
+        </div>
+        <div class="zhang521_user-stats">
+          <div class="zhang521_user-stat">
+            <strong id="zhang521_stat-weibo">0</strong><span>微博</span>
+          </div>
+          <div class="zhang521_user-stat">
+            <strong id="zhang521_stat-fav">0</strong><span>收藏</span>
+          </div>
+          <div class="zhang521_user-stat">
+            <button class="zhang521_btn zhang521_btn--small" type="button" id="zhang521_edit-open"
+                    style="margin-top: 6px;">修改资料</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 选项卡: 我的微博 / 我的收藏 -->
+      <nav class="zhang521_tabs" id="zhang521_tabs" aria-label="内容切换">
+        <button type="button" class="zhang521_tab zhang521_tab--active" data-tab="weibo">我的微博</button>
+        <button type="button" class="zhang521_tab" data-tab="fav">我的收藏</button>
+      </nav>
+
+      <!-- 面板一: 我的微博(按作者 user_id 分页) -->
+      <section id="zhang521_panel-weibo" aria-label="我的微博">
+        <div id="zhang521_myweibo-box"></div>
+        <div class="zhang521_empty zhang521_hidden" id="zhang521_myweibo-empty">
+          <img src="images/empty.svg" alt="暂无微博">
+          <p>还没有发布过微博</p>
+        </div>
+        <div class="zhang521_pagination">
+          <button type="button" class="zhang521_page-btn" id="zhang521_myweibo-prev"><i class="ri-arrow-left-line"></i> 上一页</button>
+          <span class="zhang521_page-info" id="zhang521_myweibo-info">第 1 / 1 页</span>
+          <button type="button" class="zhang521_page-btn" id="zhang521_myweibo-next">下一页 <i class="ri-arrow-right-line"></i></button>
+        </div>
+      </section>
+
+      <!-- 面板二: 我的收藏(localStorage 读取渲染) -->
+      <section id="zhang521_panel-fav" class="zhang521_hidden" aria-label="我的收藏">
+        <p class="zhang521_panel-title">
+          <span>共 <span id="zhang521_fav-count">0</span> 条收藏</span>
+          <button type="button" id="zhang521_fav-clear"><i class="ri-delete-bin-line"></i> 清空</button>
+        </p>
+        <div id="zhang521_fav-list"></div>
+        <div class="zhang521_empty zhang521_hidden" id="zhang521_fav-empty">
+          <img src="images/empty.svg" alt="暂无收藏">
+          <p>暂无收藏, 去微博详情页点「收藏」吧</p>
+        </div>
+      </section>
+
+      <!-- 退出登录 -->
+      <div class="zhang521_logout-wrap">
+        <button class="zhang521_btn zhang521_btn--ghost zhang521_btn--block" type="button" id="zhang521_logout-btn">
+          <i class="ri-logout-box-line"></i> 退出登录
+        </button>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="zhang521_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
+      <p>作者: zhang521 · 2026-12 · <a href="about.html">关于本站</a></p>
+    </footer>
+
+    <!-- 资料修改弹层: 昵称 + 本地头像选择 -->
+    <div class="zhang521_modal zhang521_hidden" id="zhang521_edit-modal">
+      <div class="zhang521_modal__mask" id="zhang521_edit-mask"></div>
+      <div class="zhang521_modal__sheet">
+        <h3>修改资料</h3>
+        <div class="zhang521_form-item">
+          <label class="zhang521_label" for="zhang521_edit-nickname">昵称</label>
+          <input class="zhang521_input" type="text" id="zhang521_edit-nickname" maxlength="20" placeholder="20 字以内">
+          <p class="zhang521_error" id="zhang521_edit-nickname-err">昵称不能为空</p>
+        </div>
+        <div class="zhang521_form-item">
+          <span class="zhang521_label">选择头像</span>
+          <div class="zhang521_avatar-grid" id="zhang521_avatar-grid"></div>
+        </div>
+        <div class="zhang521_modal__ops">
+          <button class="zhang521_btn" type="button" id="zhang521_edit-cancel">取消</button>
+          <button class="zhang521_btn zhang521_btn--primary" type="button" id="zhang521_edit-save">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部 Tab 栏: 当前页「我的」高亮 -->
+    <nav class="zhang521_tabbar" aria-label="底部导航">
+      <a class="zhang521_tabbar__item" href="index.html">
+        <i class="ri-home-line"></i><span>首页</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="list.html">
+        <i class="ri-price-tag-3-line"></i><span>话题</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="search.html">
+        <i class="ri-search-line"></i><span>搜索</span>
+      </a>
+      <a class="zhang521_tabbar__item" href="ai_create.html">
+        <i class="ri-edit-circle-line"></i><span>发布</span>
+      </a>
+      <a class="zhang521_tabbar__item zhang521_tabbar__item--active" href="profile.html">
+        <i class="ri-user-line"></i><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/zhang521_common.js"></script>
+  <script src="js/zhang521_profile.js"></script>
+</body>
+</html>
