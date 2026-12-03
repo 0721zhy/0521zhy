@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420">
+  <defs>
+    <linearGradient id="wsky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5e6d3"/>
+      <stop offset="1" stop-color="#dfc3a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="420" fill="url(#wsky4)"/>
+  <circle cx="375" cy="215" r="150" fill="#ffffff" opacity="0.35"/>
+  <rect x="300" y="215" width="150" height="120" rx="16" fill="#8a5a3b"/>
+  <path d="M300 240 A38 38 0 1 1 300 310" fill="none" stroke="#8a5a3b" stroke-width="16"/>
+  <ellipse cx="375" cy="215" rx="75" ry="16" fill="#5c3a26"/>
+  <ellipse cx="375" cy="215" rx="62" ry="12" fill="#c58e5e"/>
+  <path d="M345 180 Q340 160 352 145" fill="none" stroke="#a8795a" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+  <path d="M385 172 Q380 150 392 135" fill="none" stroke="#a8795a" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="560" cy="120" r="10" fill="#a8795a" opacity="0.5"/>
+  <circle cx="180" cy="140" r="7" fill="#a8795a" opacity="0.45"/>
+  <circle cx="600" cy="300" r="8" fill="#a8795a" opacity="0.4"/>
+</svg>

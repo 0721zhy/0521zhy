@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="wlogo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a5b"/>
+      <stop offset="1" stop-color="#e6162d"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 12 C32 12 12 32 12 58 C12 74 20 88 33 96 L28 110 L46 100 C50 101 55 102 60 102 C88 102 108 82 108 58 C108 32 88 12 60 12 Z" fill="url(#wlogo)"/>
+  <circle cx="42" cy="56" r="7" fill="#ffffff"/>
+  <circle cx="78" cy="56" r="7" fill="#ffffff" opacity="0.75"/>
+  <circle cx="60" cy="56" r="7" fill="#ffffff" opacity="0.9"/>
+</svg>

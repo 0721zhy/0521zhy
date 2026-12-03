@@ -1,0 +1,929 @@
+/**
+ * 文件说明: 微博移动端全站公共样式（移动端优先，375px 设计稿基准）
+ *          包含: CSS 变量色板 / 基础重置 / 通用结构(头部·页脚·底部Tab) /
+ *          微博卡片 / 话题标签 / 表单组件 / 分页·加载·空状态 / toast /
+ *          返回顶部 / 后台管理样式 / 粒子容器 / 动画分区
+ * 姓名: zhang521（请替换为真实姓名拼音）
+ * 学号: zhang521（请替换为真实学号）
+ * 时间: 2026-12
+ */
+
+/* ============================================================
+   一、CSS 变量色板（微博风格主色调）
+   ============================================================ */
+:root {
+  /* 主色: 微博红; 辅助色: 微博橙 */
+  --zhang521-primary: #e6162d;
+  --zhang521-primary-dark: #c4122b;
+  --zhang521-accent: #ff8200;
+  /* 文字三级灰 */
+  --zhang521-text-main: #333333;
+  --zhang521-text-sub: #666666;
+  --zhang521-text-light: #999999;
+  /* 背景与卡片 */
+  --zhang521-bg-page: #f5f6f7;
+  --zhang521-bg-card: #ffffff;
+  --zhang521-border: #e8e8e8;
+  /* 圆角与间距 */
+  --zhang521-radius: 12px;
+  --zhang521-radius-sm: 8px;
+  --zhang521-gap: 12px;
+  --zhang521-gap-lg: 16px;
+  /* 结构尺寸 */
+  --zhang521-header-height: 48px;
+  --zhang521-tabbar-height: 54px;
+  --zhang521-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --zhang521-shadow-deep: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================
+   二、基础重置
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  /* 移动端点击高亮去除, 交互反馈由 :active 状态自行实现 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--zhang521-text-main);
+  background-color: var(--zhang521-bg-page);
+  /* 禁止横向滚动(3.3 布局要求) */
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+  font-weight: normal;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
+
+/* 应用主容器: 移动端全宽, PC 调试时限制 750px 居中 */
+.zhang521_app {
+  max-width: 750px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--zhang521-bg-page);
+}
+
+.zhang521_hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   三、通用结构: 头部 / 页脚 / 底部 Tab 栏
+   ============================================================ */
+.zhang521_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--zhang521-header-height);
+  padding: 0 var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-bottom: 1px solid var(--zhang521-border);
+  z-index: 100;
+}
+
+/* 头部吸顶变体: 首页/列表页搜索栏滚动时保持可见(3.3 布局) */
+.zhang521_header--sticky {
+  position: sticky;
+  top: 0;
+}
+
+.zhang521_header__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--zhang521-text-main);
+}
+
+.zhang521_header__side {
+  display: flex;
+  align-items: center;
+  gap: var(--zhang521-gap);
+  min-width: 32px;
+  font-size: 20px;
+  color: var(--zhang521-text-main);
+}
+
+/* 头部搜索栏(首页/列表页/搜索页复用) */
+.zhang521_search-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  background-color: var(--zhang521-bg-page);
+  border-radius: 999px;
+}
+
+.zhang521_search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+.zhang521_search-bar input::placeholder {
+  color: var(--zhang521-text-light);
+}
+
+/* 页脚: 课程名称 / 选题 / 作者信息 */
+.zhang521_footer {
+  padding: 20px var(--zhang521-gap) 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zhang521-text-light);
+  line-height: 1.8;
+}
+
+/* 底部 Tab 栏: 5 入口, fixed 底部, flex 均分(3.3 布局) */
+.zhang521_tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: 100%;
+  max-width: 750px;
+  height: var(--zhang521-tabbar-height);
+  background-color: var(--zhang521-bg-card);
+  border-top: 1px solid var(--zhang521-border);
+  z-index: 200;
+}
+
+.zhang521_tabbar__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--zhang521-text-sub);
+}
+
+.zhang521_tabbar__item i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* 当前页 Tab 高亮: 红色(规划 3.3) */
+.zhang521_tabbar__item--active {
+  color: var(--zhang521-primary);
+  font-weight: 600;
+}
+
+/* 主内容区: 预留底部 Tab 高度, 防止内容被遮挡 */
+.zhang521_main {
+  padding-bottom: calc(var(--zhang521-tabbar-height) + var(--zhang521-gap));
+}
+
+/* ============================================================
+   四、微博卡片(信息流核心组件)
+   ============================================================ */
+.zhang521_card {
+  margin: var(--zhang521-gap);
+  padding: var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-radius: var(--zhang521-radius);
+  box-shadow: var(--zhang521-shadow);
+
+  /* 动画1 transition: 按压上浮 2px 并加深阴影(规划 6.2-1, 0.3s ease) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zhang521_card:hover,
+.zhang521_card:active {
+  transform: translateY(-2px);
+  box-shadow: var(--zhang521-shadow-deep);
+}
+
+/* 卡片头部: 头像 + 昵称/时间 */
+.zhang521_card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+/* 头像: 40px 圆形 */
+.zhang521_avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--zhang521-bg-page);
+}
+
+.zhang521_card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zhang521_card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--zhang521-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhang521_card__time {
+  font-size: 12px;
+  color: var(--zhang521-text-light);
+}
+
+/* 正文: 支持换行展示 */
+.zhang521_card__text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--zhang521-text-main);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 配图区: 三列网格, 不足自动占位 */
+.zhang521_card__pics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.zhang521_card__pic {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--zhang521-radius-sm);
+  background-color: var(--zhang521-bg-page);
+}
+
+/* 操作行: 转发 · 评论 · 赞 均分 */
+.zhang521_card__actions {
+  display: flex;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--zhang521-border);
+}
+
+.zhang521_card__action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--zhang521-text-sub);
+}
+
+.zhang521_card__action i {
+  font-size: 16px;
+}
+
+/* 点赞后的高亮态 */
+.zhang521_card__action--active {
+  color: var(--zhang521-primary);
+}
+
+/* 卡片内浏览量等信息行 */
+.zhang521_card__extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--zhang521-text-light);
+}
+
+/* ============================================================
+   五、话题标签与呼吸动画
+   ============================================================ */
+/* 话题标签: 圆角胶囊红色描边 */
+.zhang521_topic {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--zhang521-primary);
+  background-color: rgba(230, 22, 45, 0.06);
+  border: 1px solid var(--zhang521-primary);
+  border-radius: 999px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.zhang521_topic:active {
+  background-color: rgba(230, 22, 45, 0.15);
+}
+
+/* 动画2 animation: 热门话题呼吸闪烁(规划 6.2-2, 1.5s infinite alternate) */
+.zhang521_breathe {
+  animation: zhang521Breathe 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes zhang521Breathe {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* ============================================================
+   六、表单组件
+   ============================================================ */
+.zhang521_form {
+  padding: var(--zhang521-gap-lg);
+}
+
+.zhang521_form-item {
+  margin-bottom: var(--zhang521-gap-lg);
+}
+
+.zhang521_label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--zhang521-text-sub);
+}
+
+.zhang521_input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  background-color: var(--zhang521-bg-card);
+  border: 1px solid var(--zhang521-border);
+  border-radius: var(--zhang521-radius-sm);
+  transition: border-color 0.3s ease;
+}
+
+.zhang521_input:focus {
+  border-color: var(--zhang521-primary);
+}
+
+.zhang521_textarea {
+  min-height: 96px;
+  padding: 10px 12px;
+  font-size: 15px;
+  background-color: var(--zhang521-bg-card);
+  border: 1px solid var(--zhang521-border);
+  border-radius: var(--zhang521-radius-sm);
+  resize: vertical;
+}
+
+/* 错误提示: 红色小字, 默认隐藏, 加 zhang521_show 后显示 */
+.zhang521_error {
+  display: none;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--zhang521-primary);
+}
+
+.zhang521_error.zhang521_show {
+  display: block;
+}
+
+/* 基础按钮 */
+.zhang521_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+  border: 1px solid transparent;
+  border-radius: var(--zhang521-radius-sm);
+  background-color: var(--zhang521-bg-page);
+  color: var(--zhang521-text-main);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.zhang521_btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* 主按钮: 红底白字 */
+.zhang521_btn--primary {
+  background-color: var(--zhang521-primary);
+  color: #ffffff;
+}
+
+.zhang521_btn--primary:active {
+  background-color: var(--zhang521-primary-dark);
+}
+
+/* 描边按钮 */
+.zhang521_btn--ghost {
+  background-color: transparent;
+  border-color: var(--zhang521-primary);
+  color: var(--zhang521-primary);
+}
+
+/* 全宽按钮(登录/注册提交) */
+.zhang521_btn--block {
+  width: 100%;
+}
+
+/* 小尺寸按钮 */
+.zhang521_btn--small {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.zhang521_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   七、分页控件 / 加载中 / 空状态
+   ============================================================ */
+.zhang521_pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--zhang521-gap-lg) 0;
+}
+
+.zhang521_page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 14px;
+  text-align: center;
+  line-height: 30px;
+  background-color: var(--zhang521-bg-card);
+  border: 1px solid var(--zhang521-border);
+  border-radius: var(--zhang521-radius-sm);
+  color: var(--zhang521-text-sub);
+}
+
+/* 当前页高亮 */
+.zhang521_page-btn--active {
+  background-color: var(--zhang521-primary);
+  border-color: var(--zhang521-primary);
+  color: #ffffff;
+}
+
+.zhang521_page-info {
+  font-size: 13px;
+  color: var(--zhang521-text-light);
+}
+
+/* 加载中: 图标旋转 */
+.zhang521_loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 0;
+  font-size: 13px;
+  color: var(--zhang521-text-light);
+}
+
+.zhang521_loading i {
+  font-size: 26px;
+  color: var(--zhang521-primary);
+  animation: zhang521Spin 0.8s linear infinite;
+}
+
+@keyframes zhang521Spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 空状态 */
+.zhang521_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--zhang521-gap);
+  padding: 48px var(--zhang521-gap);
+  font-size: 14px;
+  color: var(--zhang521-text-light);
+}
+
+.zhang521_empty img {
+  width: 140px;
+  opacity: 0.9;
+}
+
+/* ============================================================
+   八、toast 提示 / 返回顶部按钮
+   ============================================================ */
+/* toast: fixed 水平垂直居中, 深色半透明, 淡入淡出由 transition 完成 */
+.zhang521_toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 260px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: var(--zhang521-radius-sm);
+  text-align: center;
+  line-height: 1.5;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.zhang521_toast--show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 返回顶部: fixed 右下(避开 Tab 栏), iconfont 箭头, 默认隐藏 */
+.zhang521_backtop {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--zhang521-tabbar-height) + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  color: var(--zhang521-primary);
+  background-color: var(--zhang521-bg-card);
+  border-radius: 50%;
+  box-shadow: var(--zhang521-shadow-deep);
+  z-index: 190;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.zhang521_backtop--show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   九、后台管理样式区(.zhang521_admin_*)
+   说明: 移动端为「顶栏 + 横向导航」布局, ≥720px 升级为「侧边栏」布局
+   ============================================================ */
+.zhang521_admin-layout {
+  min-height: 100vh;
+  background-color: var(--zhang521-bg-page);
+}
+
+/* 后台顶栏 */
+.zhang521_admin-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--zhang521-header-height);
+  padding: 0 var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-bottom: 1px solid var(--zhang521-border);
+  z-index: 100;
+}
+
+.zhang521_admin-header__title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.zhang521_admin-header__side {
+  display: flex;
+  align-items: center;
+  gap: var(--zhang521-gap);
+  font-size: 14px;
+  color: var(--zhang521-text-sub);
+}
+
+/* 后台导航: 移动端横向可滚动, active 红色高亮 */
+.zhang521_admin-nav {
+  display: flex;
+  gap: 4px;
+  padding: 8px var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-bottom: 1px solid var(--zhang521-border);
+  overflow-x: auto;
+}
+
+.zhang521_admin-nav__item {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: var(--zhang521-text-sub);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.zhang521_admin-nav__item--active {
+  color: #ffffff;
+  background-color: var(--zhang521-primary);
+}
+
+/* PC 调试(≥720px): 升级为侧边栏布局 */
+@media (min-width: 720px) {
+  .zhang521_admin-layout {
+    display: flex;
+  }
+
+  .zhang521_admin-nav {
+    flex-direction: column;
+    width: 200px;
+    padding: var(--zhang521-gap-lg) 8px;
+    border-bottom: 0;
+    border-right: 1px solid var(--zhang521-border);
+    overflow-x: visible;
+  }
+
+  .zhang521_admin-header {
+    width: 100%;
+  }
+
+  .zhang521_admin-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+}
+
+.zhang521_admin-main {
+  padding: var(--zhang521-gap);
+}
+
+/* 后台面板卡片 */
+.zhang521_admin-panel {
+  margin-bottom: var(--zhang521-gap);
+  padding: var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-radius: var(--zhang521-radius);
+  box-shadow: var(--zhang521-shadow);
+}
+
+.zhang521_admin-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: var(--zhang521-gap);
+}
+
+.zhang521_admin-panel__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 管理表格: 外层横向滚动, 内层 min-width 保证列不挤压 */
+.zhang521_admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.zhang521_admin-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  /* 动画1 transition: 表格行按压反馈(规划 6.2-1) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zhang521_admin-table th,
+.zhang521_admin-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--zhang521-border);
+  white-space: nowrap;
+}
+
+.zhang521_admin-table th {
+  background-color: var(--zhang521-bg-page);
+  color: var(--zhang521-text-sub);
+  font-weight: 600;
+}
+
+.zhang521_admin-table tbody tr:active {
+  background-color: rgba(230, 22, 45, 0.04);
+}
+
+/* 单元格内长文本截断 */
+.zhang521_admin-table .zhang521_admin-ellipsis {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 表格小图(头像/封面) */
+.zhang521_admin-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 后台操作小按钮: 编辑 / 删除 */
+.zhang521_admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 1px solid var(--zhang521-primary);
+  border-radius: var(--zhang521-radius-sm);
+  color: var(--zhang521-primary);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.zhang521_admin-btn:active {
+  background-color: rgba(230, 22, 45, 0.08);
+}
+
+.zhang521_admin-btn--delete {
+  border-color: var(--zhang521-text-light);
+  color: var(--zhang521-text-sub);
+}
+
+.zhang521_admin-btn--delete:active {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* 后台登录页 */
+.zhang521_admin-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--zhang521-gap-lg);
+  background: linear-gradient(135deg, #e6162d 0%, #ff8200 100%);
+}
+
+.zhang521_admin-login__card {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 20px;
+  background-color: var(--zhang521-bg-card);
+  border-radius: var(--zhang521-radius);
+  box-shadow: var(--zhang521-shadow-deep);
+}
+
+.zhang521_admin-login__logo {
+  display: block;
+  width: 56px;
+  margin: 0 auto var(--zhang521-gap);
+}
+
+.zhang521_admin-login__title {
+  margin-bottom: var(--zhang521-gap-lg);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--zhang521-text-main);
+}
+
+/* 后台统计卡片(仪表盘) */
+.zhang521_admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--zhang521-gap);
+}
+
+.zhang521_admin-stat {
+  padding: var(--zhang521-gap);
+  background-color: var(--zhang521-bg-card);
+  border-radius: var(--zhang521-radius);
+  box-shadow: var(--zhang521-shadow);
+}
+
+.zhang521_admin-stat__num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--zhang521-primary);
+}
+
+.zhang521_admin-stat__label {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--zhang521-text-light);
+}
+
+/* 后台分页器: 复用前台分页类, 仅缩小内边距 */
+.zhang521_admin-pagination {
+  padding: var(--zhang521-gap) 0 0;
+}
+
+/* 后台筛选工具条 */
+.zhang521_admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--zhang521-gap);
+}
+
+.zhang521_admin-toolbar .zhang521_input {
+  flex: 1;
+  min-width: 140px;
+  height: 34px;
+  font-size: 14px;
+}
+
+/* 图表容器(ECharts): 需给定明确高度 */
+.zhang521_chart {
+  width: 100%;
+  height: 300px;
+}
+
+/* ============================================================
+   十、粒子 Canvas 容器(ai_create.html 背景粒子动画)
+   Canvas 由 JS 驱动(规划 6.2-3): 此处仅负责容器定位与层级,
+   zhang521_initParticles() 在 canvas 上逐帧绘制
+   ============================================================ */
+.zhang521_particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   十一、动画统一分区说明
+   ------------------------------------------------------------
+   动画1 transition: .zhang521_card / .zhang521_admin-table /
+     .zhang521_btn / .zhang521_input / .zhang521_toast /
+     .zhang521_backtop 等, 统一 0.3s ease(规划 6.2-1)
+   动画2 animation: @keyframes zhang521Breathe(话题呼吸, 1.5s
+     infinite alternate) 与 @keyframes zhang521Spin(加载旋转)
+     (规划 6.2-2)
+   Canvas 由 JS 驱动: .zhang521_particles 容器内的粒子漂浮与
+     靠近连线由 zhang521_common.js 的 zhang521InitParticles()
+     以 requestAnimationFrame 逐帧绘制(规划 6.2-3)
+   ============================================================ */

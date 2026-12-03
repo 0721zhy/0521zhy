@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420">
+  <defs>
+    <linearGradient id="wsky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8a0"/>
+      <stop offset="1" stop-color="#6cc26b"/>
+    </linearGradient>
+  </defs>
+  <rect width="750" height="420" fill="url(#wsky6)"/>
+  <circle cx="620" cy="100" r="46" fill="#fff8c9" opacity="0.9"/>
+  <circle cx="620" cy="100" r="66" fill="#fff8c9" opacity="0.2"/>
+  <path d="M0 330 Q200 290 400 330 T750 330 L750 420 L0 420 Z" fill="#4ea457"/>
+  <rect x="170" y="240" width="18" height="70" rx="6" fill="#7a4a2b"/>
+  <circle cx="179" cy="215" r="42" fill="#2f7a3d"/>
+  <circle cx="179" cy="215" r="52" fill="#2f7a3d" opacity="0.25"/>
+  <rect x="420" y="270" width="14" height="52" rx="5" fill="#7a4a2b"/>
+  <circle cx="427" cy="252" r="30" fill="#3c8a4a"/>
+  <circle cx="310" cy="365" r="7" fill="#ffffff" opacity="0.6"/>
+  <circle cx="340" cy="378" r="5" fill="#ffffff" opacity="0.5"/>
+  <circle cx="540" cy="360" r="6" fill="#ffffff" opacity="0.55"/>
+</svg>
