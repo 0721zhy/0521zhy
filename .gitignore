@@ -1,0 +1,12 @@
+# 系统临时文件
+~$*
+Thumbs.db
+Desktop.ini
+
+# IDE / 工具目录
+.trae/
+.screenshots/
+
+# 依赖与构建产物
+node_modules/
+dist/
