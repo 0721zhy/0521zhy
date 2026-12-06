@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 网站首页(吸顶搜索栏 + 热门话题轮播 + 微博信息流触底加载)
+  文件说明: 网站首页(网页版三栏: 星空横幅 + 热门轮播 + 微博信息流触底加载 + 热搜榜)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 首页</title>
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
@@ -15,248 +16,206 @@
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang_main.css">
-  <style>
-    /* 首页私有样式(类名沿用 zhang_ 前缀): 头部 logo / 话题轮播卡片 / 信息流标题 / 加载状态 */
-    .zhang_logo {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-    }
-
-    /* 话题轮播容器与指示点配色 */
-    .zhang_swiper {
-      margin: var(--zhang-gap);
-      border-radius: var(--zhang-radius);
-      overflow: hidden;
-    }
-
-    .zhang_swiper .swiper-pagination {
-      bottom: 8px;
-    }
-
-    .zhang_swiper .swiper-pagination-bullet {
-      background-color: rgba(255, 255, 255, 0.6);
-      opacity: 1;
-    }
-
-    .zhang_swiper .swiper-pagination-bullet-active {
-      background-color: #ffffff;
-    }
-
-    /* 话题卡片: 四张渐变底色, 整卡可点击跳话题列表 */
-    .zhang_topic-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-      height: 150px;
-      padding: 16px;
-      color: #ffffff;
-    }
-
-    .zhang_topic-card--1 { background: linear-gradient(135deg, #e6162d 0%, #ff8200 100%); }
-    .zhang_topic-card--2 { background: linear-gradient(135deg, #2b6de9 0%, #38c6d9 100%); }
-    .zhang_topic-card--3 { background: linear-gradient(135deg, #ff8200 0%, #ffb347 100%); }
-    .zhang_topic-card--4 { background: linear-gradient(135deg, #7a3cff 0%, #e6162d 100%); }
-
-    .zhang_topic-card__hot {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 2px 10px;
-      font-size: 12px;
-      color: #ffffff;
-      background-color: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-    }
-
-    .zhang_topic-card__name {
-      font-size: 22px;
-      font-weight: 700;
-    }
-
-    .zhang_topic-card__desc {
-      font-size: 13px;
-      opacity: 0.92;
-    }
-
-    .zhang_topic-card__go {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .zhang_feed-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 0 var(--zhang-gap) 8px;
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--zhang-text-main);
-    }
-
-    .zhang_feed-title i {
-      font-size: 20px;
-      color: var(--zhang-primary);
-    }
-
-    .zhang_feed-hot {
-      margin-left: auto;
-      padding: 1px 8px;
-      font-size: 11px;
-      color: #ffffff;
-      background-color: var(--zhang-primary);
-      border-radius: 999px;
-    }
-
-    /* 触底加载状态行: 可点击时变为可重试样式 */
-    .zhang_load-status {
-      padding: 4px 0 16px;
-      font-size: 13px;
-      color: var(--zhang-text-light);
-      text-align: center;
-    }
-
-    .zhang_load-status--click {
-      color: var(--zhang-primary);
-      cursor: pointer;
-    }
-
-    /* 全站页面导航: 首页统一入口(后台页面需管理员登录后访问) */
-    .zhang_page-nav {
-      margin: 0 var(--zhang-gap) var(--zhang-gap);
-      padding: var(--zhang-gap-lg);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius);
-      box-shadow: var(--zhang-shadow);
-    }
-
-    .zhang_page-nav__title {
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--zhang-text-main);
-    }
-
-    .zhang_page-nav__title i {
-      margin-right: 4px;
-      color: var(--zhang-primary);
-    }
-
-    .zhang_page-nav__list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .zhang_page-nav__link {
-      padding: 6px 12px;
-      font-size: 12px;
-      color: var(--zhang-primary);
-      background-color: #fff2f3;
-      border: 1px solid rgba(230, 22, 45, 0.25);
-      border-radius: 999px;
-    }
-
-    .zhang_page-nav__link:active {
-      color: #ffffff;
-      background-color: var(--zhang-primary);
-    }
-
-    .zhang_page-nav__tip {
-      margin-top: 10px;
-      font-size: 11px;
-      color: var(--zhang-text-light);
-    }
-  </style>
+  <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
 <body>
   <div class="zhang_app">
-    <!-- 页头: 吸顶搜索栏(规划 3.3), 回车/按钮跳转 search.html -->
-    <header class="zhang_header zhang_header--sticky">
-      <img class="zhang_logo" src="images/logo.svg" alt="微博 logo">
-      <div class="zhang_search-bar">
-        <i class="iconfont icon-sousuo"></i>
-        <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
-        <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+    <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
+    <header class="zhang_header">
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-text">微博</span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+        </div>
       </div>
-      <a class="zhang_header__side" href="profile.html" aria-label="个人中心"><i class="iconfont icon-my"></i></a>
     </header>
 
-    <main class="zhang_main">
-      <!-- JS 效果1(规划 6.1-1): Swiper 热门话题轮播, 自动播放 3s + 指示点可点切换 -->
-      <section class="zhang_swiper swiper animate__animated animate__fadeIn" aria-label="热门话题轮播">
-        <div class="swiper-wrapper">
-          <a class="swiper-slide zhang_topic-card zhang_topic-card--1" href="list.html?topic=数码科技">
-            <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-            <h2 class="zhang_topic-card__name">数码科技</h2>
-            <p class="zhang_topic-card__desc">新品首发 · 铰链与续航的进化</p>
-            <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-          </a>
-          <a class="swiper-slide zhang_topic-card zhang_topic-card--2" href="list.html?topic=旅行日记">
-            <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-            <h2 class="zhang_topic-card__name">旅行日记</h2>
-            <p class="zhang_topic-card__desc">山海日落 · 把风景装进相机</p>
-            <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-          </a>
-          <a class="swiper-slide zhang_topic-card zhang_topic-card--3" href="list.html?topic=美食探店">
-            <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-            <h2 class="zhang_topic-card__name">美食探店</h2>
-            <p class="zhang_topic-card__desc">巷子深处 · 藏着人间烟火气</p>
-            <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-          </a>
-          <a class="swiper-slide zhang_topic-card zhang_topic-card--4" href="list.html?topic=影视娱乐">
-            <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-            <h2 class="zhang_topic-card__name">影视娱乐</h2>
-            <p class="zhang_topic-card__desc">追剧片单 · 大银幕的浪漫</p>
-            <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-          </a>
+    <!-- 350px 星空横幅: 纯 CSS 渐变 + 光点, 居中 logo 与搜索框 -->
+    <section class="zhang_pc-banner" aria-label="微博横幅">
+      <div class="zhang_pc-banner__globe" aria-hidden="true"></div>
+      <div class="zhang_pc-banner__stars" aria-hidden="true"></div>
+      <div class="zhang_pc-banner__cities" aria-hidden="true"></div>
+      <div class="zhang_pc-banner__auth">
+        <a href="login.html">登录</a>
+        <a href="register.html">注册</a>
+      </div>
+      <div class="zhang_pc-banner__inner">
+        <a class="zhang_pc-banner__logo" href="index.html" aria-label="微博首页">
+          <img src="images/logo.svg" alt="微博 logo">
+          <span><strong>微博</strong><em>weibo.com</em></span>
+        </a>
+        <div class="zhang_search-bar" role="search">
+          <i class="ri-search-line" aria-hidden="true"></i>
+          <input type="search" placeholder="搜索微博" aria-label="搜索微博">
+          <button type="button">搜索</button>
         </div>
-        <!-- 轮播指示点 -->
-        <div class="swiper-pagination"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 热门微博信息流: 分页接口触底自动加载下一页(JS 效果4, 规划 6.1-4) -->
-      <section aria-label="热门微博信息流">
-        <h2 class="zhang_feed-title animate__animated animate__fadeInUp">
-          <i class="ri-fire-line"></i>热门微博
-          <span class="zhang_feed-hot zhang_breathe">HOT</span>
-        </h2>
-        <div id="zhang_feed-list"></div>
-        <div class="zhang_empty zhang_hidden" id="zhang_feed-empty">
-          <img src="images/empty.svg" alt="暂无内容">
-          <p>还没有微博, 快去发布第一条吧</p>
+    <main class="zhang_main">
+      <div class="zhang_pc-layout">
+        <!-- 左栏 200px: 主导航 + 我的收藏 -->
+        <aside class="zhang_pc-side" aria-label="首页导航">
+          <nav class="zhang_pc-side__nav">
+            <a class="zhang_pc-side__item zhang_pc-side__item--active" href="index.html" aria-current="page">
+              <i class="ri-home-5-line"></i><span>首页</span>
+            </a>
+            <a class="zhang_pc-side__item" href="list.html">
+              <i class="ri-hashtag"></i><span>话题</span>
+            </a>
+            <a class="zhang_pc-side__item" href="search.html">
+              <i class="ri-search-line"></i><span>搜索</span>
+            </a>
+            <a class="zhang_pc-side__item" href="ai_create.html">
+              <i class="ri-edit-line"></i><span>发布</span>
+            </a>
+            <a class="zhang_pc-side__item" href="profile.html">
+              <i class="ri-user-line"></i><span>我的</span>
+            </a>
+          </nav>
+          <div class="zhang_pc-side__divider"></div>
+          <ul class="zhang_pc-side__sub">
+            <li><a href="profile.html"><i class="ri-star-line"></i>我的收藏</a></li>
+          </ul>
+        </aside>
+
+        <!-- 中栏: 热门话题轮播 + 热门 Tab + 信息流 -->
+        <section class="zhang_pc-main-col" aria-label="首页信息流">
+          <!-- JS 效果1(规划 6.1-1): Swiper 热门话题轮播, 自动播放 3s + 指示点可点切换 -->
+          <section class="zhang_swiper swiper animate__animated animate__fadeIn" aria-label="热门话题轮播">
+            <div class="swiper-wrapper">
+              <a class="swiper-slide zhang_topic-card zhang_topic-card--1" href="list.html?topic=数码科技">
+                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
+                <h2 class="zhang_topic-card__name">数码科技</h2>
+                <p class="zhang_topic-card__desc">新品首发 · 铰链与续航的进化</p>
+                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
+              </a>
+              <a class="swiper-slide zhang_topic-card zhang_topic-card--2" href="list.html?topic=旅行日记">
+                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
+                <h2 class="zhang_topic-card__name">旅行日记</h2>
+                <p class="zhang_topic-card__desc">山海日落 · 把风景装进相机</p>
+                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
+              </a>
+              <a class="swiper-slide zhang_topic-card zhang_topic-card--3" href="list.html?topic=美食探店">
+                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
+                <h2 class="zhang_topic-card__name">美食探店</h2>
+                <p class="zhang_topic-card__desc">巷子深处 · 藏着人间烟火气</p>
+                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
+              </a>
+              <a class="swiper-slide zhang_topic-card zhang_topic-card--4" href="list.html?topic=影视娱乐">
+                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
+                <h2 class="zhang_topic-card__name">影视娱乐</h2>
+                <p class="zhang_topic-card__desc">追剧片单 · 大银幕的浪漫</p>
+                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
+              </a>
+            </div>
+            <div class="swiper-pagination"></div>
+          </section>
+
+          <!-- 话题入口: 3 列网格 -->
+          <section class="zhang_pc-topic-grid" aria-label="热门话题">
+            <a class="zhang_pc-topic-entry" href="list.html?topic=数码科技">
+              <span class="zhang_pc-topic-entry__name"># 数码科技 #</span>
+              <span class="zhang_pc-topic-entry__desc">新品首发 · 铰链与续航的进化</span>
+              <span class="zhang_pc-topic-entry__num">1.2 亿阅读 · 3.4 万讨论</span>
+            </a>
+            <a class="zhang_pc-topic-entry" href="list.html?topic=旅行日记">
+              <span class="zhang_pc-topic-entry__name"># 旅行日记 #</span>
+              <span class="zhang_pc-topic-entry__desc">山海日落 · 把风景装进相机</span>
+              <span class="zhang_pc-topic-entry__num">9860 万阅读 · 2.1 万讨论</span>
+            </a>
+            <a class="zhang_pc-topic-entry" href="list.html?topic=美食探店">
+              <span class="zhang_pc-topic-entry__name"># 美食探店 #</span>
+              <span class="zhang_pc-topic-entry__desc">巷子深处 · 藏着人间烟火气</span>
+              <span class="zhang_pc-topic-entry__num">7640 万阅读 · 1.8 万讨论</span>
+            </a>
+            <a class="zhang_pc-topic-entry" href="list.html?topic=影视娱乐">
+              <span class="zhang_pc-topic-entry__name"># 影视娱乐 #</span>
+              <span class="zhang_pc-topic-entry__desc">追剧片单 · 大银幕的浪漫</span>
+              <span class="zhang_pc-topic-entry__num">6580 万阅读 · 1.5 万讨论</span>
+            </a>
+            <a class="zhang_pc-topic-entry" href="list.html?topic=健身打卡">
+              <span class="zhang_pc-topic-entry__name"># 健身打卡 #</span>
+              <span class="zhang_pc-topic-entry__desc">自律日常 · 每一次坚持都算数</span>
+              <span class="zhang_pc-topic-entry__num">4320 万阅读 · 9860 讨论</span>
+            </a>
+            <a class="zhang_pc-topic-entry" href="list.html?topic=校园生活">
+              <span class="zhang_pc-topic-entry__name"># 校园生活 #</span>
+              <span class="zhang_pc-topic-entry__desc">青春片段 · 宿舍与操场的四季</span>
+              <span class="zhang_pc-topic-entry__num">3980 万阅读 · 8720 讨论</span>
+            </a>
+          </section>
+
+          <nav class="zhang_pc-tabs" aria-label="信息流分类">
+            <button class="zhang_pc-tab zhang_pc-tab--active" type="button">热门</button>
+            <button class="zhang_pc-tab" type="button">同城</button>
+            <button class="zhang_pc-tab" type="button">实时</button>
+            <button class="zhang_pc-tab" type="button">榜单</button>
+            <button class="zhang_pc-tab" type="button">明星</button>
+            <button class="zhang_pc-tab" type="button">搞笑</button>
+            <button class="zhang_pc-tab" type="button">考研</button>
+          </nav>
+
+          <!-- 热门微博信息流: 分页接口触底自动加载下一页(JS 效果4, 规划 6.1-4) -->
+          <section aria-label="热门微博信息流">
+            <h2 class="zhang_feed-title animate__animated animate__fadeInUp">
+              <i class="ri-fire-line"></i>热门微博
+              <span class="zhang_feed-hot zhang_breathe">HOT</span>
+            </h2>
+            <div class="zhang_pc-feed-list" id="zhang_feed-list"></div>
+            <div class="zhang_empty zhang_hidden" id="zhang_feed-empty">
+              <img src="images/empty.svg" alt="暂无内容">
+              <p>还没有微博, 快去发布第一条吧</p>
+            </div>
+            <p class="zhang_load-status" id="zhang_feed-status">正在加载…</p>
+          </section>
+        </section>
+
+        <!-- 右栏 260px: 微博热搜榜(静态 10 条) -->
+        <aside class="zhang_pc-hot" aria-label="微博热搜榜">
+          <div class="zhang_pc-hot__head">
+            <i class="ri-fire-line"></i>
+            <h2 class="zhang_pc-hot__title">微博热搜</h2>
+            <a class="zhang_pc-hot__more" href="search.html?kw=热搜">更多</a>
+          </div>
+          <ol class="zhang_pc-hot__list" data-hot-list></ol>
+        </aside>
+      </div>
+
+      <!-- 全站页面导航: 统一入口(index 与 detail 详情页除外) -->
+      <section class="zhang_page-nav" aria-label="全站页面导航">
+        <h2 class="zhang_page-nav__title"><i class="ri-apps-2-line"></i>全站页面导航</h2>
+        <div class="zhang_page-nav__list">
+          <a class="zhang_page-nav__link" href="list.html">话题列表</a>
+          <a class="zhang_page-nav__link" href="search.html">搜索</a>
+          <a class="zhang_page-nav__link" href="ai_create.html">AI 文案</a>
+          <a class="zhang_page-nav__link" href="profile.html">个人中心</a>
+          <a class="zhang_page-nav__link" href="login.html">登录</a>
+          <a class="zhang_page-nav__link" href="register.html">注册</a>
+          <a class="zhang_page-nav__link" href="about.html">关于本站</a>
+          <a class="zhang_page-nav__link" href="weibo-pc.html">微博网页版还原（相似度页）</a>
+          <a class="zhang_page-nav__link" href="admin-login.html">后台登录</a>
+          <a class="zhang_page-nav__link" href="admin-dashboard.html">后台仪表盘</a>
+          <a class="zhang_page-nav__link" href="admin-weibo.html">微博管理</a>
+          <a class="zhang_page-nav__link" href="admin-user.html">用户管理</a>
+          <a class="zhang_page-nav__link" href="admin-comment.html">评论管理</a>
         </div>
-        <p class="zhang_load-status" id="zhang_feed-status">正在加载…</p>
+        <p class="zhang_page-nav__tip">后台管理页面需管理员登录后访问</p>
       </section>
     </main>
 
-    <!-- 全站页面导航: 统一入口(index 与 detail 详情页除外) -->
-    <section class="zhang_page-nav" aria-label="全站页面导航">
-      <h2 class="zhang_page-nav__title"><i class="ri-apps-2-line"></i>全站页面导航</h2>
-      <div class="zhang_page-nav__list">
-        <a class="zhang_page-nav__link" href="list.html">话题列表</a>
-        <a class="zhang_page-nav__link" href="search.html">搜索</a>
-        <a class="zhang_page-nav__link" href="ai_create.html">AI 文案</a>
-        <a class="zhang_page-nav__link" href="profile.html">个人中心</a>
-        <a class="zhang_page-nav__link" href="login.html">登录</a>
-        <a class="zhang_page-nav__link" href="register.html">注册</a>
-        <a class="zhang_page-nav__link" href="about.html">关于本站</a>
-        <a class="zhang_page-nav__link" href="weibo-pc.html">微博网页版还原（相似度页）</a>
-        <a class="zhang_page-nav__link" href="admin-login.html">后台登录</a>
-        <a class="zhang_page-nav__link" href="admin-dashboard.html">后台仪表盘</a>
-        <a class="zhang_page-nav__link" href="admin-weibo.html">微博管理</a>
-        <a class="zhang_page-nav__link" href="admin-user.html">用户管理</a>
-        <a class="zhang_page-nav__link" href="admin-comment.html">评论管理</a>
-      </div>
-      <p class="zhang_page-nav__tip">后台管理页面需管理员登录后访问</p>
-    </section>
-
     <!-- 页脚: 课程与作者信息 -->
     <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
-      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
     </footer>
 
     <!-- 返回顶部按钮(节流监听滚动, 规划 6.1-4) -->
@@ -285,5 +244,6 @@
   <script src="js/lib/swiper-bundle.min.js"></script>
   <script src="js/zhang_common.js"></script>
   <script src="js/zhang_index.js"></script>
+  <script src="js/zhang_pc.js"></script>
 </body>
 </html>

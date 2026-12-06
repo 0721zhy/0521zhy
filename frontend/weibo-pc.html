@@ -7,7 +7,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
   <title>发现 - 微博网页版</title>
   <link rel="stylesheet" href="fonts/remixicon.css">
   <link rel="stylesheet" href="fonts/iconfont.css">
@@ -18,7 +18,7 @@
        深色主题: 页面 #15181c / 卡片 #22262b / 主色 #ff8200
        ============================================================ */
     body.zhang_pc-page {
-      min-width: 0;
+      min-width: 1180px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
         'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
       color: #eaeaea;
@@ -252,11 +252,9 @@
       padding: 12px 12px 28px;
     }
 
-    /* 窄屏(≈1024)时隐藏右栏, 与微博真实页面在 1024 宽度下的表现保持一致 */
-    @media (max-width: 1179px) {
-      .zhang_pc-hot { display: none; }
-      .zhang_pc-side { width: 190px; }
-    }
+    /* 网页端固定三栏(不做响应式适配) */
+    .zhang_pc-hot { display: block; }
+    .zhang_pc-side { width: 200px; }
 
     /* 左栏: 竖向菜单 */
     .zhang_pc-side {
@@ -866,7 +864,7 @@
 
   <!-- 页脚: 课程与作者信息 -->
   <footer class="zhang_pc-footer">
-    <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作 · 姓名：张海玉 · 学号：24001010521</p>
+    <p>《高级网页设计 I》课程三级项目 · 微博网页版的模仿与制作 · 姓名：张海玉 · 学号：24001010521</p>
   </footer>
 
   <script src="js/zhang_common.js"></script>

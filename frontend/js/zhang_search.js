@@ -157,10 +157,14 @@ function zhangBindPager() {
    四、页面初始化
    ============================================================ */
 (function zhangInitSearch() {
-  // 回填搜索框关键词
-  var input = document.querySelector('.zhang_search-bar input');
-  if (input && zhangKw) {
-    input.value = zhangKw;
+  // 回填搜索框关键词: 中栏大搜索框与顶部导航搜索框同步显示
+  var mainInput = document.querySelector('#zhang_search-main input');
+  var headerInput = document.querySelector('.zhang_search-bar input');
+  if (mainInput && zhangKw) {
+    mainInput.value = zhangKw;
+  }
+  if (headerInput && zhangKw) {
+    headerInput.value = zhangKw;
   }
   zhangBindSearchJump('.zhang_search-bar');   // 搜索跳转(JS 效果6)
   zhangBindHistory();

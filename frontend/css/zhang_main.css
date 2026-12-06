@@ -1,5 +1,5 @@
 /**
- * 文件说明: 微博移动端全站公共样式（移动端优先，375px 设计稿基准）
+ * 文件说明: 微博网页版全站公共样式（通用组件层，PC 布局由 zhang_pc.css 承载）
  *          包含: CSS 变量色板 / 基础重置 / 通用结构(头部·页脚·底部Tab) /
  *          微博卡片 / 话题标签 / 表单组件 / 分页·加载·空状态 / toast /
  *          返回顶部 / 后台管理样式 / 粒子容器 / 动画分区
@@ -42,8 +42,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  /* 移动端点击高亮去除, 交互反馈由 :active 状态自行实现 */
-  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -59,8 +57,6 @@ body {
   line-height: 1.5;
   color: var(--zhang-text-main);
   background-color: var(--zhang-bg-page);
-  /* 禁止横向滚动(3.3 布局要求) */
-  overflow-x: hidden;
 }
 
 img {
@@ -99,11 +95,9 @@ select {
   outline: none;
 }
 
-/* 应用主容器: 移动端全宽, PC 调试时限制 750px 居中 */
+/* 应用主容器: 网页版铺满视口, 内容宽度由 zhang_main 控制 */
 .zhang_app {
-  max-width: 750px;
   min-height: 100vh;
-  margin: 0 auto;
   background-color: var(--zhang-bg-page);
 }
 
@@ -187,7 +181,6 @@ select {
   transform: translateX(-50%);
   display: flex;
   width: 100%;
-  max-width: 750px;
   height: var(--zhang-tabbar-height);
   background-color: var(--zhang-bg-card);
   border-top: 1px solid var(--zhang-border);
@@ -625,7 +618,7 @@ select {
 
 /* ============================================================
    九、后台管理样式区(.zhang_admin_*)
-   说明: 移动端为「顶栏 + 横向导航」布局, ≥720px 升级为「侧边栏」布局
+   说明: 网页端为「顶栏 + 横向导航」布局, 内容区侧边栏布局
    ============================================================ */
 .zhang_admin-layout {
   min-height: 100vh;
@@ -659,7 +652,7 @@ select {
   color: var(--zhang-text-sub);
 }
 
-/* 后台导航: 移动端横向可滚动, active 红色高亮 */
+/* 后台导航: 网页端横向可滚动, active 红色高亮 */
 .zhang_admin-nav {
   display: flex;
   gap: 4px;
@@ -683,23 +676,21 @@ select {
   background-color: var(--zhang-primary);
 }
 
-/* PC 调试(≥720px): 布局改为纵向 flex, 导航保持顶部横向, 避免行向 flex 压缩主体宽度 */
-@media (min-width: 720px) {
-  .zhang_admin-layout {
-    display: flex;
-    flex-direction: column;
-  }
+/* 后台布局(网页端): 纵向 flex, 导航保持顶部横向 */
+.zhang_admin-layout {
+  display: flex;
+  flex-direction: column;
+}
 
-  .zhang_admin-body {
-    flex: 1;
-    min-width: 0;
-  }
+.zhang_admin-body {
+  flex: 1;
+  min-width: 0;
+}
 
-  .zhang_admin-main {
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-  }
+.zhang_admin-main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .zhang_admin-main {

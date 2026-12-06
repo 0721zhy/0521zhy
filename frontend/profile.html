@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 个人中心(token 守卫 / 个人信息 / 我的微博-我的收藏 Tab 选项卡 /
-            收藏读写 localStorage / 资料修改弹层 / 退出登录)
+  文件说明: 个人中心(网页版左 320 用户卡片 + 右 Tabs(我的微博/我的收藏/编辑资料)与 2 列列表,
+            token 守卫 / 资料修改弹层 / 退出登录)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 我的</title>
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
@@ -16,328 +17,106 @@
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang_main.css">
-  <style>
-    /* 个人中心私有样式: 渐变用户卡 / Tab 选项卡 / 收藏列表 / 弹层 / 头像选择网格 */
-    .zhang_user-card {
-      padding: 26px var(--zhang-gap) 18px;
-      color: #ffffff;
-      background: linear-gradient(135deg, #e6162d 0%, #ff8200 100%);
-    }
-
-    .zhang_user-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .zhang_user-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .zhang_user-name {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .zhang_user-id {
-      margin-top: 2px;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .zhang_user-join {
-      margin-top: 6px;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .zhang_user-stats {
-      display: flex;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .zhang_user-stat {
-      flex: 1;
-      text-align: center;
-    }
-
-    .zhang_user-stat strong {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .zhang_user-stat span {
-      display: block;
-      margin-top: 2px;
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    /* Tab 选项卡(JS 效果2, 规划 6.1-2): 点击切换 active 类 */
-    .zhang_tabs {
-      display: flex;
-      background-color: var(--zhang-bg-card);
-      border-bottom: 1px solid var(--zhang-border);
-    }
-
-    .zhang_tab {
-      flex: 1;
-      padding: 12px 0;
-      font-size: 15px;
-      text-align: center;
-      color: var(--zhang-text-sub);
-      background: none;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-      transition: color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .zhang_tab--active {
-      color: var(--zhang-primary);
-      font-weight: 600;
-      border-bottom-color: var(--zhang-primary);
-    }
-
-    .zhang_panel-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: var(--zhang-gap) var(--zhang-gap) 0;
-      font-size: 14px;
-      color: var(--zhang-text-light);
-    }
-
-    .zhang_panel-title button {
-      font-size: 12px;
-      color: var(--zhang-primary);
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-
-    /* 收藏项卡片 */
-    .zhang_fav-item {
-      display: flex;
-      gap: 10px;
-      margin: var(--zhang-gap);
-      padding: var(--zhang-gap);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius);
-      box-shadow: var(--zhang-shadow);
-    }
-
-    .zhang_fav-avatar {
-      width: 36px;
-      height: 36px;
-    }
-
-    .zhang_fav-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .zhang_fav-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .zhang_fav-text {
-      margin-top: 4px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--zhang-text-main);
-      word-break: break-word;
-    }
-
-    .zhang_fav-ops {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .zhang_fav-remove {
-      color: var(--zhang-primary);
-      background-color: transparent;
-      border: 1px solid var(--zhang-primary);
-    }
-
-    /* 资料修改弹层: 底部上滑面板 */
-    .zhang_modal {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 500;
-    }
-
-    .zhang_modal__mask {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background-color: rgba(0, 0, 0, 0.45);
-    }
-
-    .zhang_modal__sheet {
-      position: relative;
-      width: 100%;
-      max-width: 750px;
-      padding: var(--zhang-gap-lg);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius) var(--zhang-radius) 0 0;
-      animation: zhangSheetUp 0.3s ease;
-    }
-
-    @keyframes zhangSheetUp {
-      from { transform: translateY(40px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .zhang_modal__sheet h3 {
-      margin-bottom: var(--zhang-gap-lg);
-      font-size: 17px;
-      font-weight: 600;
-    }
-
-    .zhang_modal__ops {
-      display: flex;
-      gap: 10px;
-      margin-top: var(--zhang-gap);
-    }
-
-    .zhang_modal__ops .zhang_btn {
-      flex: 1;
-    }
-
-    /* 头像选择网格: 点击选中红框 */
-    .zhang_avatar-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-    }
-
-    .zhang_avatar-grid img {
-      width: 100%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      object-fit: cover;
-      cursor: pointer;
-      background-color: var(--zhang-bg-page);
-      border: 2px solid transparent;
-      transition: border-color 0.3s ease, transform 0.3s ease;
-    }
-
-    .zhang_avatar-grid img.zhang_avatar--selected {
-      border-color: var(--zhang-primary);
-      transform: scale(1.06);
-    }
-
-    .zhang_logout-wrap {
-      padding: var(--zhang-gap-lg) var(--zhang-gap);
-    }
-
-    .zhang_load-status {
-      padding: 4px 0 16px;
-      font-size: 13px;
-      color: var(--zhang-text-light);
-      text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
 <body>
   <div class="zhang_app">
-    <!-- 页头: 标题 + 关于入口 -->
+    <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
     <header class="zhang_header">
-      <a class="zhang_header__side" href="index.html" aria-label="返回首页"><i class="iconfont icon-fanhui"></i></a>
-      <h1 class="zhang_header__title">个人中心</h1>
-      <a class="zhang_header__side" href="about.html" aria-label="关于本站"><i class="ri-information-line"></i></a>
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-text">微博</span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+        </div>
+      </div>
     </header>
 
     <main class="zhang_main">
-      <!-- 个人信息卡(接口渲染: 头像/昵称/用户名/注册时间/微博数) -->
-      <section class="zhang_user-card animate__animated animate__fadeIn" id="zhang_user-card" aria-label="个人信息">
-        <div class="zhang_user-row">
-          <img class="zhang_user-avatar" id="zhang_user-avatar" src="images/avatar1.svg" alt="我的头像">
-          <div>
-            <h2 class="zhang_user-name" id="zhang_user-name">加载中…</h2>
-            <p class="zhang_user-id" id="zhang_user-id"></p>
-            <p class="zhang_user-join" id="zhang_user-join"></p>
-          </div>
-        </div>
-        <div class="zhang_user-stats">
-          <div class="zhang_user-stat">
-            <strong id="zhang_stat-weibo">0</strong><span>微博</span>
-          </div>
-          <div class="zhang_user-stat">
-            <strong id="zhang_stat-fav">0</strong><span>收藏</span>
-          </div>
-          <div class="zhang_user-stat">
-            <button class="zhang_btn zhang_btn--small" type="button" id="zhang_edit-open"
-                    style="margin-top: 6px;">修改资料</button>
-          </div>
-        </div>
-      </section>
+      <div class="zhang_pc-profile">
+        <!-- 左栏 320px: 个人信息卡 -->
+        <aside class="zhang_pc-profile__aside">
+          <section class="zhang_user-card animate__animated animate__fadeIn" id="zhang_user-card" aria-label="个人信息">
+            <div class="zhang_user-row">
+              <img class="zhang_user-avatar" id="zhang_user-avatar" src="images/avatar1.svg" alt="我的头像">
+              <div>
+                <h2 class="zhang_user-name" id="zhang_user-name">加载中…</h2>
+                <p class="zhang_user-id" id="zhang_user-id"></p>
+                <p class="zhang_user-join" id="zhang_user-join"></p>
+              </div>
+            </div>
+            <div class="zhang_user-stats">
+              <div class="zhang_user-stat">
+                <strong id="zhang_stat-weibo">0</strong><span>微博</span>
+              </div>
+              <div class="zhang_user-stat">
+                <strong id="zhang_stat-fav">0</strong><span>收藏</span>
+              </div>
+              <div class="zhang_user-stat">
+                <button class="zhang_btn zhang_btn--small" type="button" id="zhang_edit-open"
+                        style="margin-top: 6px;">修改资料</button>
+              </div>
+            </div>
+          </section>
+        </aside>
 
-      <!-- Tab 选项卡: 我的微博 / 我的收藏 -->
-      <nav class="zhang_tabs" id="zhang_tabs" aria-label="内容切换">
-        <button type="button" class="zhang_tab zhang_tab--active" data-tab="weibo">我的微博</button>
-        <button type="button" class="zhang_tab" data-tab="fav">我的收藏</button>
-      </nav>
+        <!-- 右侧: Tabs 与内容列表 -->
+        <section class="zhang_pc-profile__main" aria-label="个人内容">
+          <!-- Tab 选项卡: 我的微博 / 我的收藏 / 编辑资料 -->
+          <nav class="zhang_tabs" id="zhang_tabs" aria-label="内容切换">
+            <button type="button" class="zhang_tab zhang_tab--active" data-tab="weibo">我的微博</button>
+            <button type="button" class="zhang_tab" data-tab="fav">我的收藏</button>
+            <button type="button" class="zhang_tab" data-tab="edit">编辑资料</button>
+          </nav>
 
-      <!-- 面板一: 我的微博(按作者 user_id 分页) -->
-      <section id="zhang_panel-weibo" aria-label="我的微博">
-        <div id="zhang_myweibo-box"></div>
-        <div class="zhang_empty zhang_hidden" id="zhang_myweibo-empty">
-          <img src="images/empty.svg" alt="暂无微博">
-          <p>还没有发布过微博</p>
-        </div>
-        <div class="zhang_pagination">
-          <button type="button" class="zhang_page-btn" id="zhang_myweibo-prev"><i class="iconfont icon-fanhui"></i> 上一页</button>
-          <span class="zhang_page-info" id="zhang_myweibo-info">第 1 / 1 页</span>
-          <button type="button" class="zhang_page-btn" id="zhang_myweibo-next">下一页 <i class="ri-arrow-right-line"></i></button>
-        </div>
-      </section>
+          <!-- 面板一: 我的微博(按作者 user_id 分页) -->
+          <section id="zhang_panel-weibo" aria-label="我的微博">
+            <div class="zhang_pc-cards zhang_pc-cards--2" id="zhang_myweibo-box"></div>
+            <div class="zhang_empty zhang_hidden" id="zhang_myweibo-empty">
+              <img src="images/empty.svg" alt="暂无微博">
+              <p>还没有发布过微博</p>
+            </div>
+            <div class="zhang_pagination">
+              <button type="button" class="zhang_page-btn" id="zhang_myweibo-prev"><i class="iconfont icon-fanhui"></i> 上一页</button>
+              <span class="zhang_page-info" id="zhang_myweibo-info">第 1 / 1 页</span>
+              <button type="button" class="zhang_page-btn" id="zhang_myweibo-next">下一页 <i class="ri-arrow-right-line"></i></button>
+            </div>
+          </section>
 
-      <!-- 面板二: 我的收藏(localStorage 读取渲染) -->
-      <section id="zhang_panel-fav" class="zhang_hidden" aria-label="我的收藏">
-        <p class="zhang_panel-title">
-          <span>共 <span id="zhang_fav-count">0</span> 条收藏</span>
-          <button type="button" id="zhang_fav-clear"><i class="ri-delete-bin-line"></i> 清空</button>
-        </p>
-        <div id="zhang_fav-list"></div>
-        <div class="zhang_empty zhang_hidden" id="zhang_fav-empty">
-          <img src="images/empty.svg" alt="暂无收藏">
-          <p>暂无收藏, 去微博详情页点「收藏」吧</p>
-        </div>
-      </section>
+          <!-- 面板二: 我的收藏(localStorage 读取渲染) -->
+          <section id="zhang_panel-fav" class="zhang_hidden" aria-label="我的收藏">
+            <p class="zhang_panel-title">
+              <span>共 <span id="zhang_fav-count">0</span> 条收藏</span>
+              <button type="button" id="zhang_fav-clear"><i class="ri-delete-bin-line"></i> 清空</button>
+            </p>
+            <div id="zhang_fav-list"></div>
+            <div class="zhang_empty zhang_hidden" id="zhang_fav-empty">
+              <img src="images/empty.svg" alt="暂无收藏">
+              <p>暂无收藏, 去微博详情页点「收藏」吧</p>
+            </div>
+          </section>
 
-      <!-- 退出登录 -->
-      <div class="zhang_logout-wrap">
-        <button class="zhang_btn zhang_btn--ghost zhang_btn--block" type="button" id="zhang_logout-btn">
-          <i class="iconfont icon-fanhui"></i> 退出登录
-        </button>
+          <!-- 退出登录 -->
+          <div class="zhang_logout-wrap">
+            <button class="zhang_btn zhang_btn--ghost zhang_btn--block" type="button" id="zhang_logout-btn">
+              <i class="iconfont icon-fanhui"></i> 退出登录
+            </button>
+          </div>
+        </section>
       </div>
     </main>
 
     <!-- 页脚 -->
     <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
-      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
     </footer>
 
     <!-- 资料修改弹层: 昵称 + 本地头像选择 -->
@@ -383,5 +162,6 @@
 
   <script src="js/zhang_common.js"></script>
   <script src="js/zhang_profile.js"></script>
+  <script src="js/zhang_pc.js"></script>
 </body>
 </html>

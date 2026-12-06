@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 微博详情页(URLSearchParams 解析 ?id= / 完整正文 + 大图 + 评论列表 + 收藏)
+  文件说明: 微博详情页(网页版两栏: 左 760 正文大图 + 右 400 评论列表, URLSearchParams 解析 ?id=)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 详情</title>
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
@@ -15,190 +16,97 @@
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang_main.css">
-  <style>
-    /* 详情页私有样式: 返回按钮 / 详情大图 / 统计行 / 操作按钮 / 评论区 */
-    .zhang_header__back {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      font-size: 20px;
-      color: var(--zhang-text-main);
-    }
-
-    .zhang_detail-card {
-      margin-top: var(--zhang-gap);
-    }
-
-    /* 详情大图: 单张全宽展示, 区别于列表三列小图 */
-    .zhang_detail-pic {
-      display: block;
-      width: 100%;
-      margin-top: 10px;
-      border-radius: var(--zhang-radius-sm);
-      background-color: var(--zhang-bg-page);
-    }
-
-    .zhang_detail-stats {
-      display: flex;
-      gap: 16px;
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--zhang-text-sub);
-    }
-
-    .zhang_detail-stats i {
-      color: var(--zhang-primary);
-    }
-
-    .zhang_detail-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .zhang_detail-actions .zhang_btn {
-      flex: 1;
-    }
-
-    /* 收藏后的高亮态 */
-    .zhang_fav-btn--active {
-      color: var(--zhang-primary);
-      border-color: var(--zhang-primary);
-      background-color: rgba(230, 22, 45, 0.08);
-    }
-
-    /* 评论区容器与评论项 */
-    .zhang_comment-sec {
-      margin: var(--zhang-gap);
-      padding: var(--zhang-gap);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius);
-      box-shadow: var(--zhang-shadow);
-    }
-
-    .zhang_comment-sec__title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 10px;
-      font-size: 16px;
-      font-weight: 600;
-      border-bottom: 1px solid var(--zhang-border);
-    }
-
-    .zhang_comment-sec__title i {
-      color: var(--zhang-primary);
-    }
-
-    .zhang_comment-item {
-      display: flex;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--zhang-border);
-    }
-
-    .zhang_comment-item:last-child {
-      border-bottom: 0;
-    }
-
-    .zhang_comment-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-      background-color: var(--zhang-bg-page);
-    }
-
-    .zhang_comment-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .zhang_comment-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .zhang_comment-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--zhang-accent);
-    }
-
-    .zhang_comment-time {
-      font-size: 12px;
-      color: var(--zhang-text-light);
-    }
-
-    .zhang_comment-text {
-      margin-top: 4px;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--zhang-text-main);
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* 空状态附加操作按钮 */
-    .zhang_empty .zhang_btn {
-      margin-top: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
 <body>
   <div class="zhang_app">
-    <!-- 页头: 返回上一页 + 标题(详情页无底部 Tab 栏) -->
+    <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
     <header class="zhang_header">
-      <button class="zhang_header__back" type="button" id="zhang_back-btn" aria-label="返回">
-        <i class="iconfont icon-fanhui"></i>
-      </button>
-      <h1 class="zhang_header__title">微博详情</h1>
-      <a class="zhang_header__side" href="index.html" aria-label="回首页"><i class="iconfont icon-shouye"></i></a>
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-text">微博</span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+        </div>
+      </div>
     </header>
 
-    <main class="zhang_main">
-      <!-- 加载中 -->
-      <div class="zhang_loading" id="zhang_detail-loading">
-        <i class="ri-loader-4-line"></i><span>加载中…</span>
-      </div>
+    <main class="zhang_main zhang_main--flush">
+      <div class="zhang_pc-detail">
+        <!-- 左栏 760px: 正文卡片 -->
+        <div class="zhang_pc-detail__main">
+          <button class="zhang_pc-back" type="button" id="zhang_back-btn" aria-label="返回">
+            <i class="iconfont icon-fanhui"></i> 返回
+          </button>
 
-      <!-- 详情正文卡片(由脚本渲染) -->
-      <div id="zhang_detail-box"></div>
+          <!-- 加载中 -->
+          <div class="zhang_loading" id="zhang_detail-loading">
+            <i class="ri-loader-4-line"></i><span>加载中…</span>
+          </div>
 
-      <!-- 评论列表 -->
-      <section class="zhang_comment-sec zhang_hidden" id="zhang_comment-sec" aria-label="评论区">
-        <h2 class="zhang_comment-sec__title">
-          <i class="iconfont icon-xinxi"></i>全部评论
-          <span class="zhang_topic" id="zhang_comment-count">0</span>
-        </h2>
-        <ul id="zhang_comment-list"></ul>
-        <div class="zhang_empty zhang_hidden" id="zhang_comment-empty">
-          <img src="images/empty.svg" alt="暂无评论">
-          <p>还没有评论, 来抢沙发吧</p>
+          <!-- 详情正文卡片(由脚本渲染) -->
+          <div id="zhang_detail-box"></div>
+
+          <!-- 错误/空参容错提示(缺 id 或微博不存在) -->
+          <div class="zhang_empty zhang_hidden" id="zhang_detail-error">
+            <img src="images/empty.svg" alt="内容不存在">
+            <p id="zhang_detail-error-msg">参数错误</p>
+            <a class="zhang_btn zhang_btn--primary zhang_btn--small" href="index.html">返回首页</a>
+          </div>
         </div>
-      </section>
 
-      <!-- 错误/空参容错提示(缺 id 或微博不存在) -->
-      <div class="zhang_empty zhang_hidden" id="zhang_detail-error">
-        <img src="images/empty.svg" alt="内容不存在">
-        <p id="zhang_detail-error-msg">参数错误</p>
-        <a class="zhang_btn zhang_btn--primary zhang_btn--small" href="index.html">返回首页</a>
+        <!-- 右栏 400px: 评论列表(sticky) -->
+        <aside class="zhang_pc-detail__aside" aria-label="评论区">
+          <section class="zhang_comment-sec zhang_hidden" id="zhang_comment-sec">
+            <h2 class="zhang_comment-sec__title">
+              <i class="iconfont icon-xinxi"></i>全部评论
+              <span class="zhang_topic" id="zhang_comment-count">0</span>
+            </h2>
+            <ul id="zhang_comment-list"></ul>
+            <div class="zhang_empty zhang_hidden" id="zhang_comment-empty">
+              <img src="images/empty.svg" alt="暂无评论">
+              <p>还没有评论, 来抢沙发吧</p>
+            </div>
+          </section>
+        </aside>
       </div>
     </main>
 
     <!-- 页脚 -->
     <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
-      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
     </footer>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zhang_tabbar" aria-label="底部导航">
+      <a class="zhang_tabbar__item" href="index.html">
+        <i class="iconfont icon-shouye"></i><span>首页</span>
+      </a>
+      <a class="zhang_tabbar__item" href="list.html">
+        <i class="iconfont icon-faxian"></i><span>话题</span>
+      </a>
+      <a class="zhang_tabbar__item" href="search.html">
+        <i class="iconfont icon-sousuo"></i><span>搜索</span>
+      </a>
+      <a class="zhang_tabbar__item" href="ai_create.html">
+        <i class="iconfont icon-bianji"></i><span>发布</span>
+      </a>
+      <a class="zhang_tabbar__item" href="profile.html">
+        <i class="iconfont icon-my"></i><span>我的</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/zhang_common.js"></script>
   <script src="js/zhang_detail.js"></script>
+  <script src="js/zhang_pc.js"></script>
 </body>
 </html>

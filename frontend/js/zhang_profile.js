@@ -101,6 +101,11 @@ function zhangBindTabs() {
     if (!tab) {
       return;
     }
+    // 「编辑资料」Tab 仅打开资料修改弹层, 不切换内容面板
+    if (tab.dataset.tab === 'edit') {
+      zhangOpenEditModal();
+      return;
+    }
     document.querySelectorAll('#zhang_tabs .zhang_tab').forEach(function (item) {
       item.classList.toggle('zhang_tab--active', item === tab);
     });

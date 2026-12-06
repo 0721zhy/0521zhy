@@ -1,5 +1,5 @@
 /**
- * 文件说明: 微博移动端全站公共脚本
+ * 文件说明: 微博网页版全站公共脚本
  *          包含: fetch 统一封装(自动携带 token/401 守卫) / 本地存储工具 /
  *          搜索历史 / toast / 防抖节流 / 返回顶部 / 搜索跳转 /
  *          时间格式化 / 微博卡片渲染 / URL 参数 / XSS 转义 / 粒子 Canvas 驱动
@@ -208,37 +208,41 @@ function zhangInitBackTop() {
    六、搜索跳转: 输入框回车 / 按钮点击 → search.html?kw=
    ============================================================ */
 function zhangBindSearchJump(selector) {
-  var box = document.querySelector(selector || '.zhang_search-bar');
-  if (!box) {
-    return;
-  }
-  var input = box.querySelector('input');
-  var btn = box.querySelector('button');
-
-  function jump() {
-    var kw = input ? input.value.trim() : '';
-    if (!kw) {
-      zhangToast('请输入搜索关键词');
+  // 页面可能存在多个搜索框(顶部导航 + 横幅/中栏), 逐个绑定并去重
+  var boxes = document.querySelectorAll(selector || '.zhang_search-bar');
+  Array.prototype.forEach.call(boxes, function (box) {
+    if (!box || box.dataset.zhangSearchBound === '1') {
       return;
     }
-    zhangAddSearchHistory(kw); // 记录搜索历史(规划 6.1-5)
-    window.location.href = 'search.html?kw=' + encodeURIComponent(kw);
-  }
+    box.dataset.zhangSearchBound = '1';
+    var input = box.querySelector('input');
+    var btn = box.querySelector('button');
 
-  if (input) {
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
+    function jump() {
+      var kw = input ? input.value.trim() : '';
+      if (!kw) {
+        zhangToast('请输入搜索关键词');
+        return;
+      }
+      zhangAddSearchHistory(kw); // 记录搜索历史(规划 6.1-5)
+      window.location.href = 'search.html?kw=' + encodeURIComponent(kw);
+    }
+
+    if (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          jump();
+        }
+      });
+    }
+    if (btn) {
+      btn.addEventListener('click', function (e) {
         e.preventDefault();
         jump();
-      }
-    });
-  }
-  if (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      jump();
-    });
-  }
+      });
+    }
+  });
 }
 
 /* ============================================================

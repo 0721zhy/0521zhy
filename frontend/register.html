@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 注册页(用户名/密码/确认密码/昵称正则校验 + 后端 1001 用户名已存在回显)
+  文件说明: 注册页(网页版深色横幅背景 + 420px 居中表单卡片, 正则校验 + 后端 1001 用户名已存在回显)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 注册</title>
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
@@ -15,117 +16,104 @@
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang_main.css">
-  <style>
-    /* 注册页私有样式: 品牌区 / 注册卡片 / 底部链接(复用登录页同款结构) */
-    .zhang_auth-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding: 36px var(--zhang-gap) 12px;
-    }
-
-    .zhang_auth-hero img {
-      width: 72px;
-    }
-
-    .zhang_auth-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--zhang-text-main);
-    }
-
-    .zhang_auth-sub {
-      font-size: 13px;
-      color: var(--zhang-text-light);
-    }
-
-    .zhang_auth-card {
-      margin: var(--zhang-gap);
-      padding: var(--zhang-gap-lg);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius);
-      box-shadow: var(--zhang-shadow);
-    }
-
-    .zhang_auth-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: var(--zhang-gap);
-      font-size: 13px;
-      color: var(--zhang-text-sub);
-    }
-
-    .zhang_auth-foot a {
-      color: var(--zhang-primary);
-      font-weight: 600;
-    }
-  </style>
+  <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
 <body>
   <div class="zhang_app">
-    <!-- 页头: 返回 + 标题 -->
+    <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
     <header class="zhang_header">
-      <a class="zhang_header__side" href="index.html" aria-label="返回首页"><i class="iconfont icon-fanhui"></i></a>
-      <h1 class="zhang_header__title">注册</h1>
-      <a class="zhang_header__side" href="about.html" aria-label="关于本站"><i class="ri-information-line"></i></a>
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-text">微博</span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+        </div>
+      </div>
     </header>
 
-    <main class="zhang_main">
-      <!-- 品牌区 -->
-      <section class="zhang_auth-hero animate__animated animate__fadeInDown">
-        <img src="images/logo.svg" alt="微博 logo">
-        <h2 class="zhang_auth-title">创建新账号</h2>
-        <p class="zhang_auth-sub">注册信息仅用于课程项目演示</p>
-      </section>
+    <main class="zhang_main zhang_main--auth">
+      <div class="zhang_pc-auth">
+        <!-- 品牌区 -->
+        <section class="zhang_auth-hero animate__animated animate__fadeInDown">
+          <img src="images/logo.svg" alt="微博 logo">
+          <h2 class="zhang_auth-title">创建新账号</h2>
+          <p class="zhang_auth-sub">注册信息仅用于课程项目演示</p>
+        </section>
 
-      <!-- 注册表单(JS 效果3, 规划 6.1-3) -->
-      <section class="zhang_auth-card">
-        <form id="zhang_reg-form" novalidate>
-          <div class="zhang_form-item">
-            <label class="zhang_label" for="zhang_reg-username">用户名</label>
-            <input class="zhang_input" type="text" id="zhang_reg-username"
-                   placeholder="4~16 位字母数字下划线" autocomplete="username">
-            <p class="zhang_error" id="zhang_reg-username-err">用户名需为 4~16 位字母数字下划线</p>
-          </div>
-          <div class="zhang_form-item">
-            <label class="zhang_label" for="zhang_reg-password">密码</label>
-            <input class="zhang_input" type="password" id="zhang_reg-password"
-                   placeholder="6~18 位" autocomplete="new-password">
-            <p class="zhang_error" id="zhang_reg-password-err">密码长度需为 6~18 位</p>
-          </div>
-          <div class="zhang_form-item">
-            <label class="zhang_label" for="zhang_reg-confirm">确认密码</label>
-            <input class="zhang_input" type="password" id="zhang_reg-confirm"
-                   placeholder="再次输入密码" autocomplete="new-password">
-            <p class="zhang_error" id="zhang_reg-confirm-err">两次输入的密码不一致</p>
-          </div>
-          <div class="zhang_form-item">
-            <label class="zhang_label" for="zhang_reg-nickname">昵称</label>
-            <input class="zhang_input" type="text" id="zhang_reg-nickname" placeholder="展示给别人看的名字">
-            <p class="zhang_error" id="zhang_reg-nickname-err">昵称不能为空</p>
-          </div>
-          <p class="zhang_error" id="zhang_reg-form-err"></p>
-          <button class="zhang_btn zhang_btn--primary zhang_btn--block" type="submit" id="zhang_reg-btn">
-            注 册
-          </button>
-          <div class="zhang_auth-foot">
-            <span>已有账号?</span>
-            <a href="login.html">去登录 <i class="ri-arrow-right-line"></i></a>
-          </div>
-        </form>
-      </section>
+        <!-- 注册表单(JS 效果3, 规划 6.1-3) -->
+        <section class="zhang_auth-card">
+          <form id="zhang_reg-form" novalidate>
+            <div class="zhang_form-item">
+              <label class="zhang_label" for="zhang_reg-username">用户名</label>
+              <input class="zhang_input" type="text" id="zhang_reg-username"
+                     placeholder="4~16 位字母数字下划线" autocomplete="username">
+              <p class="zhang_error" id="zhang_reg-username-err">用户名需为 4~16 位字母数字下划线</p>
+            </div>
+            <div class="zhang_form-item">
+              <label class="zhang_label" for="zhang_reg-password">密码</label>
+              <input class="zhang_input" type="password" id="zhang_reg-password"
+                     placeholder="6~18 位" autocomplete="new-password">
+              <p class="zhang_error" id="zhang_reg-password-err">密码长度需为 6~18 位</p>
+            </div>
+            <div class="zhang_form-item">
+              <label class="zhang_label" for="zhang_reg-confirm">确认密码</label>
+              <input class="zhang_input" type="password" id="zhang_reg-confirm"
+                     placeholder="再次输入密码" autocomplete="new-password">
+              <p class="zhang_error" id="zhang_reg-confirm-err">两次输入的密码不一致</p>
+            </div>
+            <div class="zhang_form-item">
+              <label class="zhang_label" for="zhang_reg-nickname">昵称</label>
+              <input class="zhang_input" type="text" id="zhang_reg-nickname" placeholder="展示给别人看的名字">
+              <p class="zhang_error" id="zhang_reg-nickname-err">昵称不能为空</p>
+            </div>
+            <p class="zhang_error" id="zhang_reg-form-err"></p>
+            <button class="zhang_btn zhang_btn--primary zhang_btn--block" type="submit" id="zhang_reg-btn">
+              注 册
+            </button>
+            <div class="zhang_auth-foot">
+              <span>已有账号?</span>
+              <a href="login.html">去登录 <i class="ri-arrow-right-line"></i></a>
+            </div>
+          </form>
+        </section>
+      </div>
     </main>
 
     <!-- 页脚 -->
     <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
-      <p>作者: zhang · 2026-12 · <a href="about.html">关于本站</a></p>
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
     </footer>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zhang_tabbar" aria-label="底部导航">
+      <a class="zhang_tabbar__item" href="index.html">
+        <i class="iconfont icon-shouye"></i><span>首页</span>
+      </a>
+      <a class="zhang_tabbar__item" href="list.html">
+        <i class="iconfont icon-faxian"></i><span>话题</span>
+      </a>
+      <a class="zhang_tabbar__item" href="search.html">
+        <i class="iconfont icon-sousuo"></i><span>搜索</span>
+      </a>
+      <a class="zhang_tabbar__item" href="ai_create.html">
+        <i class="iconfont icon-bianji"></i><span>发布</span>
+      </a>
+      <a class="zhang_tabbar__item" href="profile.html">
+        <i class="iconfont icon-my"></i><span>我的</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/zhang_common.js"></script>
   <script src="js/zhang_register.js"></script>
+  <script src="js/zhang_pc.js"></script>
 </body>
 </html>

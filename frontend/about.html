@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 关于本站(静态介绍页: 项目背景 / 技术栈 / 功能列表 / 作者与课程信息, 无接口调用)
+  文件说明: 关于本站(网页版两栏: 左 260 锚点/技术栈 + 右项目简介·技术栈·页面清单, 静态介绍页)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 关于本站</title>
   <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
@@ -15,211 +16,144 @@
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
   <link rel="stylesheet" href="fonts/iconfont.css">
   <link rel="stylesheet" href="css/zhang_main.css">
-  <style>
-    /* 关于页私有样式: 顶部横幅 / 介绍分节 / 技术栈网格 / 功能清单 */
-    .zhang_about-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 32px var(--zhang-gap) 22px;
-      text-align: center;
-      color: #ffffff;
-      background: linear-gradient(135deg, #e6162d 0%, #ff8200 100%);
-    }
-
-    .zhang_about-hero img {
-      width: 64px;
-    }
-
-    .zhang_about-hero h2 {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .zhang_about-hero p {
-      font-size: 13px;
-      opacity: 0.92;
-    }
-
-    .zhang_about-sec {
-      margin: var(--zhang-gap);
-      padding: var(--zhang-gap-lg);
-      background-color: var(--zhang-bg-card);
-      border-radius: var(--zhang-radius);
-      box-shadow: var(--zhang-shadow);
-    }
-
-    .zhang_about-sec h3 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--zhang-text-main);
-    }
-
-    .zhang_about-sec h3 i {
-      color: var(--zhang-primary);
-    }
-
-    .zhang_about-sec p {
-      margin-bottom: 8px;
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--zhang-text-sub);
-    }
-
-    .zhang_about-sec p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* 技术栈两列网格 */
-    .zhang_tech-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .zhang_tech-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: var(--zhang-text-sub);
-      background-color: var(--zhang-bg-page);
-      border-radius: var(--zhang-radius-sm);
-    }
-
-    .zhang_tech-item i {
-      font-size: 18px;
-      color: var(--zhang-primary);
-    }
-
-    /* 功能清单 */
-    .zhang_page-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      font-size: 14px;
-      color: var(--zhang-text-sub);
-      border-bottom: 1px dashed var(--zhang-border);
-    }
-
-    .zhang_page-list li:last-child {
-      border-bottom: 0;
-    }
-
-    .zhang_page-list i {
-      color: var(--zhang-primary);
-    }
-
-    .zhang_page-list a {
-      color: var(--zhang-text-main);
-      font-weight: 600;
-    }
-
-    .zhang_page-list .zhang_page-list__desc {
-      margin-left: auto;
-      font-size: 12px;
-      color: var(--zhang-text-light);
-      text-align: right;
-    }
-
-    /* 作者与课程信息 */
-    .zhang_about-info li {
-      padding: 6px 0;
-      font-size: 14px;
-      color: var(--zhang-text-sub);
-    }
-
-    .zhang_about-info strong {
-      color: var(--zhang-text-main);
-    }
-  </style>
+  <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
 <body>
   <div class="zhang_app">
-    <!-- 页头 -->
+    <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
     <header class="zhang_header">
-      <a class="zhang_header__side" href="index.html" aria-label="返回首页"><i class="iconfont icon-fanhui"></i></a>
-      <h1 class="zhang_header__title">关于本站</h1>
-      <a class="zhang_header__side" href="index.html" aria-label="回首页"><i class="iconfont icon-shouye"></i></a>
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-text">微博</span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+        </div>
+      </div>
     </header>
 
     <main class="zhang_main">
-      <!-- 品牌横幅 -->
-      <section class="zhang_about-hero animate__animated animate__fadeIn" aria-label="站点介绍">
-        <img src="images/logo.svg" alt="微博 logo">
-        <h2>微博移动端的模仿与制作</h2>
-        <p>以微博移动端为原型的课程三级项目 · 仅用于教学演示</p>
-      </section>
+      <div class="zhang_pc-about">
+        <!-- 左栏 260px: 锚点导航 + 技术栈速览 -->
+        <aside class="zhang_pc-about__aside">
+          <nav class="zhang_pc-anchor" aria-label="页面锚点">
+            <p class="zhang_pc-anchor__title">页面导航</p>
+            <a href="#zhang_about-intro"><i class="ri-book-open-line"></i>项目简介</a>
+            <a href="#zhang_about-tech"><i class="ri-code-s-slash-line"></i>技术栈</a>
+            <a href="#zhang_about-pages"><i class="ri-apps-line"></i>页面清单</a>
+            <a href="#zhang_about-author"><i class="ri-team-line"></i>作者与课程</a>
+          </nav>
 
-      <!-- 项目背景 -->
-      <section class="zhang_about-sec" aria-label="项目背景">
-        <h3><i class="ri-book-open-line"></i>项目背景</h3>
-        <p>本项目为《高级网页设计 I》课程三级作业, 选题为「微博移动端的模仿与制作」。项目以移动端 H5 页面(375px~750px 视口)还原微博的核心产品形态, 覆盖信息流浏览、话题筛选、微博详情与评论、关键词搜索、登录注册、个人中心与 AI 文案生成等核心功能。</p>
-        <p>前端采用 HTML5 + CSS3 + 原生 JavaScript(ES6+)手工实现, 后端采用 Node.js + Express + SQLite 真实数据库, 前后端分离并通过 RESTful 接口通信; 全部第三方资源本地化引入, 离线可运行、可评分。</p>
-      </section>
+          <section class="zhang_ai-tips" aria-label="技术栈速览">
+            <h3>技术栈速览</h3>
+            <ul>
+              <li><i class="ri-html5-line"></i><span>HTML5 + CSS3 Grid / Flex</span></li>
+              <li><i class="ri-javascript-line"></i><span>原生 JavaScript(ES6+)</span></li>
+              <li><i class="ri-server-line"></i><span>Node.js + Express</span></li>
+              <li><i class="ri-database-2-line"></i><span>MySQL 数据库</span></li>
+            </ul>
+          </section>
+        </aside>
 
-      <!-- 技术栈 -->
-      <section class="zhang_about-sec" aria-label="技术栈">
-        <h3><i class="ri-code-s-slash-line"></i>技术栈</h3>
-        <div class="zhang_tech-list">
-          <div class="zhang_tech-item"><i class="ri-html5-line"></i>HTML5 语义化标签</div>
-          <div class="zhang_tech-item"><i class="ri-brush-line"></i>CSS3 Flex / Grid / 动画</div>
-          <div class="zhang_tech-item"><i class="ri-code-s-slash-line"></i>JavaScript ES6+</div>
-          <div class="zhang_tech-item"><i class="ri-server-line"></i>Node.js + Express</div>
-          <div class="zhang_tech-item"><i class="ri-database-2-line"></i>SQLite 真实数据库</div>
-          <div class="zhang_tech-item"><i class="iconfont icon-my"></i>bcrypt + token 鉴权</div>
-          <div class="zhang_tech-item"><i class="ri-image-line"></i>Swiper 轮播 / animate.css</div>
-          <div class="zhang_tech-item"><i class="ri-robot-line"></i>AI 文案生成(后端中转)</div>
+        <!-- 右栏: 关于内容 -->
+        <div class="zhang_pc-about__main">
+          <!-- 品牌横幅 -->
+          <section class="zhang_about-hero animate__animated animate__fadeIn" aria-label="站点介绍">
+            <img src="images/logo.svg" alt="微博 logo">
+            <h2>微博网页端的模仿与制作</h2>
+            <p>以微博网页版为原型的课程三级项目 · 仅用于教学演示</p>
+          </section>
+
+          <!-- 项目背景 -->
+          <section class="zhang_about-sec" id="zhang_about-intro" aria-label="项目背景">
+            <h3><i class="ri-book-open-line"></i>项目背景</h3>
+            <p>本项目为《高级网页设计 I》课程三级作业, 选题为「微博网页端的模仿与制作」。项目以桌面端三栏布局还原微博的核心产品形态, 覆盖信息流浏览、话题筛选、微博详情与评论、关键词搜索、登录注册、个人中心与 AI 文案生成等核心功能。</p>
+            <p>前端采用 HTML5 + CSS3 + 原生 JavaScript(ES6+)手工实现, 后端采用 Node.js + Express + MySQL 真实数据库, 前后端分离并通过 RESTful 接口通信; 全部第三方资源本地化引入, 离线可运行、可评分。</p>
+          </section>
+
+          <!-- 技术栈 -->
+          <section class="zhang_about-sec" id="zhang_about-tech" aria-label="技术栈">
+            <h3><i class="ri-code-s-slash-line"></i>技术栈</h3>
+            <div class="zhang_tech-list">
+              <div class="zhang_tech-item"><i class="ri-html5-line"></i>HTML5 语义化标签</div>
+              <div class="zhang_tech-item"><i class="ri-brush-line"></i>CSS3 Flex / Grid / 动画</div>
+              <div class="zhang_tech-item"><i class="ri-code-s-slash-line"></i>JavaScript ES6+</div>
+              <div class="zhang_tech-item"><i class="ri-server-line"></i>Node.js + Express</div>
+              <div class="zhang_tech-item"><i class="ri-database-2-line"></i>MySQL 真实数据库</div>
+              <div class="zhang_tech-item"><i class="iconfont icon-my"></i>bcrypt + token 鉴权</div>
+              <div class="zhang_tech-item"><i class="ri-image-line"></i>Swiper 轮播 / animate.css</div>
+              <div class="zhang_tech-item"><i class="ri-robot-line"></i>AI 文案生成(后端中转)</div>
+            </div>
+          </section>
+
+          <!-- 功能列表 -->
+          <section class="zhang_about-sec" id="zhang_about-pages" aria-label="功能列表">
+            <h3><i class="ri-apps-line"></i>前台功能列表(9 页)</h3>
+            <ul class="zhang_page-list">
+              <li><i class="iconfont icon-shouye"></i><a href="index.html">网站首页</a><span class="zhang_page-list__desc">话题轮播 + 信息流</span></li>
+              <li><i class="iconfont icon-faxian"></i><a href="list.html">话题列表</a><span class="zhang_page-list__desc">话题筛选 + 分页</span></li>
+              <li><i class="iconfont icon-xinxi"></i><a href="detail.html?id=1">微博详情</a><span class="zhang_page-list__desc">正文大图 + 评论</span></li>
+              <li><i class="iconfont icon-sousuo"></i><a href="search.html">搜索</a><span class="zhang_page-list__desc">关键词 + 历史记录</span></li>
+              <li><i class="iconfont icon-my"></i><a href="login.html">登录</a><span class="zhang_page-list__desc">token 鉴权守卫</span></li>
+              <li><i class="ri-user-smile-line"></i><a href="register.html">注册</a><span class="zhang_page-list__desc">正则校验 + bcrypt</span></li>
+              <li><i class="ri-star-line"></i><a href="profile.html">个人中心</a><span class="zhang_page-list__desc">我的微博 / 收藏</span></li>
+              <li><i class="ri-robot-line"></i><a href="ai_create.html">AI 文案生成</a><span class="zhang_page-list__desc">大模型中转 + 复制</span></li>
+              <li><i class="ri-information-line"></i><span>关于本站</span><span class="zhang_page-list__desc">当前页</span></li>
+            </ul>
+          </section>
+
+          <!-- 作者与课程信息 -->
+          <section class="zhang_about-sec" id="zhang_about-author" aria-label="作者与课程信息">
+            <h3><i class="ri-team-line"></i>作者与课程信息</h3>
+            <ul class="zhang_about-info">
+              <li><strong>课程:</strong> 《高级网页设计 I》(三级项目 / 一人一题)</li>
+              <li><strong>选题:</strong> 微博网页端的模仿与制作(给定题目)</li>
+              <li><strong>作者:</strong> 张海玉 · 学号 24001010521</li>
+              <li><strong>完成时间:</strong> 2026-12</li>
+              <li><strong>声明:</strong> 本站点仅用于课程学习与演示, 页面内容均为测试数据</li>
+            </ul>
+          </section>
         </div>
-      </section>
-
-      <!-- 功能列表 -->
-      <section class="zhang_about-sec" aria-label="功能列表">
-        <h3><i class="ri-apps-line"></i>前台功能列表(9 页)</h3>
-        <ul class="zhang_page-list">
-          <li><i class="iconfont icon-shouye"></i><a href="index.html">网站首页</a><span class="zhang_page-list__desc">话题轮播 + 信息流</span></li>
-          <li><i class="iconfont icon-faxian"></i><a href="list.html">话题列表</a><span class="zhang_page-list__desc">话题筛选 + 分页</span></li>
-          <li><i class="iconfont icon-xinxi"></i><a href="detail.html?id=1">微博详情</a><span class="zhang_page-list__desc">正文大图 + 评论</span></li>
-          <li><i class="iconfont icon-sousuo"></i><a href="search.html">搜索</a><span class="zhang_page-list__desc">关键词 + 历史记录</span></li>
-          <li><i class="iconfont icon-my"></i><a href="login.html">登录</a><span class="zhang_page-list__desc">token 鉴权守卫</span></li>
-          <li><i class="ri-user-smile-line"></i><a href="register.html">注册</a><span class="zhang_page-list__desc">正则校验 + bcrypt</span></li>
-          <li><i class="ri-star-line"></i><a href="profile.html">个人中心</a><span class="zhang_page-list__desc">我的微博 / 收藏</span></li>
-          <li><i class="ri-robot-line"></i><a href="ai_create.html">AI 文案生成</a><span class="zhang_page-list__desc">大模型中转 + 复制</span></li>
-          <li><i class="ri-information-line"></i><span>关于本站</span><span class="zhang_page-list__desc">当前页</span></li>
-        </ul>
-      </section>
-
-      <!-- 作者与课程信息 -->
-      <section class="zhang_about-sec" aria-label="作者与课程信息">
-        <h3><i class="ri-team-line"></i>作者与课程信息</h3>
-        <ul class="zhang_about-info">
-          <li><strong>课程:</strong> 《高级网页设计 I》(三级项目 / 一人一题)</li>
-          <li><strong>选题:</strong> 微博移动端的模仿与制作(给定题目)</li>
-          <li><strong>作者:</strong> zhang(姓名与学号详见各文件头注释)</li>
-          <li><strong>完成时间:</strong> 2026-12</li>
-          <li><strong>声明:</strong> 本站点仅用于课程学习与演示, 页面内容均为测试数据</li>
-        </ul>
-      </section>
+      </div>
     </main>
 
     <!-- 页脚 -->
     <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博移动端的模仿与制作</p>
-      <p>作者: zhang · 2026-12</p>
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
     </footer>
 
     <!-- 返回顶部按钮(由页尾内联脚本初始化) -->
     <button class="zhang_backtop" type="button" aria-label="返回顶部"><i class="ri-arrow-up-line"></i></button>
+
+    <!-- 底部 Tab 栏 -->
+    <nav class="zhang_tabbar" aria-label="底部导航">
+      <a class="zhang_tabbar__item" href="index.html">
+        <i class="iconfont icon-shouye"></i><span>首页</span>
+      </a>
+      <a class="zhang_tabbar__item" href="list.html">
+        <i class="iconfont icon-faxian"></i><span>话题</span>
+      </a>
+      <a class="zhang_tabbar__item" href="search.html">
+        <i class="iconfont icon-sousuo"></i><span>搜索</span>
+      </a>
+      <a class="zhang_tabbar__item" href="ai_create.html">
+        <i class="iconfont icon-bianji"></i><span>发布</span>
+      </a>
+      <a class="zhang_tabbar__item" href="profile.html">
+        <i class="iconfont icon-my"></i><span>我的</span>
+      </a>
+    </nav>
   </div>
 
   <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_pc.js"></script>
   <script>
     // 关于页内联脚本: 仅初始化返回顶部按钮, 复用公共库工具
     zhangInitBackTop();
