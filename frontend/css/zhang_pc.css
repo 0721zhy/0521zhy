@@ -3565,3 +3565,123 @@ body {
   max-width: 1180px;
   margin: 0 auto;
 }
+
+/* ============================================================
+   二十四、三栏 App 布局：body 禁止滚动，仅中间信息流内部滚动
+   左栏、右栏固定在视口两侧，滚动中间列时不位移、不重绘
+   ============================================================ */
+body.zhang_app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.zhang_app .zhang_main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* 首页横幅不参与滚动，直接隐藏，给信息流留出高度 */
+body.zhang_app .zhang_pc-banner {
+  display: none;
+}
+
+body.zhang_app .zhang_pc-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  align-items: stretch;
+}
+
+/* 左右栏：固定于视口，自身内容超高时内部独立滚动 */
+body.zhang_app .zhang_pc-side,
+body.zhang_app .zhang_pc-aside {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+body.zhang_app .zhang_pc-side::-webkit-scrollbar,
+body.zhang_app .zhang_pc-aside::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 中间列：唯一滚动区域 */
+body.zhang_app .zhang_pc-main-col {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scroll-behavior: smooth;
+}
+
+body.zhang_app .zhang_pc-main-col::-webkit-scrollbar {
+  width: 8px;
+}
+
+body.zhang_app .zhang_pc-main-col::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+body.zhang_app .zhang_pc-main-col::-webkit-scrollbar-thumb {
+  background-color: #3a4048;
+  border-radius: 4px;
+}
+
+body.zhang_app .zhang_pc-main-col::-webkit-scrollbar-thumb:hover {
+  background-color: #ff8200;
+}
+
+/* 中间列内的页脚与全站导航贴合滚动内容 */
+body.zhang_app .zhang_pc-main-col .zhang_footer {
+  margin-top: 12px;
+  padding-bottom: 16px;
+}
+
+/* 页面基础背景：避免内容半透明时露出白底 */
+html,
+body {
+  background-color: #15181c;
+}
+
+/* 三栏 App 布局的窄屏适配：1280 收窄两栏，1100 隐藏右栏，保证中间列可读 */
+@media (max-width: 1280px) {
+  body.zhang_app .zhang_pc-side {
+    width: 200px;
+  }
+
+  body.zhang_app .zhang_pc-aside {
+    width: 260px;
+  }
+
+  body.zhang_app .zhang_pc-layout {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1100px) {
+  body.zhang_app .zhang_pc-aside {
+    display: none;
+  }
+
+  body.zhang_app .zhang_pc-side {
+    width: 190px;
+  }
+}
+
+/* 中间列顶部 Tab 不换行，超宽时横向滚动 */
+body.zhang_app .zhang_pc-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body.zhang_app .zhang_pc-tabs::-webkit-scrollbar {
+  height: 0;
+}

@@ -138,15 +138,25 @@ function zhangLoadFeed() {
   });
 }
 
-// 滚动节流监听: 距底部 240px 内触发加载下一页
+// 滚动节流监听: 距底部 240px 内触发加载下一页(三栏布局下监听中间列)
 function zhangInitFeedScroll() {
-  window.addEventListener('scroll', zhangThrottle(function () {
+  var zhangScroller = document.querySelector('.zhang_app .zhang_pc-main-col');
+  var zhangTarget = zhangScroller || window;
+  zhangTarget.addEventListener('scroll', zhangThrottle(function () {
     if (!zhangFeedState.hasMore || zhangFeedState.loading) {
       return;
     }
-    var doc = document.documentElement;
-    var bottom = (window.pageYOffset || doc.scrollTop) + window.innerHeight;
-    if (bottom >= doc.scrollHeight - 240) {
+    var zhangBottom;
+    var zhangLimit;
+    if (zhangScroller) {
+      zhangBottom = zhangScroller.scrollTop + zhangScroller.clientHeight;
+      zhangLimit = zhangScroller.scrollHeight - 240;
+    } else {
+      var doc = document.documentElement;
+      zhangBottom = (window.pageYOffset || doc.scrollTop) + window.innerHeight;
+      zhangLimit = doc.scrollHeight - 240;
+    }
+    if (zhangBottom >= zhangLimit) {
       zhangLoadFeed();
     }
   }, 200), { passive: true });

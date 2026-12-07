@@ -179,13 +179,25 @@ function zhangBindBackTop() {
   }
   btn.innerHTML = '<i class="ri-arrow-up-line" aria-hidden="true"></i><span>TOP</span>';
 
+  var zhangScroller = document.querySelector('.zhang_app .zhang_pc-main-col');
+
   var onScroll = zhangThrottle(function () {
-    var scrolled = window.pageYOffset || document.documentElement.scrollTop;
+    var scrolled = zhangScroller
+      ? zhangScroller.scrollTop
+      : (window.pageYOffset || document.documentElement.scrollTop);
     btn.classList.toggle('is-show', scrolled > 400);
   }, 150);
   window.addEventListener('scroll', onScroll, { passive: true });
+  if (zhangScroller) {
+    // 三栏 App 布局下，页面整体不滚动，监听中间列内部滚动
+    zhangScroller.addEventListener('scroll', onScroll, { passive: true });
+  }
   btn.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (zhangScroller) {
+      zhangScroller.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   });
   onScroll();
 }

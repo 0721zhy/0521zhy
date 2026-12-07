@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/zhang_main.css">
   <link rel="stylesheet" href="css/zhang_pc.css">
 </head>
-<body>
+<body class="zhang_app">
   <div class="zhang_app">
     <!-- 顶部导航: logo + 搜索框 + 登录/注册 -->
     <header class="zhang_header">
@@ -210,6 +210,37 @@
             </div>
             <p class="zhang_load-status" id="zhang_feed-status">正在加载…</p>
           </section>
+              <section class="zhang_page-nav" aria-label="全站页面导航">
+        <h2 class="zhang_page-nav__title"><i class="ri-apps-2-line"></i>全站页面导航</h2>
+        <div class="zhang_page-nav__list">
+          <a class="zhang_page-nav__link" href="list.html">话题列表</a>
+          <a class="zhang_page-nav__link" href="search.html">搜索</a>
+          <a class="zhang_page-nav__link" href="ai_create.html">AI 文案</a>
+          <a class="zhang_page-nav__link" href="profile.html">个人中心</a>
+          <a class="zhang_page-nav__link" href="login.html">登录</a>
+          <a class="zhang_page-nav__link" href="register.html">注册</a>
+          <a class="zhang_page-nav__link" href="about.html">关于本站</a>
+          <a class="zhang_page-nav__link" href="weibo-pc.html">微博网页版还原（相似度页）</a>
+          <a class="zhang_page-nav__link" href="admin-login.html">后台登录</a>
+          <a class="zhang_page-nav__link" href="admin-dashboard.html">后台仪表盘</a>
+          <a class="zhang_page-nav__link" href="admin-weibo.html">微博管理</a>
+          <a class="zhang_page-nav__link" href="admin-user.html">用户管理</a>
+          <a class="zhang_page-nav__link" href="admin-comment.html">评论管理</a>
+        </div>
+        <p class="zhang_page-nav__tip">后台管理页面需管理员登录后访问</p>
+      </section>
+    <footer class="zhang_footer">
+      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
+      <p class="zhang_footer__help">
+        <a href="about.html"><i class="ri-question-line"></i> 帮助中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="about.html">微博客服 4000-960-960</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">自助服务中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">常见问题</a>
+      </p>
+    </footer>
         </section>
 
         <!-- 右栏 260px: 登录推广卡 + 微博热搜榜 -->
@@ -254,40 +285,9 @@
       </div>
 
       <!-- 全站页面导航: 统一入口(index 与 detail 详情页除外) -->
-      <section class="zhang_page-nav" aria-label="全站页面导航">
-        <h2 class="zhang_page-nav__title"><i class="ri-apps-2-line"></i>全站页面导航</h2>
-        <div class="zhang_page-nav__list">
-          <a class="zhang_page-nav__link" href="list.html">话题列表</a>
-          <a class="zhang_page-nav__link" href="search.html">搜索</a>
-          <a class="zhang_page-nav__link" href="ai_create.html">AI 文案</a>
-          <a class="zhang_page-nav__link" href="profile.html">个人中心</a>
-          <a class="zhang_page-nav__link" href="login.html">登录</a>
-          <a class="zhang_page-nav__link" href="register.html">注册</a>
-          <a class="zhang_page-nav__link" href="about.html">关于本站</a>
-          <a class="zhang_page-nav__link" href="weibo-pc.html">微博网页版还原（相似度页）</a>
-          <a class="zhang_page-nav__link" href="admin-login.html">后台登录</a>
-          <a class="zhang_page-nav__link" href="admin-dashboard.html">后台仪表盘</a>
-          <a class="zhang_page-nav__link" href="admin-weibo.html">微博管理</a>
-          <a class="zhang_page-nav__link" href="admin-user.html">用户管理</a>
-          <a class="zhang_page-nav__link" href="admin-comment.html">评论管理</a>
-        </div>
-        <p class="zhang_page-nav__tip">后台管理页面需管理员登录后访问</p>
-      </section>
     </main>
 
     <!-- 页脚: 课程与作者信息 -->
-    <footer class="zhang_footer">
-      <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
-      <p class="zhang_footer__help">
-        <a href="about.html"><i class="ri-question-line"></i> 帮助中心</a>
-        <span class="zhang_footer__sep">|</span>
-        <a href="about.html">微博客服 4000-960-960</a>
-        <span class="zhang_footer__sep">|</span>
-        <a href="javascript:void(0)">自助服务中心</a>
-        <span class="zhang_footer__sep">|</span>
-        <a href="javascript:void(0)">常见问题</a>
-      </p>
-    </footer>
 
     <!-- 返回顶部按钮(节流监听滚动, 规划 6.1-4) -->
     <button class="zhang_backtop" type="button" aria-label="返回顶部"><i class="ri-arrow-up-line"></i></button>
