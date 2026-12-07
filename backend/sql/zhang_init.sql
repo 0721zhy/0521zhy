@@ -39,6 +39,8 @@ CREATE TABLE zhang_weibo (
   image VARCHAR(255) DEFAULT NULL COMMENT '配图地址',
   topic VARCHAR(50) DEFAULT NULL COMMENT '话题',
   views INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '浏览量',
+  like_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '点赞数',
+  share_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '转发数',
   created_at DATETIME DEFAULT NULL COMMENT '发布时间',
   PRIMARY KEY (id),
   KEY idx_zhang_weibo_topic (topic),
@@ -108,6 +110,9 @@ INSERT INTO zhang_weibo (id, user_id, content, image, topic, views, created_at) 
 (16, 6, '图书馆占座成功，肖四也到手了，最后二十天，冲就完事了。#校园生活#', '/images/weibo_16.svg', '校园生活', 445, DATE_SUB(NOW(), INTERVAL 8784 MINUTE)),
 (17, 6, '模拟卷错了一片，晚上把错题全部重抄了一遍，一步一个脚印吧。#校园生活#', NULL, '校园生活', 122, DATE_SUB(NOW(), INTERVAL 9216 MINUTE)),
 (18, 11, '毕业前最后一次小组答辩结束了，全组去吃了顿火锅，散伙饭硬是吃出了庆功宴的味道。#校园生活#', '/images/weibo_18.svg', '校园生活', 610, DATE_SUB(NOW(), INTERVAL 9792 MINUTE));
+
+-- 4.2.1 微博点赞数与转发数测试数据（列表页直接展示，按 id 生成保证每条都有值）
+UPDATE zhang_weibo SET like_count = 7 + (id * 13) % 240, share_count = 3 + (id * 3) % 17;
 
 -- 4.3 评论 24 条（评论时间为所属微博发布时间 + 偏移小时）
 INSERT INTO zhang_comment (id, weibo_id, user_id, content, created_at) VALUES

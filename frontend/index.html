@@ -32,6 +32,23 @@
           <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
           <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
         </div>
+                    <nav class="zhang_tabbar" aria-label="顶部导航">
+              <a class="zhang_tabbar__item zhang_tabbar__item--active" href="index.html" title="首页">
+                <i class="iconfont icon-shouye"></i><span>首页</span>
+              </a>
+              <a class="zhang_tabbar__item" href="list.html" title="话题">
+                <i class="iconfont icon-faxian"></i><span>话题</span>
+              </a>
+              <a class="zhang_tabbar__item" href="search.html" title="搜索">
+                <i class="iconfont icon-sousuo"></i><span>搜索</span>
+              </a>
+              <a class="zhang_tabbar__item" href="ai_create.html" title="发布">
+                <i class="iconfont icon-bianji"></i><span>发布</span>
+              </a>
+              <a class="zhang_tabbar__item" href="profile.html" title="我的">
+                <i class="iconfont icon-my"></i><span>我的</span>
+              </a>
+            </nav>
         <div class="zhang_header__auth" id="zhang_header-auth">
           <a class="zhang_header__login" href="login.html">登录</a>
           <a class="zhang_header__register" href="register.html">注册</a>
@@ -44,10 +61,6 @@
       <div class="zhang_pc-banner__globe" aria-hidden="true"></div>
       <div class="zhang_pc-banner__stars" aria-hidden="true"></div>
       <div class="zhang_pc-banner__cities" aria-hidden="true"></div>
-      <div class="zhang_pc-banner__auth">
-        <a href="login.html">登录</a>
-        <a href="register.html">注册</a>
-      </div>
       <div class="zhang_pc-banner__inner">
         <a class="zhang_pc-banner__logo" href="index.html" aria-label="微博首页">
           <img src="images/logo.svg" alt="微博 logo">
@@ -222,23 +235,6 @@
     <button class="zhang_backtop" type="button" aria-label="返回顶部"><i class="ri-arrow-up-line"></i></button>
 
     <!-- 底部 Tab 栏: 当前页「首页」高亮 -->
-    <nav class="zhang_tabbar" aria-label="底部导航">
-      <a class="zhang_tabbar__item zhang_tabbar__item--active" href="index.html">
-        <i class="iconfont icon-shouye"></i><span>首页</span>
-      </a>
-      <a class="zhang_tabbar__item" href="list.html">
-        <i class="iconfont icon-faxian"></i><span>话题</span>
-      </a>
-      <a class="zhang_tabbar__item" href="search.html">
-        <i class="iconfont icon-sousuo"></i><span>搜索</span>
-      </a>
-      <a class="zhang_tabbar__item" href="ai_create.html">
-        <i class="iconfont icon-bianji"></i><span>发布</span>
-      </a>
-      <a class="zhang_tabbar__item" href="profile.html">
-        <i class="iconfont icon-my"></i><span>我的</span>
-      </a>
-    </nav>
   </div>
 
   <script src="js/lib/swiper-bundle.min.js"></script>

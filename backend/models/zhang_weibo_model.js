@@ -7,7 +7,10 @@ const { zhangPool } = require('../config/zhang_db');
 
 // 列表 / 详情公共查询字段（JOIN 用户表取昵称与头像）
 const zhangFields =
-  'w.id, w.user_id, u.nickname, u.avatar, w.content, w.image, w.topic, w.views, w.created_at';
+  'w.id, w.user_id, u.nickname, u.avatar, w.content, w.image, w.topic, w.views, ' +
+  'w.like_count, w.share_count, ' +
+  '(SELECT COUNT(*) FROM zhang_comment c WHERE c.weibo_id = w.id) AS comment_count, ' +
+  'w.created_at';
 
 // 根据 topic / user_id 动态拼接筛选条件
 function zhangBuildFilter({ topic, userId }) {

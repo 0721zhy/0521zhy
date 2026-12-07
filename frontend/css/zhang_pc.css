@@ -56,7 +56,7 @@ body {
   max-width: 1180px;
   min-width: 0;
   margin: 0 auto;
-  padding: 72px 16px 24px;
+  padding: 20px 16px 24px;
 }
 
 /* 详情页使用 760 + 400 精确两栏, 取消左右内边距 */
@@ -83,7 +83,7 @@ body {
 .zhang_header__inner {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   width: 100%;
   max-width: 1180px;
   height: 100%;
@@ -113,7 +113,7 @@ body {
 
 /* 头部搜索框 */
 .zhang_search-bar {
-  flex: 0 1 420px;
+  flex: 0 1 340px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -152,16 +152,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   font-size: 15px;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffa626 0%, #ff8200 100%);
+  color: #8a8f99;
+  background: transparent;
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  transition: filter 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+.zhang_search-bar button:hover {
+  color: #ff8200;
 }
 
 .zhang_search-bar button:hover {
@@ -177,22 +181,12 @@ body {
   flex-shrink: 0;
 }
 
+/* 与微博网页版一致: 登录为橙色实心, 注册为深色描边 */
 .zhang_header__login {
-  padding: 0 12px;
-  font-size: 14px;
-  color: #c7ccd2;
-  transition: color 0.3s ease;
-}
-
-.zhang_header__login:hover {
-  color: #ff8200;
-}
-
-.zhang_header__register {
   display: inline-flex;
   align-items: center;
   height: 36px;
-  padding: 0 20px;
+  padding: 0 22px;
   font-size: 14px;
   color: #ffffff;
   background: linear-gradient(180deg, #ffa626 0%, #ff8200 100%);
@@ -201,9 +195,27 @@ body {
   transition: filter 0.3s ease, transform 0.3s ease;
 }
 
-.zhang_header__register:hover {
+.zhang_header__login:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
+}
+
+.zhang_header__register {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+  color: #c7ccd2;
+  background-color: transparent;
+  border: 1px solid #4a5057;
+  border-radius: 999px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.zhang_header__register:hover {
+  color: #ffffff;
+  border-color: #ff8200;
 }
 
 .zhang_header__user {
@@ -457,12 +469,12 @@ body {
 .zhang_pc-side {
   width: 200px;
   flex-shrink: 0;
-  padding: 12px 0 16px;
-  background-color: #22262b;
-  border-radius: 12px;
-  overflow: hidden;
+  padding: 4px 0 16px;
+  background-color: transparent;
+  border-radius: 0;
+  overflow: visible;
   position: sticky;
-  top: 140px;
+  top: 84px;
 }
 
 .zhang_pc-side__title {
@@ -478,6 +490,7 @@ body {
   padding: 11px 22px;
   font-size: 15px;
   color: #d2d6db;
+  border-radius: 10px;
   transition: color 0.3s ease, background-color 0.3s ease;
 }
 
@@ -488,7 +501,7 @@ body {
 
 .zhang_pc-side__item:hover {
   color: #ff8200;
-  background-color: #282d33;
+  background-color: rgba(255, 130, 0, 0.07);
 }
 
 .zhang_pc-side__item--active,
@@ -500,7 +513,7 @@ body {
 .zhang_pc-side__divider {
   height: 1px;
   margin: 8px 18px;
-  background-color: #2f343a;
+  background-color: rgba(47, 52, 58, 0.7);
 }
 
 .zhang_pc-side__sub {
@@ -524,7 +537,7 @@ body {
 
 .zhang_pc-side__sub a:hover {
   color: #ff8200;
-  background-color: #282d33;
+  background-color: rgba(255, 130, 0, 0.07);
 }
 
 .zhang_pc-main-col {
@@ -541,7 +554,7 @@ body {
   border-radius: 12px;
   overflow: hidden;
   position: sticky;
-  top: 140px;
+  top: 84px;
 }
 
 .zhang_pc-hot__head {
@@ -1293,7 +1306,7 @@ body {
   width: 400px;
   flex-shrink: 0;
   position: sticky;
-  top: 140px;
+  top: 84px;
 }
 
 .zhang_pc-back {
@@ -1591,7 +1604,7 @@ body {
   width: 320px;
   flex-shrink: 0;
   position: sticky;
-  top: 140px;
+  top: 84px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1989,69 +2002,81 @@ body {
 }
 
 /* ============================================================
-   十三、顶部导航条(原底部 Tab 迁移至顶部, 固定于 64px 头部下方)
+   十三、顶部导航(与微博网页版一致: 单行顶栏内的图标导航)
    保留原有 5 个菜单项、字体图标、跳转地址与高亮状态
    ============================================================ */
 .zhang_tabbar {
-  position: fixed;
-  top: 64px;
-  left: 0;
-  right: 0;
+  position: static;
+  top: auto;
+  right: auto;
   bottom: auto;
+  left: auto;
   transform: none;
   display: flex;
-  align-items: center;
+  flex: 1 1 auto;
+  align-items: stretch;
   justify-content: center;
-  width: 100%;
-  max-width: 100%;
-  height: 52px;
-  padding: 0 16px;
-  gap: 6px;
-  background-color: rgba(21, 24, 28, 0.96);
+  width: auto;
+  max-width: none;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
   border: 0;
-  border-bottom: 1px solid #2f343a;
   border-radius: 0;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  z-index: 840;
-}
-
-.zhang_tabbar::-webkit-scrollbar {
-  display: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
 }
 
 .zhang_tabbar__item {
+  position: relative;
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   flex: 0 0 auto;
-  height: 36px;
-  padding: 0 18px;
-  font-size: 13px;
+  height: 100%;
+  padding: 0 22px;
   color: #a9afb8;
-  border-radius: 999px;
-  transition: color 0.3s ease, background-color 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .zhang_tabbar__item i {
-  font-size: 17px;
+  font-size: 23px;
   line-height: 1;
+}
+
+/* 图标导航模式下文本只保留给读屏, 视觉上隐藏 */
+.zhang_tabbar__item span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .zhang_tabbar__item:hover {
   color: #ffffff;
-  background-color: #2b3037;
 }
 
 .zhang_tabbar__item--active {
-  font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffa626 0%, #ff8200 100%);
+  color: #ff8200;
+}
+
+.zhang_tabbar__item--active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 3px;
+  margin-left: -13px;
+  background-color: #ff8200;
+  border-radius: 3px 3px 0 0;
 }
 
 /* ============================================================
@@ -2378,7 +2403,7 @@ body {
   width: 260px;
   flex-shrink: 0;
   position: sticky;
-  top: 140px;
+  top: 84px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2559,12 +2584,23 @@ body {
 [id='zhang_about-tech'],
 [id='zhang_about-pages'],
 [id='zhang_about-author'] {
-  scroll-margin-top: 140px;
+  scroll-margin-top: 84px;
 }
 
 /* ============================================================
    十九、顶部导航响应式: 窄屏收缩, 5 个菜单项保持同一行可点击
    ============================================================ */
+@media (max-width: 900px) {
+  .zhang_header .zhang_search-bar {
+    display: none;
+  }
+
+  .zhang_header__tabbar,
+  .zhang_header .zhang_tabbar {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 760px) {
   .zhang_header__inner {
     gap: 10px;
@@ -2575,13 +2611,8 @@ body {
     display: none;
   }
 
-  .zhang_header .zhang_search-bar {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
   .zhang_header__login {
-    padding: 0 6px;
+    padding: 0 14px;
   }
 
   .zhang_header__register {
@@ -2597,18 +2628,16 @@ body {
   }
 
   .zhang_tabbar {
-    justify-content: flex-start;
-    padding: 0 8px;
-    gap: 2px;
+    justify-content: center;
+    gap: 0;
   }
 
   .zhang_tabbar__item {
     padding: 0 12px;
-    font-size: 12px;
   }
 
   .zhang_tabbar__item i {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .zhang_main {

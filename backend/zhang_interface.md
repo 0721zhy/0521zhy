@@ -263,3 +263,21 @@
 ```json
 {"code":0,"msg":"新增成功","data":{"id":25,"weibo_id":1,"user_id":2,"nickname":"旅游笔记","content":"后台新增的一条评论","created_at":"2026-12-03 18:30:00"}}
 ```
+
+## 变更记录 2026-12-07：列表 / 详情 / 搜索响应新增互动计数字段
+
+| 项目 | 说明 |
+| --- | --- |
+| 影响接口 | `GET /api/weibo/list`、`GET /api/weibo/detail`、`GET /api/weibo/search` |
+| 新增字段 | `like_count`（点赞数，`zhang_weibo.like_count`）、`share_count`（转发数，`zhang_weibo.share_count`）、`comment_count`（评论数，子查询实时统计 `zhang_comment`） |
+| 用途 | 列表页直接展示转发 / 评论 / 点赞数，无需进入详情页 |
+
+请求示例：`GET /api/weibo/list?page=1&size=2`
+
+响应示例：
+
+```json
+{"code":0,"msg":"success","data":{"total":18,"page":1,"size":2,"list":[{"id":1,"user_id":1,"nickname":"数码老张","avatar":"images/avatar1.svg","content":"今天上手了新款折叠屏……#数码科技#","image":"/images/weibo_1.svg","topic":"数码科技","views":339,"like_count":20,"share_count":6,"comment_count":3,"created_at":"2026-12-03 13:51:03"}]}}
+```
+
+详情接口 `data.weibo` 同样包含上述三个字段，`data.comment_count` 保持不变。

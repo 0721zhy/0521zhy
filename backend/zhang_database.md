@@ -170,5 +170,12 @@ INSERT INTO zhang_comment (id, weibo_id, user_id, content, created_at) VALUES
 (23, 16, 3, '一起加油，图书馆三楼见', DATE_ADD((SELECT created_at FROM zhang_weibo WHERE id = 16), INTERVAL 2 HOUR)),
 (24, 18, 12, '毕业快乐，前程似锦', DATE_ADD((SELECT created_at FROM zhang_weibo WHERE id = 18), INTERVAL 4 HOUR));
 
+-- 5. 2026-12-07 新增微博互动计数字段（列表页直接展示点赞/转发，评论数由 zhang_comment 实时统计）
+ALTER TABLE zhang_weibo
+  ADD COLUMN like_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '点赞数' AFTER views,
+  ADD COLUMN share_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '转发数' AFTER like_count;
+
+UPDATE zhang_weibo SET like_count = 7 + (id * 13) % 240, share_count = 3 + (id * 3) % 17;
+
 SET FOREIGN_KEY_CHECKS = 1;
 ```
