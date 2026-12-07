@@ -122,7 +122,26 @@
 
         <!-- 中栏: 热门话题轮播 + 热门 Tab + 信息流 -->
         <section class="zhang_pc-main-col" aria-label="首页信息流">
-          <!-- JS 效果1(规划 6.1-1): Swiper 热门话题轮播, 自动播放 3s + 指示点可点切换 -->
+          <section class="zhang_composer" aria-label="发布微博">
+            <a class="zhang_composer__input" href="ai_create.html">有什么新鲜事想分享给大家？</a>
+            <p class="zhang_composer__count">内容声明 <i class="ri-arrow-down-s-line"></i></p>
+            <div class="zhang_composer__bar">
+              <div class="zhang_composer__tools">
+                <a href="ai_create.html" title="表情"><i class="ri-emotion-line"></i><span>表情</span></a>
+                <a href="ai_create.html" title="图片"><i class="ri-image-line"></i><span>图片</span></a>
+                <a href="ai_create.html" title="视频"><i class="ri-video-line"></i><span>视频</span></a>
+                <a href="ai_create.html" title="话题"><i class="ri-price-tag-3-line"></i><span>话题</span></a>
+                <a href="ai_create.html" title="头条文章"><i class="ri-article-line"></i><span>头条文章</span></a>
+                <a href="ai_create.html" title="更多"><i class="ri-more-fill"></i><span>更多</span></a>
+              </div>
+              <div class="zhang_composer__send">
+                <span class="zhang_composer__privacy">公开 <i class="ri-arrow-down-s-line"></i></span>
+                <a class="zhang_composer__btn" href="ai_create.html">发送</a>
+              </div>
+            </div>
+          </section>
+
+                    <!-- JS 效果1(规划 6.1-1): Swiper 热门话题轮播, 自动播放 3s + 指示点可点切换 -->
           <section class="zhang_swiper swiper animate__animated animate__fadeIn" aria-label="热门话题轮播">
             <div class="swiper-wrapper">
               <a class="swiper-slide zhang_topic-card zhang_topic-card--1" href="list.html?topic=数码科技">
@@ -188,13 +207,14 @@
           </section>
 
           <nav class="zhang_pc-tabs" aria-label="信息流分类">
-            <button class="zhang_pc-tab zhang_pc-tab--active" type="button">热门</button>
-            <button class="zhang_pc-tab" type="button">同城</button>
-            <button class="zhang_pc-tab" type="button">实时</button>
-            <button class="zhang_pc-tab" type="button">榜单</button>
-            <button class="zhang_pc-tab" type="button">明星</button>
-            <button class="zhang_pc-tab" type="button">搞笑</button>
-            <button class="zhang_pc-tab" type="button">考研</button>
+            <button class="zhang_pc-tab zhang_pc-tab--active" type="button">全部</button>
+            <button class="zhang_pc-tab" type="button">原创</button>
+            <button class="zhang_pc-tab" type="button">视频</button>
+            <button class="zhang_pc-tab" type="button">超话社区</button>
+            <button class="zhang_pc-tab" type="button">V+微博</button>
+            <button class="zhang_pc-tab" type="button">群微博</button>
+            <button class="zhang_pc-tab" type="button">新鲜事</button>
+            <a class="zhang_pc-tabs__search" href="search.html"><i class="ri-search-line"></i>高级搜索</a>
           </nav>
 
           <!-- 热门微博信息流: 分页接口触底自动加载下一页(JS 效果4, 规划 6.1-4) -->

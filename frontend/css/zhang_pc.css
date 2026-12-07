@@ -3685,3 +3685,168 @@ body.zhang_app .zhang_pc-tabs {
 body.zhang_app .zhang_pc-tabs::-webkit-scrollbar {
   height: 0;
 }
+
+/* ============================================================
+   二十五、首页头部：发布框 + 分类 Tab（对照微博原站）
+   右栏收窄至 260px，并减小内部占比，避免视觉拥挤
+   ============================================================ */
+.zhang_composer {
+  padding: 14px 16px 12px;
+  margin-bottom: 12px;
+  background-color: #1c1f24;
+  border: 1px solid #2f343a;
+  border-radius: 12px;
+}
+
+.zhang_composer__input {
+  display: block;
+  height: 86px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #8a8f99;
+  background-color: #22262b;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.zhang_composer__input:hover {
+  background-color: #262b31;
+}
+
+.zhang_composer__count {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8a8f99;
+}
+
+.zhang_composer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #2a2f35;
+}
+
+.zhang_composer__tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.zhang_composer__tools a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #b9bec6;
+  transition: color 0.3s ease;
+}
+
+.zhang_composer__tools a:hover {
+  color: #ff8200;
+}
+
+.zhang_composer__tools i {
+  font-size: 16px;
+  color: #ff8200;
+}
+
+.zhang_composer__send {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.zhang_composer__privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: #b9bec6;
+  cursor: pointer;
+}
+
+.zhang_composer__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a2400;
+  background: linear-gradient(180deg, #ffc83d 0%, #ffaf00 100%);
+  border-radius: 8px;
+  transition: filter 0.3s ease;
+}
+
+.zhang_composer__btn:hover {
+  filter: brightness(1.08);
+}
+
+/* 分类 Tab 行：右侧「高级搜索」按钮 */
+.zhang_pc-tabs__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #b9bec6;
+  border: 1px solid #3a4048;
+  border-radius: 6px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.zhang_pc-tabs__search:hover {
+  color: #ff8200;
+  border-color: #ff8200;
+}
+
+/* 右栏收窄，并压缩内部留白 */
+body.zhang_app .zhang_pc-aside {
+  width: 260px;
+}
+
+.zhang_pc-aside .zhang_pc-hot__head,
+.zhang_pc-aside .zhang_pc-reco__head,
+.zhang_pc-aside .zhang_pc-creator__title {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.zhang_pc-aside .zhang_pc-hot__all {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.zhang_pc-aside .zhang_pc-reco__list {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.zhang_pc-aside .zhang_pc-hot__list li {
+  font-size: 13px;
+}
+
+.zhang_pc-aside .zhang_pc-reco__avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.zhang_pc-aside .zhang_pc-reco__item {
+  padding: 6px 0;
+}
+
+.zhang_pc-aside .zhang_pc-creator__grid {
+  padding-left: 8px;
+  padding-right: 8px;
+}
