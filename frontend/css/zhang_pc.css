@@ -56,7 +56,7 @@ body {
   max-width: 1180px;
   min-width: 0;
   margin: 0 auto;
-  padding: 20px 16px 96px;
+  padding: 72px 16px 24px;
 }
 
 /* 详情页使用 760 + 400 精确两栏, 取消左右内边距 */
@@ -462,7 +462,7 @@ body {
   border-radius: 12px;
   overflow: hidden;
   position: sticky;
-  top: 84px;
+  top: 140px;
 }
 
 .zhang_pc-side__title {
@@ -541,7 +541,7 @@ body {
   border-radius: 12px;
   overflow: hidden;
   position: sticky;
-  top: 84px;
+  top: 140px;
 }
 
 .zhang_pc-hot__head {
@@ -1293,7 +1293,7 @@ body {
   width: 400px;
   flex-shrink: 0;
   position: sticky;
-  top: 84px;
+  top: 140px;
 }
 
 .zhang_pc-back {
@@ -1591,7 +1591,7 @@ body {
   width: 320px;
   flex-shrink: 0;
   position: sticky;
-  top: 84px;
+  top: 140px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1989,26 +1989,38 @@ body {
 }
 
 /* ============================================================
-   十三、底部 Tab 栏(桌面胶囊, 固定居中 5 项)
+   十三、顶部导航条(原底部 Tab 迁移至顶部, 固定于 64px 头部下方)
+   保留原有 5 个菜单项、字体图标、跳转地址与高亮状态
    ============================================================ */
 .zhang_tabbar {
   position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  transform: none;
   display: flex;
   align-items: center;
-  width: auto;
-  max-width: none;
-  height: 56px;
-  padding: 0 10px;
-  gap: 4px;
-  background-color: rgba(34, 38, 43, 0.96);
-  border: 1px solid #353b42;
-  border-radius: 999px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(10px);
-  z-index: 850;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  gap: 6px;
+  background-color: rgba(21, 24, 28, 0.96);
+  border: 0;
+  border-bottom: 1px solid #2f343a;
+  border-radius: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  z-index: 840;
+}
+
+.zhang_tabbar::-webkit-scrollbar {
+  display: none;
 }
 
 .zhang_tabbar__item {
@@ -2018,7 +2030,7 @@ body {
   justify-content: center;
   gap: 6px;
   flex: 0 0 auto;
-  height: 40px;
+  height: 36px;
   padding: 0 18px;
   font-size: 13px;
   color: #a9afb8;
@@ -2366,7 +2378,7 @@ body {
   width: 260px;
   flex-shrink: 0;
   position: sticky;
-  top: 84px;
+  top: 140px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2547,5 +2559,120 @@ body {
 [id='zhang_about-tech'],
 [id='zhang_about-pages'],
 [id='zhang_about-author'] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 140px;
+}
+
+/* ============================================================
+   十九、顶部导航响应式: 窄屏收缩, 5 个菜单项保持同一行可点击
+   ============================================================ */
+@media (max-width: 760px) {
+  .zhang_header__inner {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .zhang_header__brand-text {
+    display: none;
+  }
+
+  .zhang_header .zhang_search-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .zhang_header__login {
+    padding: 0 6px;
+  }
+
+  .zhang_header__register {
+    padding: 0 12px;
+  }
+
+  .zhang_header__user-name {
+    display: none;
+  }
+
+  .zhang_pc-banner .zhang_search-bar {
+    width: 90%;
+  }
+
+  .zhang_tabbar {
+    justify-content: flex-start;
+    padding: 0 8px;
+    gap: 2px;
+  }
+
+  .zhang_tabbar__item {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .zhang_tabbar__item i {
+    font-size: 16px;
+  }
+
+  .zhang_main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* ============================================================
+   二十、窄屏布局: 多栏依次堆叠, 避免中栏被侧栏压成 0 宽
+   ============================================================ */
+@media (max-width: 1023px) {
+  .zhang_pc-layout,
+  .zhang_pc-detail,
+  .zhang_pc-profile,
+  .zhang_pc-about {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .zhang_pc-side,
+  .zhang_pc-hot,
+  .zhang_pc-detail__aside,
+  .zhang_pc-profile__aside,
+  .zhang_pc-about__aside {
+    position: static;
+    width: 100%;
+    max-width: none;
+  }
+
+  .zhang_pc-main-col,
+  .zhang_pc-detail__main,
+  .zhang_pc-profile__main,
+  .zhang_pc-about__main {
+    width: 100%;
+    max-width: none;
+  }
+
+  .zhang_pc-cards--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zhang_pc-banner .zhang_search-bar {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 640px) {
+  .zhang_pc-cards--2,
+  .zhang_pc-cards--3,
+  .zhang_pc-topic-grid,
+  #zhang_fav-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zhang_avatar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .zhang_tech-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zhang_pc-banner {
+    height: 240px;
+  }
 }
