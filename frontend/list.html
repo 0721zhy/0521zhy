@@ -65,10 +65,13 @@
     <main class="zhang_main">
       <div class="zhang_pc-layout">
         <!-- 左栏 200px: 话题竖排筛选(圆点列表样式, 保留 data-topic 供筛选) -->
-        <aside class="zhang_pc-side" aria-label="话题筛选">
-          <p class="zhang_pc-side__title">话题分类</p>
+        <aside class="zhang_pc-side zhang_pc-side--card" aria-label="话题筛选">
+          <h2 class="zhang_pc-side__title zhang_pc-side__title--lg">首页</h2>
+          <div class="zhang_pc-side__group-head">
+            <span>自定义分组</span><a href="profile.html">管理</a>
+          </div>
           <nav class="zhang_capsules" id="zhang_capsules" aria-label="话题筛选">
-            <button type="button" class="zhang_capsule zhang_capsule--active" data-topic="">全部</button>
+            <button type="button" class="zhang_capsule zhang_capsule--active" data-topic="">全部关注</button>
             <button type="button" class="zhang_capsule" data-topic="数码科技">数码科技</button>
             <button type="button" class="zhang_capsule" data-topic="旅行日记">旅行日记</button>
             <button type="button" class="zhang_capsule" data-topic="美食探店">美食探店</button>
@@ -113,6 +116,26 @@
             </div>
             <ol class="zhang_pc-hot__list" data-hot-list></ol>
             <a class="zhang_pc-hot__all" href="search.html">查看完整热搜榜单 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
+        
+          <section class="zhang_pc-reco" aria-label="你可能感兴趣的人">
+            <div class="zhang_pc-reco__head">
+              <h2 class="zhang_pc-reco__title">你可能感兴趣的人</h2>
+              <button type="button" class="zhang_pc-reco__refresh" id="zhang_reco_refresh" title="换一换">
+                <i class="ri-refresh-line"></i>换一换
+              </button>
+            </div>
+            <ul class="zhang_pc-reco__list" id="zhang_reco_list"></ul>
+          </section>
+          <section class="zhang_pc-creator" aria-label="创作者中心">
+            <h2 class="zhang_pc-creator__title">创作者中心</h2>
+            <div class="zhang_pc-creator__grid">
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-pie-chart-line"></i><span>数据中心</span></a>
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-file-list-3-line"></i><span>内容管理</span></a>
+              <a class="zhang_pc-creator__cell" href="ai_create.html"><i class="ri-money-cny-circle-line"></i><span>收益中心</span></a>
+              <a class="zhang_pc-creator__cell" href="search.html"><i class="ri-chat-3-line"></i><span>私信管理</span></a>
+            </div>
+            <a class="zhang_pc-creator__btn" href="profile.html">进入创作者中心 <i class="ri-arrow-right-s-line"></i></a>
           </section>
         </aside>
       </div>

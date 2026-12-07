@@ -3240,3 +3240,318 @@ body {
     max-width: none;
   }
 }
+
+/* ============================================================
+   二十二、左右两栏卡片化：左侧补全分组内容并加完整边框，
+   右侧统一边框并补全「你可能感兴趣的人」「创作者中心」
+   ============================================================ */
+.zhang_pc-side--card {
+  background-color: #1c1f24;
+  border: 1px solid #2f343a;
+  border-radius: 12px;
+  padding: 14px 0 0;
+  overflow: visible;
+}
+
+.zhang_pc-side--card .zhang_pc-side__title--lg {
+  padding: 0 20px 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #eaeef2;
+}
+
+.zhang_pc-side__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 20px 6px;
+  font-size: 13px;
+  color: #8a8f99;
+}
+
+.zhang_pc-side__group-head a {
+  font-size: 12px;
+  color: #ff8200;
+}
+
+.zhang_pc-side--card .zhang_pc-side__nav {
+  padding-bottom: 6px;
+}
+
+.zhang_pc-side--card .zhang_pc-side__dot-list {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4px;
+}
+
+.zhang_pc-side--card .zhang_pc-side__dot {
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #d2d6db;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.zhang_pc-side--card .zhang_pc-side__dot::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #6b7280;
+  margin-right: 10px;
+  flex: 0 0 auto;
+}
+
+.zhang_pc-side--card .zhang_pc-side__dot:hover {
+  color: #ff8200;
+  background-color: rgba(255, 130, 0, 0.06);
+}
+
+.zhang_pc-side__dot--extra {
+  display: none !important;
+}
+
+.zhang_pc-side__dot-list.is-open .zhang_pc-side__dot--extra {
+  display: flex !important;
+}
+
+.zhang_pc-side__more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: calc(100% - 24px);
+  height: 34px;
+  margin: 6px 12px 12px;
+  font-size: 13px;
+  color: #8a8f99;
+  background-color: transparent;
+  border: 1px solid #2f343a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.zhang_pc-side__more:hover {
+  color: #ff8200;
+  border-color: #ff8200;
+}
+
+.zhang_pc-side__more i {
+  transition: transform 0.3s ease;
+}
+
+.zhang_pc-side__more.is-open i {
+  transform: rotate(180deg);
+}
+
+/* 列表页：话题胶囊改为圆点列表，保留原有筛选类名与交互 */
+.zhang_pc-side--card .zhang_capsules {
+  padding: 0 0 8px;
+}
+
+.zhang_pc-side--card .zhang_capsule {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #d2d6db;
+  text-align: left;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.zhang_pc-side--card .zhang_capsule::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #6b7280;
+  margin-right: 10px;
+  flex: 0 0 auto;
+}
+
+.zhang_pc-side--card .zhang_capsule:hover {
+  color: #ff8200;
+  background-color: rgba(255, 130, 0, 0.06);
+}
+
+.zhang_pc-side--card .zhang_capsule--active {
+  color: #ff8200;
+  font-weight: 600;
+  background-color: rgba(255, 130, 0, 0.06);
+  box-shadow: none;
+}
+
+.zhang_pc-side--card .zhang_capsule--active::before {
+  background-color: #ff8200;
+}
+
+/* 右栏：四张卡片统一背景、边框与圆角 */
+.zhang_pc-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.zhang_pc-promo,
+.zhang_pc-hot,
+.zhang_pc-reco,
+.zhang_pc-creator {
+  background-color: #1c1f24;
+  border: 1px solid #2f343a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 你可能感兴趣的人 */
+.zhang_pc-reco__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 8px;
+}
+
+.zhang_pc-reco__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #eaeef2;
+}
+
+.zhang_pc-reco__refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #8a8f99;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.zhang_pc-reco__refresh:hover {
+  color: #ff8200;
+}
+
+.zhang_pc-reco__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px 12px;
+}
+
+.zhang_pc-reco__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.zhang_pc-reco__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.zhang_pc-reco__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.zhang_pc-reco__name {
+  font-size: 13px;
+  color: #eaeef2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zhang_pc-reco__desc {
+  font-size: 12px;
+  color: #8a8f99;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zhang_pc-reco__follow {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #ff8200;
+  border: 1px solid rgba(255, 130, 0, 0.6);
+  border-radius: 999px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.zhang_pc-reco__follow:hover {
+  color: #ffffff;
+  background-color: #ff8200;
+}
+
+/* 创作者中心 */
+.zhang_pc-creator__title {
+  padding: 14px 16px 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #eaeef2;
+}
+
+.zhang_pc-creator__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 4px 10px 10px;
+}
+
+.zhang_pc-creator__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.zhang_pc-creator__cell i {
+  font-size: 20px;
+  color: #ff8200;
+}
+
+.zhang_pc-creator__cell span {
+  font-size: 11px;
+  color: #b9bec6;
+  text-align: center;
+}
+
+.zhang_pc-creator__cell:hover {
+  background-color: rgba(255, 130, 0, 0.08);
+}
+
+.zhang_pc-creator__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 12px 14px;
+  height: 34px;
+  font-size: 13px;
+  color: #ff8200;
+  border: 1px solid rgba(255, 130, 0, 0.5);
+  border-radius: 999px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.zhang_pc-creator__btn:hover {
+  color: #ffffff;
+  background-color: #ff8200;
+}

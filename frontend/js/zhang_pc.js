@@ -204,3 +204,62 @@ function zhangBindBackTop() {
   // 统一为所有搜索框绑定回车/按钮跳转(已绑定过的由公共层去重)
   zhangBindSearchJump('.zhang_search-bar');
 })();
+
+/* ============================================================
+   三、左侧分组展开收起 + 右栏「你可能感兴趣的人」换一换
+   ============================================================ */
+(function () {
+  // 左侧「展开 / 收起」：默认展示 7 条分组，展开后显示全部
+  var zhangSideMore = document.getElementById('zhang_side_more');
+  var zhangSideGroups = document.getElementById('zhang_side_groups');
+  if (zhangSideMore && zhangSideGroups) {
+    zhangSideMore.addEventListener('click', function () {
+      var zhangOpen = zhangSideGroups.classList.toggle('is-open');
+      zhangSideMore.classList.toggle('is-open', zhangOpen);
+      zhangSideMore.setAttribute('aria-expanded', zhangOpen ? 'true' : 'false');
+      zhangSideMore.innerHTML = (zhangOpen ? '收起' : '展开') +
+        ' <i class="ri-arrow-' + (zhangOpen ? 'up' : 'down') + '-s-line"></i>';
+    });
+  }
+
+  // 右栏推荐用户：6 位真实用户，每次「换一换」轮换 3 位
+  var zhangRecoUsers = [
+    { id: 2, name: '旅游笔记', desc: '分享旅途中的风景与攻略', avatar: 'images/real/avatar2.jpg' },
+    { id: 3, name: '美食侦探小王', desc: '城市里的隐藏美食地图', avatar: 'images/real/avatar3.jpg' },
+    { id: 7, name: '咖啡因依赖', desc: '每天一杯手冲的日常', avatar: 'images/real/avatar7.jpg' },
+    { id: 11, name: '追剧少女', desc: '新剧开播第一时间追', avatar: 'images/real/avatar11.jpg' },
+    { id: 12, name: '城野漫步', desc: '周末自驾与露营记录', avatar: 'images/real/avatar12.jpg' },
+    { id: 13, name: '管理员', desc: '官方账号，发布站点公告', avatar: 'images/real/avatar_admin.jpg' }
+  ];
+  var zhangRecoList = document.getElementById('zhang_reco_list');
+  var zhangRecoRefresh = document.getElementById('zhang_reco_refresh');
+  var zhangRecoStart = 0;
+
+  function zhangRenderReco() {
+    if (!zhangRecoList) {
+      return;
+    }
+    var zhangHtml = '';
+    for (var zhangI = 0; zhangI < 3; zhangI++) {
+      var zhangUser = zhangRecoUsers[(zhangRecoStart + zhangI) % zhangRecoUsers.length];
+      zhangHtml +=
+        '<li class="zhang_pc-reco__item">' +
+          '<img class="zhang_pc-reco__avatar" src="' + zhangUser.avatar + '" alt="' + zhangUser.name + '的头像">' +
+          '<div class="zhang_pc-reco__meta">' +
+            '<p class="zhang_pc-reco__name">' + zhangUser.name + '</p>' +
+            '<p class="zhang_pc-reco__desc">' + zhangUser.desc + '</p>' +
+          '</div>' +
+          '<a class="zhang_pc-reco__follow" href="list.html?user_id=' + zhangUser.id + '">关注</a>' +
+        '</li>';
+    }
+    zhangRecoList.innerHTML = zhangHtml;
+  }
+
+  if (zhangRecoRefresh) {
+    zhangRecoRefresh.addEventListener('click', function () {
+      zhangRecoStart = (zhangRecoStart + 3) % zhangRecoUsers.length;
+      zhangRenderReco();
+    });
+  }
+  zhangRenderReco();
+})();

@@ -83,30 +83,41 @@
     <main class="zhang_main">
       <div class="zhang_pc-layout">
         <!-- 左栏 200px: 原站导航(热门推荐 / 热门榜单 / 微博热搜) + 圆点分类 -->
-        <aside class="zhang_pc-side" aria-label="首页导航">
-          <nav class="zhang_pc-side__nav zhang_pc-side__nav--ref">
-            <a class="zhang_pc-side__item zhang_pc-side__item--active" href="index.html" aria-current="page">
-              <i class="ri-fire-line"></i><span>热门推荐</span>
+        <aside class="zhang_pc-side zhang_pc-side--card" aria-label="首页导航">
+          <h2 class="zhang_pc-side__title zhang_pc-side__title--lg">首页</h2>
+          <nav class="zhang_pc-side__nav" aria-label="关注分组">
+            <a class="zhang_pc-side__item--active" href="index.html" aria-current="page">
+              <i class="ri-list-check-2"></i><span>全部关注</span>
+            </a>
+            <a class="zhang_pc-side__item" href="index.html">
+              <i class="ri-time-line"></i><span>最新微博</span>
+            </a>
+            <a class="zhang_pc-side__item" href="list.html?topic=数码科技">
+              <i class="ri-star-line"></i><span>特别关注</span>
             </a>
             <a class="zhang_pc-side__item" href="list.html">
-              <i class="ri-time-line"></i><span>热门榜单</span>
-            </a>
-            <a class="zhang_pc-side__item" href="search.html">
-              <i class="ri-search-line"></i><span>微博热搜</span>
+              <i class="ri-group-line"></i><span>好友圈</span>
             </a>
           </nav>
           <div class="zhang_pc-side__divider"></div>
-          <nav class="zhang_pc-side__dot-list" aria-label="分类导航">
-            <a class="zhang_pc-side__dot" href="profile.html">我的</a>
-            <a class="zhang_pc-side__dot" href="search.html">热搜</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=影视娱乐">文娱</a>
-            <a class="zhang_pc-side__dot" href="list.html">社会</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=数码科技">科技</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=美食探店">生活</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=健身打卡">体育</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=校园生活">ACG</a>
-            <a class="zhang_pc-side__dot" href="list.html?topic=旅行日记">同城</a>
+          <div class="zhang_pc-side__group-head">
+            <span>自定义分组</span><a href="profile.html">管理</a>
+          </div>
+          <nav class="zhang_pc-side__dot-list" id="zhang_side_groups" aria-label="自定义分组">
+            <a class="zhang_pc-side__dot" href="list.html?topic=数码科技">数码科技</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=旅行日记">旅行日记</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=美食探店">美食探店</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=影视娱乐">影视娱乐</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=健身打卡">健身打卡</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=校园生活">校园生活</a>
+            <a class="zhang_pc-side__dot" href="profile.html">我的收藏</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="profile.html">我的微博</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="ai_create.html">发布微博</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="search.html">搜索内容</a>
           </nav>
+          <button type="button" class="zhang_pc-side__more" id="zhang_side_more" aria-expanded="false">
+            展开 <i class="ri-arrow-down-s-line"></i>
+          </button>
         </aside>
 
         <!-- 中栏: 热门话题轮播 + 热门 Tab + 信息流 -->
@@ -218,6 +229,26 @@
             </div>
             <ol class="zhang_pc-hot__list" data-hot-list></ol>
             <a class="zhang_pc-hot__all" href="search.html">查看完整热搜榜单 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
+        
+          <section class="zhang_pc-reco" aria-label="你可能感兴趣的人">
+            <div class="zhang_pc-reco__head">
+              <h2 class="zhang_pc-reco__title">你可能感兴趣的人</h2>
+              <button type="button" class="zhang_pc-reco__refresh" id="zhang_reco_refresh" title="换一换">
+                <i class="ri-refresh-line"></i>换一换
+              </button>
+            </div>
+            <ul class="zhang_pc-reco__list" id="zhang_reco_list"></ul>
+          </section>
+          <section class="zhang_pc-creator" aria-label="创作者中心">
+            <h2 class="zhang_pc-creator__title">创作者中心</h2>
+            <div class="zhang_pc-creator__grid">
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-pie-chart-line"></i><span>数据中心</span></a>
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-file-list-3-line"></i><span>内容管理</span></a>
+              <a class="zhang_pc-creator__cell" href="ai_create.html"><i class="ri-money-cny-circle-line"></i><span>收益中心</span></a>
+              <a class="zhang_pc-creator__cell" href="search.html"><i class="ri-chat-3-line"></i><span>私信管理</span></a>
+            </div>
+            <a class="zhang_pc-creator__btn" href="profile.html">进入创作者中心 <i class="ri-arrow-right-s-line"></i></a>
           </section>
         </aside>
       </div>

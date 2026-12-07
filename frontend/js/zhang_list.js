@@ -62,6 +62,7 @@ function zhangBindCardJump(container) {
    二、列表状态与加载
    ============================================================ */
 var zhangTopic = (zhangQuery('topic') || '').trim();
+var zhangUserId = (zhangQuery('user_id') || '').trim();
 var zhangListState = { page: 1, size: 10, total: 0, pages: 1 };
 
 // 同步话题胶囊选中态与标题文字
@@ -71,7 +72,11 @@ function zhangSyncCapsules() {
     btn.classList.toggle('zhang_capsule--active', (btn.dataset.topic || '') === zhangTopic);
   });
   var title = document.querySelector('#zhang_list-title span');
-  title.textContent = zhangTopic ? ('#' + zhangTopic + '#') : '全部微博';
+  if (zhangUserId) {
+    title.textContent = 'TA的微博';
+  } else {
+    title.textContent = zhangTopic ? ('#' + zhangTopic + '#') : '全部微博';
+  }
 }
 
 // 更新分页控件: 页码信息与按钮禁用态
@@ -93,6 +98,9 @@ function zhangLoadList() {
   var url = '/api/weibo/list?page=' + zhangListState.page + '&size=' + zhangListState.size;
   if (zhangTopic) {
     url += '&topic=' + encodeURIComponent(zhangTopic);
+  }
+  if (zhangUserId) {
+    url += '&user_id=' + encodeURIComponent(zhangUserId);
   }
   zhangHttp(url).then(function (json) {
     if (!json || json.code !== 0) {
