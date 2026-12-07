@@ -53,7 +53,7 @@ body {
 /* 主内容区: 1180px 居中, 预留底部胶囊 Tab 空间 */
 .zhang_main {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1440px;
   min-width: 0;
   margin: 0 auto;
   padding: 20px 16px 24px;
@@ -85,7 +85,7 @@ body {
   align-items: center;
   gap: 20px;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1440px;
   height: 100%;
   margin: 0 auto;
   padding: 0 16px;
@@ -461,20 +461,20 @@ body {
 .zhang_pc-layout {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
   min-width: 0;
 }
 
 .zhang_pc-side {
-  width: 200px;
+  width: 230px;
   flex-shrink: 0;
   padding: 4px 0 16px;
   background-color: transparent;
   border-radius: 0;
   overflow: visible;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
 }
 
 .zhang_pc-side__title {
@@ -547,14 +547,14 @@ body {
 
 /* 右栏: 微博热搜榜 */
 .zhang_pc-hot {
-  width: 260px;
+  width: 300px;
   flex-shrink: 0;
   padding: 14px 0 10px;
   background-color: #22262b;
   border-radius: 12px;
   overflow: hidden;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
 }
 
 .zhang_pc-hot__head {
@@ -981,7 +981,7 @@ body {
   position: absolute;
   right: -60px;
   top: -40px;
-  width: 260px;
+  width: 300px;
   height: 260px;
   background: radial-gradient(circle, rgba(255, 130, 0, 0.32) 0%, rgba(255, 130, 0, 0) 70%);
   pointer-events: none;
@@ -1305,8 +1305,8 @@ body {
 .zhang_pc-detail__aside {
   width: 400px;
   flex-shrink: 0;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
 }
 
 .zhang_pc-back {
@@ -1603,8 +1603,8 @@ body {
 .zhang_pc-profile__aside {
   width: 320px;
   flex-shrink: 0;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2400,10 +2400,10 @@ body {
 }
 
 .zhang_pc-about__aside {
-  width: 260px;
+  width: 300px;
   flex-shrink: 0;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2945,10 +2945,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 260px;
+  width: 300px;
   flex-shrink: 0;
-  position: sticky;
-  top: 84px;
+  position: static;
+  top: auto;
 }
 
 .zhang_pc-aside .zhang_pc-hot {
@@ -3396,7 +3396,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: 260px;
+  width: 300px;
   flex-shrink: 0;
 }
 
@@ -3554,4 +3554,14 @@ body {
 .zhang_pc-creator__btn:hover {
   color: #ffffff;
   background-color: #ff8200;
+}
+
+/* ============================================================
+   二十三、布局铺宽与随页滚动
+   内容区最大宽度 1440px，左右栏不再吸附，三栏随页面一起滚动；
+   详情页保持 760 + 400 固定栏宽并整体居中
+   ============================================================ */
+.zhang_pc-detail {
+  max-width: 1180px;
+  margin: 0 auto;
 }
