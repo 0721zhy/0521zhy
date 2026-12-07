@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  文件说明: 网站首页(网页版三栏: 星空横幅 + 热门轮播 + 微博信息流触底加载 + 热搜榜)
+  文件说明: 网站首页(网页版三栏: 发布框 + 微博信息流触底加载 + 热搜榜)
   姓名：【张海玉】 | 学号：【24001010521】
   时间：2026.11.30 | 大模型：{Glm.5.3.flash}
 -->
@@ -10,7 +10,6 @@
   <meta name="viewport" content="width=1200">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <title>微博 - 首页</title>
-  <link rel="stylesheet" href="css/lib/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/lib/animate.min.css">
   <link rel="stylesheet" href="fonts/remixicon.css">
   <!-- 本地 iconfont 字体图标: 底部导航与后台导航 -->
@@ -120,7 +119,7 @@
           </button>
         </aside>
 
-        <!-- 中栏: 热门话题轮播 + 热门 Tab + 信息流 -->
+        <!-- 中栏: 发布框 + 热门 Tab + 信息流 -->
         <section class="zhang_pc-main-col" aria-label="首页信息流">
           <section class="zhang_composer" aria-label="发布微博">
             <a class="zhang_composer__input" href="ai_create.html">有什么新鲜事想分享给大家？</a>
@@ -141,72 +140,7 @@
             </div>
           </section>
 
-                    <!-- JS 效果1(规划 6.1-1): Swiper 热门话题轮播, 自动播放 3s + 指示点可点切换 -->
-          <section class="zhang_swiper swiper animate__animated animate__fadeIn" aria-label="热门话题轮播">
-            <div class="swiper-wrapper">
-              <a class="swiper-slide zhang_topic-card zhang_topic-card--1" href="list.html?topic=数码科技">
-                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-                <h2 class="zhang_topic-card__name">数码科技</h2>
-                <p class="zhang_topic-card__desc">新品首发 · 铰链与续航的进化</p>
-                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-              </a>
-              <a class="swiper-slide zhang_topic-card zhang_topic-card--2" href="list.html?topic=旅行日记">
-                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-                <h2 class="zhang_topic-card__name">旅行日记</h2>
-                <p class="zhang_topic-card__desc">山海日落 · 把风景装进相机</p>
-                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-              </a>
-              <a class="swiper-slide zhang_topic-card zhang_topic-card--3" href="list.html?topic=美食探店">
-                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-                <h2 class="zhang_topic-card__name">美食探店</h2>
-                <p class="zhang_topic-card__desc">巷子深处 · 藏着人间烟火气</p>
-                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-              </a>
-              <a class="swiper-slide zhang_topic-card zhang_topic-card--4" href="list.html?topic=影视娱乐">
-                <span class="zhang_topic-card__hot zhang_breathe"># 热门中 #</span>
-                <h2 class="zhang_topic-card__name">影视娱乐</h2>
-                <p class="zhang_topic-card__desc">追剧片单 · 大银幕的浪漫</p>
-                <span class="zhang_topic-card__go">进入话题 <i class="ri-arrow-right-line"></i></span>
-              </a>
-            </div>
-            <div class="swiper-pagination"></div>
-          </section>
-
-          <!-- 话题入口: 3 列网格 -->
-          <section class="zhang_pc-topic-grid" aria-label="热门话题">
-            <a class="zhang_pc-topic-entry" href="list.html?topic=数码科技">
-              <span class="zhang_pc-topic-entry__name"># 数码科技 #</span>
-              <span class="zhang_pc-topic-entry__desc">新品首发 · 铰链与续航的进化</span>
-              <span class="zhang_pc-topic-entry__num">1.2 亿阅读 · 3.4 万讨论</span>
-            </a>
-            <a class="zhang_pc-topic-entry" href="list.html?topic=旅行日记">
-              <span class="zhang_pc-topic-entry__name"># 旅行日记 #</span>
-              <span class="zhang_pc-topic-entry__desc">山海日落 · 把风景装进相机</span>
-              <span class="zhang_pc-topic-entry__num">9860 万阅读 · 2.1 万讨论</span>
-            </a>
-            <a class="zhang_pc-topic-entry" href="list.html?topic=美食探店">
-              <span class="zhang_pc-topic-entry__name"># 美食探店 #</span>
-              <span class="zhang_pc-topic-entry__desc">巷子深处 · 藏着人间烟火气</span>
-              <span class="zhang_pc-topic-entry__num">7640 万阅读 · 1.8 万讨论</span>
-            </a>
-            <a class="zhang_pc-topic-entry" href="list.html?topic=影视娱乐">
-              <span class="zhang_pc-topic-entry__name"># 影视娱乐 #</span>
-              <span class="zhang_pc-topic-entry__desc">追剧片单 · 大银幕的浪漫</span>
-              <span class="zhang_pc-topic-entry__num">6580 万阅读 · 1.5 万讨论</span>
-            </a>
-            <a class="zhang_pc-topic-entry" href="list.html?topic=健身打卡">
-              <span class="zhang_pc-topic-entry__name"># 健身打卡 #</span>
-              <span class="zhang_pc-topic-entry__desc">自律日常 · 每一次坚持都算数</span>
-              <span class="zhang_pc-topic-entry__num">4320 万阅读 · 9860 讨论</span>
-            </a>
-            <a class="zhang_pc-topic-entry" href="list.html?topic=校园生活">
-              <span class="zhang_pc-topic-entry__name"># 校园生活 #</span>
-              <span class="zhang_pc-topic-entry__desc">青春片段 · 宿舍与操场的四季</span>
-              <span class="zhang_pc-topic-entry__num">3980 万阅读 · 8720 讨论</span>
-            </a>
-          </section>
-
-          <nav class="zhang_pc-tabs" aria-label="信息流分类">
+                              <nav class="zhang_pc-tabs" aria-label="信息流分类">
             <button class="zhang_pc-tab zhang_pc-tab--active" type="button">全部</button>
             <button class="zhang_pc-tab" type="button">原创</button>
             <button class="zhang_pc-tab" type="button">视频</button>
@@ -315,7 +249,6 @@
     <!-- 底部 Tab 栏: 当前页「首页」高亮 -->
   </div>
 
-  <script src="js/lib/swiper-bundle.min.js"></script>
   <script src="js/zhang_common.js"></script>
   <script src="js/zhang_index.js"></script>
   <script src="js/zhang_pc.js"></script>

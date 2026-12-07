@@ -8,7 +8,7 @@
 
 以网页端（PC 桌面浏览器）形式模仿微博网页版的核心功能：
 
-- **信息流**：首页微博列表、话题轮播与滚动加载
+- **信息流**：首页微博列表、分类 Tab 与滚动加载
 - **话题**：话题筛选与分页列表
 - **搜索**：关键词搜索与搜索历史（localStorage 持久化）
 - **详情与评论**：URL 传参详情页、评论列表与浏览量
@@ -24,7 +24,7 @@
 | 前端 | HTML5 + CSS3 + 原生 JavaScript（ES6+），位于 `frontend/` |
 | 后端 | Node.js + Express，RESTful + MVC 分层，位于 `backend/`，端口 **521** |
 | 数据库 | MySQL 8.0（库名 `zhang_weibo_mobile_db`），`mysql2` 连接池 |
-| 本地资源 | ECharts、Swiper、animate.css、iconfont（全部本地文件，无 CDN） |
+| 本地资源 | ECharts、animate.css、iconfont（全部本地文件，无 CDN） |
 | 安全 | bcryptjs 密码加密 + 服务端 token 鉴权 |
 
 - 前后端分离：后端以 `express.static` 托管 `frontend/`，接口统一 `/api/` 前缀，响应格式 `{ code, msg, data }`。

@@ -1,5 +1,5 @@
 /**
- * 文件说明: 首页脚本——Swiper 话题轮播 / 信息流触底自动加载 /
+ * 文件说明: 首页脚本——发布框 Tab / 信息流触底自动加载 /
  *          卡片事件委托跳详情 / 搜索跳转 / 返回顶部 / 资源路径归一化
  * 姓名：【张海玉】 | 学号：【24001010521】
  * 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
@@ -67,22 +67,7 @@ function zhangBindCardJump(container) {
 }
 
 /* ============================================================
-   三、话题轮播(JS 效果1, 规划 6.1-1): 自动播放 3s + 指示点可点
-   ============================================================ */
-function zhangInitSwiper() {
-  if (typeof Swiper !== 'function') {
-    return;
-  }
-  new Swiper('.zhang_swiper', {
-    loop: true,
-    speed: 500,
-    autoplay: { delay: 3000, disableOnInteraction: false },
-    pagination: { el: '.zhang_swiper .swiper-pagination', clickable: true }
-  });
-}
-
-/* ============================================================
-   四、信息流触底加载(JS 效果4, 规划 6.1-4): scroll 节流监听
+   三、信息流触底加载(JS 效果4, 规划 6.1-4): scroll 节流监听
    ============================================================ */
 var zhangFeedState = { page: 0, total: 0, loading: false, failed: false, hasMore: true };
 
@@ -182,7 +167,6 @@ function zhangBindStatusClick() {
    五、页面初始化
    ============================================================ */
 (function zhangInitIndex() {
-  zhangInitSwiper();
   zhangBindSearchJump('.zhang_search-bar');   // 搜索跳转(JS 效果6, 规划 6.1-6)
   zhangBindCardJump(document.getElementById('zhang_feed-list'));
   zhangBindStatusClick();
