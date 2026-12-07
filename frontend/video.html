@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+  文件说明: 微博视频页(视频 / 图片两个板块, 视频可原地播放, 图片瀑布流)
+           素材: Unsplash 真实照片 + CC0 / CC BY 3.0 示例视频, 全部本地化
+  姓名：【张海玉】 | 学号：【24001010521】
+  时间：2026.12.07 | 大模型：{Glm.5.3.flash}
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <title>微博 - 视频</title>
+  <link rel="stylesheet" href="css/lib/animate.min.css">
+  <link rel="stylesheet" href="fonts/remixicon.css">
+  <link rel="stylesheet" href="fonts/iconfont.css">
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_pc.css">
+</head>
+<body class="zhang_app">
+  <div class="zhang_app">
+    <header class="zhang_header">
+      <div class="zhang_header__inner">
+        <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
+          <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
+          <span class="zhang_header__brand-name">
+            <span class="zhang_header__brand-text">微博</span>
+            <em class="zhang_header__brand-domain">weibo.com</em>
+          </span>
+        </a>
+        <div class="zhang_search-bar">
+          <i class="iconfont icon-sousuo"></i>
+          <input type="search" placeholder="搜索微博 / 话题" aria-label="搜索微博或话题">
+          <button type="button" aria-label="搜索"><i class="ri-search-2-line"></i></button>
+        </div>
+                    <nav class="zhang_tabbar" aria-label="顶部导航">
+              <a class="zhang_tabbar__item" href="index.html" title="首页">
+                <i class="iconfont icon-shouye"></i><span>首页</span>
+              </a>
+              <a class="zhang_tabbar__item" href="hot.html" title="热搜">
+                <i class="ri-fire-line"></i><span>热搜</span>
+              </a>
+              <a class="zhang_tabbar__item zhang_tabbar__item--active" href="video.html" title="视频">
+                <i class="iconfont icon-shipin"></i><span>视频</span>
+              </a>
+              <a class="zhang_tabbar__item" href="message.html" title="私信">
+                <i class="iconfont icon-xinxi"></i><span>私信</span>
+              </a>
+              <a class="zhang_tabbar__item" href="profile.html" title="我的">
+                <i class="iconfont icon-my"></i><span>我的</span>
+              </a>
+            </nav>
+        <div class="zhang_header__auth" id="zhang_header-auth">
+          <a class="zhang_header__login" href="login.html">登录</a>
+          <a class="zhang_header__register" href="register.html">注册</a>
+          <button type="button" class="zhang_header__theme" title="切换主题" aria-label="切换主题"><i class="ri-sun-line"></i></button>
+          <a class="zhang_header__publish" href="ai_create.html" title="发布微博" aria-label="发布微博"><i class="ri-edit-box-line"></i></a>
+          <a class="zhang_header__a11y" href="about.html">无障碍</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="zhang_main">
+      <div class="zhang_pc-layout">
+        <aside class="zhang_pc-side zhang_pc-side--card" aria-label="首页导航">
+          <h2 class="zhang_pc-side__title zhang_pc-side__title--lg">首页</h2>
+          <nav class="zhang_pc-side__nav" aria-label="关注分组">
+            <a class="zhang_pc-side__item" href="index.html">
+              <i class="ri-list-check-2"></i><span>全部关注</span>
+            </a>
+            <a class="zhang_pc-side__item" href="index.html">
+              <i class="ri-time-line"></i><span>最新微博</span>
+            </a>
+            <a class="zhang_pc-side__item" href="list.html?topic=数码科技">
+              <i class="ri-star-line"></i><span>特别关注</span>
+            </a>
+            <a class="zhang_pc-side__item" href="list.html">
+              <i class="ri-group-line"></i><span>好友圈</span>
+            </a>
+          </nav>
+          <div class="zhang_pc-side__divider"></div>
+          <div class="zhang_pc-side__group-head">
+            <span>自定义分组</span><a href="profile.html">管理</a>
+          </div>
+          <nav class="zhang_pc-side__dot-list" id="zhang_side_groups" aria-label="自定义分组">
+            <a class="zhang_pc-side__dot" href="list.html?topic=数码科技">数码科技</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=旅行日记">旅行日记</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=美食探店">美食探店</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=影视娱乐">影视娱乐</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=健身打卡">健身打卡</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=校园生活">校园生活</a>
+            <a class="zhang_pc-side__dot" href="profile.html">我的收藏</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="profile.html">我的微博</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="ai_create.html">发布微博</a>
+            <a class="zhang_pc-side__dot zhang_pc-side__dot--extra" href="search.html">搜索内容</a>
+          </nav>
+          <button type="button" class="zhang_pc-side__more" id="zhang_side_more" aria-expanded="false">
+            展开 <i class="ri-arrow-down-s-line"></i>
+          </button>
+        </aside>
+
+        <!-- 中栏: 视频 / 图片 -->
+        <section class="zhang_pc-main-col" aria-label="视频与图片">
+          <div class="zhang_pc-media-head animate__animated animate__fadeInUp">
+            <h2 class="zhang_pc-media-title"><i class="iconfont icon-shipin"></i> 视频广场</h2>
+            <nav class="zhang_pc-media-tabs" id="zhang_media-tabs" aria-label="内容板块">
+              <button type="button" class="zhang_pc-media-tab zhang_pc-media-tab--active" data-panel="video">视频</button>
+              <button type="button" class="zhang_pc-media-tab" data-panel="photo">图片</button>
+            </nav>
+          </div>
+
+          <!-- 视频板块 -->
+          <div class="zhang_pc-media-panel" id="zhang_media-video">
+            <article class="zhang_pc-video-card">
+              <video class="zhang_pc-video-card__player" controls preload="metadata"
+                     poster="images/media/poster1.jpg" src="videos/flower.mp4"></video>
+              <div class="zhang_pc-video-card__body">
+                <p class="zhang_pc-video-card__title">#旅行日记# 花海延时：风一吹，整片山坡都在流动</p>
+                <div class="zhang_pc-video-card__meta">
+                  <img class="zhang_pc-video-card__avatar" src="images/real/avatar4.jpg" alt="旅游笔记头像">
+                  <span class="zhang_pc-video-card__user">旅游笔记</span>
+                  <span class="zhang_pc-video-card__time">12-07 10:24</span>
+                  <span class="zhang_pc-video-card__play"><i class="ri-play-circle-line"></i> 3.2万次播放</span>
+                </div>
+                <p class="zhang_pc-video-card__stats"><i class="ri-share-forward-line"></i> 128 <i class="ri-chat-3-line"></i> 46 <i class="ri-heart-3-line"></i> 2.1万</p>
+              </div>
+            </article>
+            <article class="zhang_pc-video-card">
+              <video class="zhang_pc-video-card__player" controls preload="metadata"
+                     poster="images/media/poster2.jpg" src="videos/sintel.mp4"></video>
+              <div class="zhang_pc-video-card__body">
+                <p class="zhang_pc-video-card__title">#影视娱乐# 动画短片预告：少女与幼龙的冒险之旅</p>
+                <div class="zhang_pc-video-card__meta">
+                  <img class="zhang_pc-video-card__avatar" src="images/real/avatar10.jpg" alt="影视飓风头像">
+                  <span class="zhang_pc-video-card__user">影视飓风</span>
+                  <span class="zhang_pc-video-card__time">12-06 21:08</span>
+                  <span class="zhang_pc-video-card__play"><i class="ri-play-circle-line"></i> 8.7万次播放</span>
+                </div>
+                <p class="zhang_pc-video-card__stats"><i class="ri-share-forward-line"></i> 402 <i class="ri-chat-3-line"></i> 87 <i class="ri-heart-3-line"></i> 4.6万</p>
+              </div>
+            </article>
+            <article class="zhang_pc-video-card">
+              <video class="zhang_pc-video-card__player" controls preload="metadata"
+                     poster="images/media/poster3.jpg" src="videos/bunny.mp4"></video>
+              <div class="zhang_pc-video-card__body">
+                <p class="zhang_pc-video-card__title">#校园生活# 经典动画预告：一只兔子的森林反击战</p>
+                <div class="zhang_pc-video-card__meta">
+                  <img class="zhang_pc-video-card__avatar" src="images/real/avatar7.jpg" alt="数码老张头像">
+                  <span class="zhang_pc-video-card__user">数码老张</span>
+                  <span class="zhang_pc-video-card__time">12-05 18:40</span>
+                  <span class="zhang_pc-video-card__play"><i class="ri-play-circle-line"></i> 5.4万次播放</span>
+                </div>
+                <p class="zhang_pc-video-card__stats"><i class="ri-share-forward-line"></i> 276 <i class="ri-chat-3-line"></i> 63 <i class="ri-heart-3-line"></i> 3.1万</p>
+              </div>
+            </article>
+            <p class="zhang_pc-media-credit">视频素材：flower.mp4（CC0）、Sintel / Big Buck Bunny 预告片（Blender Foundation，CC BY 3.0）；图片素材：Unsplash（Unsplash License，可商用）。全部已下载至本地。</p>
+          </div>
+
+          <!-- 图片板块 -->
+          <div class="zhang_pc-media-panel zhang_hidden" id="zhang_media-photo">
+            <div class="zhang_pc-photo-grid">
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo1.jpg" alt="雪山与云海" loading="lazy">
+                <figcaption><span>旅行日记</span><em><i class="ri-heart-3-line"></i> 1.8万</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo2.jpg" alt="星空下的雪山" loading="lazy">
+                <figcaption><span>旅游笔记</span><em><i class="ri-heart-3-line"></i> 9624</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo3.jpg" alt="森林公路" loading="lazy">
+                <figcaption><span>城野漫步</span><em><i class="ri-heart-3-line"></i> 1.2万</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo4.jpg" alt="山间草地" loading="lazy">
+                <figcaption><span>摄影手记</span><em><i class="ri-heart-3-line"></i> 8741</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo5.jpg" alt="城市街景" loading="lazy">
+                <figcaption><span>生活观察员</span><em><i class="ri-heart-3-line"></i> 6320</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo6.jpg" alt="窗边的猫" loading="lazy">
+                <figcaption><span>猫叔</span><em><i class="ri-heart-3-line"></i> 2.3万</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo7.jpg" alt="湖泊与山脉" loading="lazy">
+                <figcaption><span>旅行日记</span><em><i class="ri-heart-3-line"></i> 1.5万</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo8.jpg" alt="沙漠沙丘" loading="lazy">
+                <figcaption><span>荒野行者</span><em><i class="ri-heart-3-line"></i> 7168</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo9.jpg" alt="复古相机" loading="lazy">
+                <figcaption><span>摄影手记</span><em><i class="ri-heart-3-line"></i> 5482</em></figcaption>
+              </figure>
+              <figure class="zhang_pc-photo-card">
+                <img src="images/media/photo10.jpg" alt="雾中森林" loading="lazy">
+                <figcaption><span>旅游笔记</span><em><i class="ri-heart-3-line"></i> 1.1万</em></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <footer class="zhang_footer">
+            <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
+            <p class="zhang_footer__help">
+              <a href="about.html"><i class="ri-question-line"></i> 帮助中心</a>
+              <span class="zhang_footer__sep">|</span>
+              <a href="about.html">微博客服 4000-960-960</a>
+              <span class="zhang_footer__sep">|</span>
+              <a href="javascript:void(0)">自助服务中心</a>
+              <span class="zhang_footer__sep">|</span>
+              <a href="javascript:void(0)">常见问题</a>
+            </p>
+          </footer>
+        </section>
+
+        <!-- 右栏 -->
+        <aside class="zhang_pc-aside" aria-label="侧栏">
+          <div class="zhang_pc-promo" id="zhang_pc-promo">
+            <p class="zhang_pc-promo__slogan"><span>随时随地</span><span>发现新鲜事</span></p>
+            <a class="zhang_pc-promo__btn" href="login.html">登录/注册</a>
+          </div>
+          <section class="zhang_pc-hot" aria-label="微博热搜榜">
+            <div class="zhang_pc-hot__head">
+              <h2 class="zhang_pc-hot__title">微博热搜</h2>
+              <button type="button" class="zhang_pc-hot__refresh" title="刷新热搜" aria-label="刷新热搜"><i class="ri-refresh-line"></i></button>
+            </div>
+            <div class="zhang_pc-hot__tabs" role="tablist" aria-label="热搜分类">
+              <button type="button" class="zhang_pc-hot__tab" data-hot-tab="mine" role="tab" aria-selected="false">我的</button>
+              <button type="button" class="zhang_pc-hot__tab zhang_pc-hot__tab--active" data-hot-tab="hot" role="tab" aria-selected="true">热搜</button>
+            </div>
+            <ol class="zhang_pc-hot__list" data-hot-list></ol>
+            <a class="zhang_pc-hot__all" href="hot.html">查看完整热搜榜单 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
+          <section class="zhang_pc-reco" aria-label="你可能感兴趣的人">
+            <div class="zhang_pc-reco__head">
+              <h2 class="zhang_pc-reco__title">你可能感兴趣的人</h2>
+              <button type="button" class="zhang_pc-reco__refresh" id="zhang_reco_refresh" title="换一换">
+                <i class="ri-refresh-line"></i>换一换
+              </button>
+            </div>
+            <ul class="zhang_pc-reco__list" id="zhang_reco_list"></ul>
+          </section>
+          <section class="zhang_pc-creator" aria-label="创作者中心">
+            <h2 class="zhang_pc-creator__title">创作者中心</h2>
+            <div class="zhang_pc-creator__grid">
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-pie-chart-line"></i><span>数据中心</span></a>
+              <a class="zhang_pc-creator__cell" href="profile.html"><i class="ri-file-list-3-line"></i><span>内容管理</span></a>
+              <a class="zhang_pc-creator__cell" href="ai_create.html"><i class="ri-money-cny-circle-line"></i><span>收益中心</span></a>
+              <a class="zhang_pc-creator__cell" href="message.html"><i class="ri-chat-3-line"></i><span>私信管理</span></a>
+            </div>
+            <a class="zhang_pc-creator__btn" href="profile.html">进入创作者中心 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_pc.js"></script>
+  <script src="js/zhang_video.js"></script>
+</body>
+</html>

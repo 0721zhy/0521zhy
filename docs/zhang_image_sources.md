@@ -54,3 +54,31 @@
 - 原 `images/*.svg` 为项目早期自绘占位图，现保留作为后备资源，页面已统一改用上述真实照片。
 - 数据库 `zhang_user.avatar`、`zhang_weibo.image` 字段已同步更新为 `/images/real/*.jpg`，
   重建脚本 `backend/sql/zhang_init.sql` 与 `backend/zhang_database.md` 已一并修改，可按文档直接还原。
+
+## 视频页素材（`images/media/` 与 `videos/`）
+
+视频页与图片板块使用另下载的一批真实摄影照片与可商用示例视频，全部本地化，运行时不访问外网。
+
+| 文件 | 原图地址 / 来源 | 内容 |
+| --- | --- | --- |
+| photo1.jpg | https://images.unsplash.com/photo-1493246507139-91e8fad9978e | 雪山云海 |
+| photo2.jpg | https://images.unsplash.com/photo-1519681393784-d120267933ba | 星空雪山 |
+| photo3.jpg | https://images.unsplash.com/photo-1441974231531-c6227db76b6e | 森林公路 |
+| photo4.jpg | https://images.unsplash.com/photo-1500530855697-b586d89ba3ee | 山间草地 |
+| photo5.jpg | https://images.unsplash.com/photo-1519125323398-675f0ddb6308 | 城市街景 |
+| photo6.jpg | https://images.unsplash.com/photo-1518791841217-8f162f1e1131 | 窗边的猫 |
+| photo7.jpg | https://images.unsplash.com/photo-1506744038136-46273834b3fb | 湖泊与山脉 |
+| photo8.jpg | https://images.unsplash.com/photo-1500534314209-a25ddb2bd429 | 沙漠沙丘 |
+| photo9.jpg | https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f | 复古相机 |
+| photo10.jpg | https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05 | 雾中森林 |
+| poster1.jpg | 同 photo10 的 16:9 裁切（1280×720） | 视频封面 |
+| poster2.jpg | 同 photo8 的 16:9 裁切（1280×720） | 视频封面 |
+| poster3.jpg | 同 photo5 的 16:9 裁切（1280×720） | 视频封面 |
+
+| 视频文件 | 来源 | 授权 |
+| --- | --- | --- |
+| flower.mp4 | https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4 | CC0（公有领域） |
+| sintel.mp4 | https://media.w3.org/2010/05/sintel/trailer.mp4 | Sintel 预告片，Blender Foundation，CC BY 3.0 |
+| bunny.mp4 | https://media.w3.org/2010/05/bunny/trailer.mp4 | Big Buck Bunny 预告片，Blender Foundation，CC BY 3.0 |
+
+> CC BY 3.0 素材允许商用，需保留署名；页面视频板块底部已标注来源与授权，符合署名要求。

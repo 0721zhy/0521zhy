@@ -86,12 +86,14 @@ weibo_project/
 ├── frontend/
 │   ├── index.html / list.html / detail.html / login.html / register.html
 │   ├── profile.html / search.html / ai_create.html / about.html
+│   ├── hot.html / video.html / message.html
 │   ├── admin-login.html / admin-dashboard.html / admin-weibo.html
 │   ├── admin-user.html / admin-comment.html
 │   ├── css/ (zhang_main.css, lib/)
 │   ├── js/ (zhang_*.js, lib/)
 │   ├── fonts/ (iconfont.*, remixicon.*)
-│   └── images/
+│   ├── videos/ (本地示例视频)
+│   └── images/ (real/ 真实照片, media/ 视频页照片与封面)
 └── backend/
     ├── app.js
     ├── config/ models/ controllers/ routes/ middlewares/
