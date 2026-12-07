@@ -180,6 +180,10 @@ function zhangBindBackTop() {
   btn.innerHTML = '<i class="ri-arrow-up-line" aria-hidden="true"></i><span>TOP</span>';
 
   var zhangScroller = document.querySelector('.zhang_app .zhang_pc-main-col');
+  // 右栏改为流式布局后中间列不再内部滚动, 此时监听整页滚动
+  if (zhangScroller && zhangScroller.scrollHeight <= zhangScroller.clientHeight + 4) {
+    zhangScroller = null;
+  }
 
   var onScroll = zhangThrottle(function () {
     var scrolled = zhangScroller

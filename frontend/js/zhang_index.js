@@ -126,6 +126,10 @@ function zhangLoadFeed() {
 // 滚动节流监听: 距底部 240px 内触发加载下一页(三栏布局下监听中间列)
 function zhangInitFeedScroll() {
   var zhangScroller = document.querySelector('.zhang_app .zhang_pc-main-col');
+  // 页面恢复文档滚动后中间列不再内部滚动, 回退到 window 监听
+  if (zhangScroller && zhangScroller.scrollHeight <= zhangScroller.clientHeight + 4) {
+    zhangScroller = null;
+  }
   var zhangTarget = zhangScroller || window;
   zhangTarget.addEventListener('scroll', zhangThrottle(function () {
     if (!zhangFeedState.hasMore || zhangFeedState.loading) {
