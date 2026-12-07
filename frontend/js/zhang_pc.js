@@ -207,7 +207,38 @@ function zhangBindBackTop() {
 }
 
 /* ============================================================
-   七、页面初始化
+   七、右栏粘性边界: 右栏随页面滚动, 最后一张卡片完整展示后
+   固定在视口内, 不再继续上移(负 top 让右栏底部贴住视口底部)
+   ============================================================ */
+function zhangPcSyncAsideSticky() {
+  var aside = document.querySelector('.zhang_app .zhang_pc-aside');
+  if (!aside) {
+    return;
+  }
+  if (window.getComputedStyle(aside).display === 'none') {
+    aside.style.top = '';
+    return;
+  }
+  // 内容高度不足一屏时从顶栏下方 84px 开始固定, 超出时允许负偏移
+  var top = Math.min(84, window.innerHeight - aside.offsetHeight - 16);
+  aside.style.top = top + 'px';
+}
+
+function zhangPcInitAsideSticky() {
+  var aside = document.querySelector('.zhang_app .zhang_pc-aside');
+  if (!aside) {
+    return;
+  }
+  zhangPcSyncAsideSticky();
+  window.addEventListener('resize', zhangPcSyncAsideSticky);
+  // 右栏内容变化(登录态切换 / 换一换)时重新计算边界
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(zhangPcSyncAsideSticky).observe(aside);
+  }
+}
+
+/* ============================================================
+   八、页面初始化
    ============================================================ */
 (function zhangPcInit() {
   zhangPcInitHeaderAuth();
@@ -217,6 +248,7 @@ function zhangBindBackTop() {
   zhangPcBindHotRefresh();
   zhangPcBindFeedTabs();
   zhangBindBackTop();
+  zhangPcInitAsideSticky();
   // 统一为所有搜索框绑定回车/按钮跳转(已绑定过的由公共层去重)
   zhangBindSearchJump('.zhang_search-bar');
 })();

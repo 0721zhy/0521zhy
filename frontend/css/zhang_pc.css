@@ -4421,9 +4421,10 @@ body.zhang_app .zhang_pc-side {
   overscroll-behavior: contain;
 }
 
-/* 右栏: 取消独立滚动区, 随页面正文一起滚动 */
+/* 右栏: 随页面纵向滚动, 内容全部展示后固定在视口底部, 不再上移 */
 body.zhang_app .zhang_pc-aside {
-  position: static;
+  position: sticky;
+  top: 84px;
   height: auto;
   align-self: flex-start;
   overflow: visible;
