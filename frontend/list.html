@@ -25,7 +25,10 @@
       <div class="zhang_header__inner">
         <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
           <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
-          <span class="zhang_header__brand-text">微博</span>
+          <span class="zhang_header__brand-name">
+            <span class="zhang_header__brand-text">微博</span>
+            <em class="zhang_header__brand-domain">weibo.com</em>
+          </span>
         </a>
         <div class="zhang_search-bar">
           <i class="iconfont icon-sousuo"></i>
@@ -52,23 +55,26 @@
         <div class="zhang_header__auth" id="zhang_header-auth">
           <a class="zhang_header__login" href="login.html">登录</a>
           <a class="zhang_header__register" href="register.html">注册</a>
+          <button type="button" class="zhang_header__theme" title="切换主题" aria-label="切换主题"><i class="ri-sun-line"></i></button>
+          <a class="zhang_header__publish" href="ai_create.html" title="发布微博" aria-label="发布微博"><i class="ri-edit-box-line"></i></a>
+          <a class="zhang_header__a11y" href="about.html">无障碍</a>
         </div>
       </div>
     </header>
 
     <main class="zhang_main">
       <div class="zhang_pc-layout">
-        <!-- 左栏 200px: 话题竖排筛选(选中橙色) -->
+        <!-- 左栏 200px: 话题竖排筛选(圆点列表样式, 保留 data-topic 供筛选) -->
         <aside class="zhang_pc-side" aria-label="话题筛选">
           <p class="zhang_pc-side__title">话题分类</p>
           <nav class="zhang_capsules" id="zhang_capsules" aria-label="话题筛选">
             <button type="button" class="zhang_capsule zhang_capsule--active" data-topic="">全部</button>
-            <button type="button" class="zhang_capsule" data-topic="数码科技"># 数码科技</button>
-            <button type="button" class="zhang_capsule" data-topic="旅行日记"># 旅行日记</button>
-            <button type="button" class="zhang_capsule" data-topic="美食探店"># 美食探店</button>
-            <button type="button" class="zhang_capsule" data-topic="影视娱乐"># 影视娱乐</button>
-            <button type="button" class="zhang_capsule" data-topic="健身打卡"># 健身打卡</button>
-            <button type="button" class="zhang_capsule" data-topic="校园生活"># 校园生活</button>
+            <button type="button" class="zhang_capsule" data-topic="数码科技">数码科技</button>
+            <button type="button" class="zhang_capsule" data-topic="旅行日记">旅行日记</button>
+            <button type="button" class="zhang_capsule" data-topic="美食探店">美食探店</button>
+            <button type="button" class="zhang_capsule" data-topic="影视娱乐">影视娱乐</button>
+            <button type="button" class="zhang_capsule" data-topic="健身打卡">健身打卡</button>
+            <button type="button" class="zhang_capsule" data-topic="校园生活">校园生活</button>
           </nav>
         </aside>
 
@@ -90,14 +96,24 @@
           </div>
         </section>
 
-        <!-- 右栏 260px: 微博热搜榜(静态 10 条) -->
-        <aside class="zhang_pc-hot" aria-label="微博热搜榜">
-          <div class="zhang_pc-hot__head">
-            <i class="ri-fire-line"></i>
-            <h2 class="zhang_pc-hot__title">微博热搜</h2>
-            <a class="zhang_pc-hot__more" href="search.html?kw=热搜">更多</a>
+        <!-- 右栏 260px: 登录推广卡 + 微博热搜榜 -->
+        <aside class="zhang_pc-aside" aria-label="侧栏">
+          <div class="zhang_pc-promo" id="zhang_pc-promo">
+            <p class="zhang_pc-promo__slogan"><span>随时随地</span><span>发现新鲜事</span></p>
+            <a class="zhang_pc-promo__btn" href="login.html">登录/注册</a>
           </div>
-          <ol class="zhang_pc-hot__list" data-hot-list></ol>
+          <section class="zhang_pc-hot" aria-label="微博热搜榜">
+            <div class="zhang_pc-hot__head">
+              <h2 class="zhang_pc-hot__title">微博热搜</h2>
+              <button type="button" class="zhang_pc-hot__refresh" title="刷新热搜" aria-label="刷新热搜"><i class="ri-refresh-line"></i></button>
+            </div>
+            <div class="zhang_pc-hot__tabs" role="tablist" aria-label="热搜分类">
+              <button type="button" class="zhang_pc-hot__tab" data-hot-tab="mine" role="tab" aria-selected="false">我的</button>
+              <button type="button" class="zhang_pc-hot__tab zhang_pc-hot__tab--active" data-hot-tab="hot" role="tab" aria-selected="true">热搜</button>
+            </div>
+            <ol class="zhang_pc-hot__list" data-hot-list></ol>
+            <a class="zhang_pc-hot__all" href="search.html">查看完整热搜榜单 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
         </aside>
       </div>
     </main>
@@ -105,6 +121,15 @@
     <!-- 页脚 -->
     <footer class="zhang_footer">
       <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
+      <p class="zhang_footer__help">
+        <a href="about.html"><i class="ri-question-line"></i> 帮助中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="about.html">微博客服 4000-960-960</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">自助服务中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">常见问题</a>
+      </p>
     </footer>
 
     <!-- 返回顶部按钮 -->

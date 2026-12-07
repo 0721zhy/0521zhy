@@ -25,7 +25,10 @@
       <div class="zhang_header__inner">
         <a class="zhang_header__brand" href="index.html" aria-label="微博首页">
           <img class="zhang_header__logo" src="images/logo.svg" alt="微博 logo">
-          <span class="zhang_header__brand-text">微博</span>
+          <span class="zhang_header__brand-name">
+            <span class="zhang_header__brand-text">微博</span>
+            <em class="zhang_header__brand-domain">weibo.com</em>
+          </span>
         </a>
         <div class="zhang_search-bar">
           <i class="iconfont icon-sousuo"></i>
@@ -52,35 +55,40 @@
         <div class="zhang_header__auth" id="zhang_header-auth">
           <a class="zhang_header__login" href="login.html">登录</a>
           <a class="zhang_header__register" href="register.html">注册</a>
+          <button type="button" class="zhang_header__theme" title="切换主题" aria-label="切换主题"><i class="ri-sun-line"></i></button>
+          <a class="zhang_header__publish" href="ai_create.html" title="发布微博" aria-label="发布微博"><i class="ri-edit-box-line"></i></a>
+          <a class="zhang_header__a11y" href="about.html">无障碍</a>
         </div>
       </div>
     </header>
 
     <main class="zhang_main">
       <div class="zhang_pc-layout">
-        <!-- 左栏 200px: 主导航 -->
+        <!-- 左栏 200px: 原站导航(热门推荐 / 热门榜单 / 微博热搜) + 圆点分类 -->
         <aside class="zhang_pc-side" aria-label="搜索页导航">
-          <nav class="zhang_pc-side__nav">
+          <nav class="zhang_pc-side__nav zhang_pc-side__nav--ref">
             <a class="zhang_pc-side__item" href="index.html">
-              <i class="ri-home-5-line"></i><span>首页</span>
+              <i class="ri-fire-line"></i><span>热门推荐</span>
             </a>
             <a class="zhang_pc-side__item" href="list.html">
-              <i class="ri-hashtag"></i><span>话题</span>
+              <i class="ri-time-line"></i><span>热门榜单</span>
             </a>
             <a class="zhang_pc-side__item zhang_pc-side__item--active" href="search.html" aria-current="page">
-              <i class="ri-search-line"></i><span>搜索</span>
-            </a>
-            <a class="zhang_pc-side__item" href="ai_create.html">
-              <i class="ri-edit-line"></i><span>发布</span>
-            </a>
-            <a class="zhang_pc-side__item" href="profile.html">
-              <i class="ri-user-line"></i><span>我的</span>
+              <i class="ri-search-line"></i><span>微博热搜</span>
             </a>
           </nav>
           <div class="zhang_pc-side__divider"></div>
-          <ul class="zhang_pc-side__sub">
-            <li><a href="profile.html"><i class="ri-star-line"></i>我的收藏</a></li>
-          </ul>
+          <nav class="zhang_pc-side__dot-list" aria-label="分类导航">
+            <a class="zhang_pc-side__dot" href="profile.html">我的</a>
+            <a class="zhang_pc-side__dot" href="search.html">热搜</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=影视娱乐">文娱</a>
+            <a class="zhang_pc-side__dot" href="list.html">社会</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=数码科技">科技</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=美食探店">生活</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=健身打卡">体育</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=校园生活">ACG</a>
+            <a class="zhang_pc-side__dot" href="list.html?topic=旅行日记">同城</a>
+          </nav>
         </aside>
 
         <!-- 中栏: 大搜索框 + 历史 chips + 2 列结果 -->
@@ -116,14 +124,24 @@
           </div>
         </section>
 
-        <!-- 右栏 260px: 微博热搜榜(静态 10 条) -->
-        <aside class="zhang_pc-hot" aria-label="微博热搜榜">
-          <div class="zhang_pc-hot__head">
-            <i class="ri-fire-line"></i>
-            <h2 class="zhang_pc-hot__title">微博热搜</h2>
-            <a class="zhang_pc-hot__more" href="search.html?kw=热搜">更多</a>
+        <!-- 右栏 260px: 登录推广卡 + 微博热搜榜 -->
+        <aside class="zhang_pc-aside" aria-label="侧栏">
+          <div class="zhang_pc-promo" id="zhang_pc-promo">
+            <p class="zhang_pc-promo__slogan"><span>随时随地</span><span>发现新鲜事</span></p>
+            <a class="zhang_pc-promo__btn" href="login.html">登录/注册</a>
           </div>
-          <ol class="zhang_pc-hot__list" data-hot-list></ol>
+          <section class="zhang_pc-hot" aria-label="微博热搜榜">
+            <div class="zhang_pc-hot__head">
+              <h2 class="zhang_pc-hot__title">微博热搜</h2>
+              <button type="button" class="zhang_pc-hot__refresh" title="刷新热搜" aria-label="刷新热搜"><i class="ri-refresh-line"></i></button>
+            </div>
+            <div class="zhang_pc-hot__tabs" role="tablist" aria-label="热搜分类">
+              <button type="button" class="zhang_pc-hot__tab" data-hot-tab="mine" role="tab" aria-selected="false">我的</button>
+              <button type="button" class="zhang_pc-hot__tab zhang_pc-hot__tab--active" data-hot-tab="hot" role="tab" aria-selected="true">热搜</button>
+            </div>
+            <ol class="zhang_pc-hot__list" data-hot-list></ol>
+            <a class="zhang_pc-hot__all" href="search.html">查看完整热搜榜单 <i class="ri-arrow-right-s-line"></i></a>
+          </section>
         </aside>
       </div>
     </main>
@@ -131,6 +149,15 @@
     <!-- 页脚 -->
     <footer class="zhang_footer">
       <p>《高级网页设计 I》课程三级项目 · 微博网页端的模仿与制作 · 姓名：张海玉 学号：24001010521</p>
+      <p class="zhang_footer__help">
+        <a href="about.html"><i class="ri-question-line"></i> 帮助中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="about.html">微博客服 4000-960-960</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">自助服务中心</a>
+        <span class="zhang_footer__sep">|</span>
+        <a href="javascript:void(0)">常见问题</a>
+      </p>
     </footer>
 
     <!-- 底部 Tab 栏: 当前页「搜索」高亮 -->

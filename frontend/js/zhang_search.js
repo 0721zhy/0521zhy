@@ -10,7 +10,11 @@
    一、资源路径归一化(与列表页一致)
    ============================================================ */
 function zhangFixAvatar(src) {
-  var match = /avatar(\d+)\.(?:png|jpe?g|svg)$/i.exec(String(src || ''));
+  var raw = String(src || '');
+  if (raw.indexOf('/images/real/') !== -1) {
+    return raw;
+  }
+  var match = /avatar(\d+)\.(?:png|jpe?g|svg)$/i.exec(raw);
   var num = match ? ((parseInt(match[1], 10) - 1) % 12 + 1) : 1;
   return 'images/avatar' + num + '.svg';
 }
@@ -18,6 +22,9 @@ function zhangFixAvatar(src) {
 function zhangFixPics(src) {
   var rawList = String(src || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   return rawList.map(function (item) {
+    if (item.indexOf('/images/real/') !== -1) {
+      return item;
+    }
     var match = /weibo_(\d+)\.(?:png|jpe?g|svg)$/i.exec(item);
     if (!match) {
       return item;

@@ -76,40 +76,40 @@ CREATE TABLE zhang_token (
 
 -- 4.1 用户 13 条（普通用户密码 Passw0rd521，管理员密码 Admin@521，均为 bcrypt 密文）
 INSERT INTO zhang_user (id, username, password, nickname, avatar, created_at) VALUES
-(1, 'zhang_szhang', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '数码老张', '/images/avatar1.png', DATE_SUB(NOW(), INTERVAL 32 DAY)),
-(2, 'zhang_lvyou', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '旅游笔记', '/images/avatar2.png', DATE_SUB(NOW(), INTERVAL 30 DAY)),
-(3, 'zhang_meishi', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '美食侦探小王', '/images/avatar3.png', DATE_SUB(NOW(), INTERVAL 28 DAY)),
-(4, 'zhang_yingshi', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '影视杂谈', '/images/avatar4.png', DATE_SUB(NOW(), INTERVAL 27 DAY)),
-(5, 'zhang_jsuser', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '健身打卡人', '/images/avatar5.png', DATE_SUB(NOW(), INTERVAL 25 DAY)),
-(6, 'zhang_kaoyan', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '考研日记', '/images/avatar6.png', DATE_SUB(NOW(), INTERVAL 22 DAY)),
-(7, 'zhang_kafei', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '咖啡因依赖', '/images/avatar7.png', DATE_SUB(NOW(), INTERVAL 20 DAY)),
-(8, 'zhang_sheying', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '摄影手记', '/images/avatar8.png', DATE_SUB(NOW(), INTERVAL 18 DAY)),
-(9, 'zhang_shenye', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '深夜食堂常客', '/images/avatar9.png', DATE_SUB(NOW(), INTERVAL 15 DAY)),
-(10, 'zhang_zcuser', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '职场新人V', '/images/avatar10.png', DATE_SUB(NOW(), INTERVAL 12 DAY)),
-(11, 'zhang_zhuiju', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '追剧少女', '/images/avatar11.png', DATE_SUB(NOW(), INTERVAL 10 DAY)),
-(12, 'zhang_chengye', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '城野漫步', '/images/avatar12.png', DATE_SUB(NOW(), INTERVAL 8 DAY)),
-(13, 'zhang_admin', '$2b$10$0rOkKUru3gyPlBZrF.g2U.xdn1Fu7GM2pKdVoI35r5ZXmDH/pG3ii', '管理员', '/images/avatar_admin.png', DATE_SUB(NOW(), INTERVAL 45 DAY));
+(1, 'zhang_szhang', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '数码老张', '/images/real/avatar1.jpg', DATE_SUB(NOW(), INTERVAL 32 DAY)),
+(2, 'zhang_lvyou', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '旅游笔记', '/images/real/avatar2.jpg', DATE_SUB(NOW(), INTERVAL 30 DAY)),
+(3, 'zhang_meishi', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '美食侦探小王', '/images/real/avatar3.jpg', DATE_SUB(NOW(), INTERVAL 28 DAY)),
+(4, 'zhang_yingshi', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '影视杂谈', '/images/real/avatar4.jpg', DATE_SUB(NOW(), INTERVAL 27 DAY)),
+(5, 'zhang_jsuser', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '健身打卡人', '/images/real/avatar5.jpg', DATE_SUB(NOW(), INTERVAL 25 DAY)),
+(6, 'zhang_kaoyan', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '考研日记', '/images/real/avatar6.jpg', DATE_SUB(NOW(), INTERVAL 22 DAY)),
+(7, 'zhang_kafei', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '咖啡因依赖', '/images/real/avatar7.jpg', DATE_SUB(NOW(), INTERVAL 20 DAY)),
+(8, 'zhang_sheying', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '摄影手记', '/images/real/avatar8.jpg', DATE_SUB(NOW(), INTERVAL 18 DAY)),
+(9, 'zhang_shenye', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '深夜食堂常客', '/images/real/avatar9.jpg', DATE_SUB(NOW(), INTERVAL 15 DAY)),
+(10, 'zhang_zcuser', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '职场新人V', '/images/real/avatar10.jpg', DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(11, 'zhang_zhuiju', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '追剧少女', '/images/real/avatar11.jpg', DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(12, 'zhang_chengye', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '城野漫步', '/images/real/avatar12.jpg', DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(13, 'zhang_admin', '$2b$10$0rOkKUru3gyPlBZrF.g2U.xdn1Fu7GM2pKdVoI35r5ZXmDH/pG3ii', '管理员', '//images/real/avatar_admin.jpg', DATE_SUB(NOW(), INTERVAL 45 DAY));
 
 -- 4.2 微博 18 条（六大话题，created_at 分布在近 7 天）
 INSERT INTO zhang_weibo (id, user_id, content, image, topic, views, created_at) VALUES
-(1, 1, '今天上手了新款折叠屏，手感比想象中轻不少，铰链质感也进步明显，外屏亮度直接拉满，续航晚上再测。#数码科技#', '/images/weibo_1.svg', '数码科技', 328, DATE_SUB(NOW(), INTERVAL 216 MINUTE)),
+(1, 1, '今天上手了新款折叠屏，手感比想象中轻不少，铰链质感也进步明显，外屏亮度直接拉满，续航晚上再测。#数码科技#', '/images/real/weibo_1.jpg', '数码科技', 328, DATE_SUB(NOW(), INTERVAL 216 MINUTE)),
 (2, 1, '给老笔记本换了块固态硬盘，开机从四十秒干到八秒，这钱花得太值了，早换早享受。#数码科技#', NULL, '数码科技', 156, DATE_SUB(NOW(), INTERVAL 720 MINUTE)),
 (3, 10, '无线耳机又丢了一只，一查配单只的价格够买半副新的，厂商真是把生意做明白了。#数码科技#', NULL, '数码科技', 89, DATE_SUB(NOW(), INTERVAL 1296 MINUTE)),
-(4, 2, '在大连滨海路骑行了一下午，海风和日落都太治愈了，路线整理好放评论区，周末走起。#旅行日记#', '/images/weibo_4.svg', '旅行日记', 512, DATE_SUB(NOW(), INTERVAL 1728 MINUTE)),
-(5, 8, '带着相机去拍了初冬的银杏，金色叶片在取景框里比肉眼看到的还要浓，快门按了个够。#旅行日记#', '/images/weibo_5.svg', '旅行日记', 233, DATE_SUB(NOW(), INTERVAL 2304 MINUTE)),
+(4, 2, '在大连滨海路骑行了一下午，海风和日落都太治愈了，路线整理好放评论区，周末走起。#旅行日记#', '/images/real/weibo_4.jpg', '旅行日记', 512, DATE_SUB(NOW(), INTERVAL 1728 MINUTE)),
+(5, 8, '带着相机去拍了初冬的银杏，金色叶片在取景框里比肉眼看到的还要浓，快门按了个够。#旅行日记#', '/images/real/weibo_5.jpg', '旅行日记', 233, DATE_SUB(NOW(), INTERVAL 2304 MINUTE)),
 (6, 12, '凌晨四点的泰山，登山道上全是头灯，登顶那刻的日出把一整夜的疲惫都清零了。#旅行日记#', NULL, '旅行日记', 664, DATE_SUB(NOW(), INTERVAL 3024 MINUTE)),
-(7, 7, '发现一家开在巷子里的手冲咖啡店，豆单每天手写在小黑板上，老板说今天的豆子有茉莉花香。#美食探店#', '/images/weibo_7.svg', '美食探店', 402, DATE_SUB(NOW(), INTERVAL 3600 MINUTE)),
+(7, 7, '发现一家开在巷子里的手冲咖啡店，豆单每天手写在小黑板上，老板说今天的豆子有茉莉花香。#美食探店#', '/images/real/weibo_7.jpg', '美食探店', 402, DATE_SUB(NOW(), INTERVAL 3600 MINUTE)),
 (8, 9, '凌晨的炸串摊是打工人的精神避难所，多撒辣椒面多刷酱，谢谢老板。#美食探店#', NULL, '美食探店', 178, DATE_SUB(NOW(), INTERVAL 4320 MINUTE)),
-(9, 3, '新开的川菜馆试了水煮鱼，鱼片嫩得筷子一夹就断，就是吃完连灌了两瓶水。#美食探店#', '/images/weibo_9.svg', '美食探店', 295, DATE_SUB(NOW(), INTERVAL 4896 MINUTE)),
-(10, 4, '二刷了那部科幻片，第一遍看场面第二遍看细节，导演在背景里埋的彩蛋实在太多了。#影视娱乐#', '/images/weibo_10.svg', '影视娱乐', 533, DATE_SUB(NOW(), INTERVAL 5472 MINUTE)),
-(11, 11, '一口气追完八集根本停不下来，男女主对手戏张力拉满，编剧求你别刀我。#影视娱乐#', '/images/weibo_11.svg', '影视娱乐', 876, DATE_SUB(NOW(), INTERVAL 6048 MINUTE)),
+(9, 3, '新开的川菜馆试了水煮鱼，鱼片嫩得筷子一夹就断，就是吃完连灌了两瓶水。#美食探店#', '/images/real/weibo_9.jpg', '美食探店', 295, DATE_SUB(NOW(), INTERVAL 4896 MINUTE)),
+(10, 4, '二刷了那部科幻片，第一遍看场面第二遍看细节，导演在背景里埋的彩蛋实在太多了。#影视娱乐#', '/images/real/weibo_10.jpg', '影视娱乐', 533, DATE_SUB(NOW(), INTERVAL 5472 MINUTE)),
+(11, 11, '一口气追完八集根本停不下来，男女主对手戏张力拉满，编剧求你别刀我。#影视娱乐#', '/images/real/weibo_11.jpg', '影视娱乐', 876, DATE_SUB(NOW(), INTERVAL 6048 MINUTE)),
 (12, 4, '老片重映厅里坐了不到十个人，但配乐每次响起都有人轻轻跟着哼，这就是大银幕的浪漫。#影视娱乐#', NULL, '影视娱乐', 141, DATE_SUB(NOW(), INTERVAL 6624 MINUTE)),
-(13, 5, '深蹲重量终于上到自重了，从空杆到自重用了半年，数据不会骗人，继续练。#健身打卡#', '/images/weibo_13.svg', '健身打卡', 367, DATE_SUB(NOW(), INTERVAL 7200 MINUTE)),
+(13, 5, '深蹲重量终于上到自重了，从空杆到自重用了半年，数据不会骗人，继续练。#健身打卡#', '/images/real/weibo_13.jpg', '健身打卡', 367, DATE_SUB(NOW(), INTERVAL 7200 MINUTE)),
 (14, 5, '晨跑五公里打卡，今天空气很干净，配速比上周快了十五秒，状态回来了。#健身打卡#', NULL, '健身打卡', 254, DATE_SUB(NOW(), INTERVAL 7776 MINUTE)),
 (15, 10, '下班去健身房撸了一小时铁，比躺着刷手机舒服多了，运动完的快乐是实打实的。#健身打卡#', NULL, '健身打卡', 198, DATE_SUB(NOW(), INTERVAL 8352 MINUTE)),
-(16, 6, '图书馆占座成功，肖四也到手了，最后二十天，冲就完事了。#校园生活#', '/images/weibo_16.svg', '校园生活', 445, DATE_SUB(NOW(), INTERVAL 8784 MINUTE)),
+(16, 6, '图书馆占座成功，肖四也到手了，最后二十天，冲就完事了。#校园生活#', '/images/real/weibo_16.jpg', '校园生活', 445, DATE_SUB(NOW(), INTERVAL 8784 MINUTE)),
 (17, 6, '模拟卷错了一片，晚上把错题全部重抄了一遍，一步一个脚印吧。#校园生活#', NULL, '校园生活', 122, DATE_SUB(NOW(), INTERVAL 9216 MINUTE)),
-(18, 11, '毕业前最后一次小组答辩结束了，全组去吃了顿火锅，散伙饭硬是吃出了庆功宴的味道。#校园生活#', '/images/weibo_18.svg', '校园生活', 610, DATE_SUB(NOW(), INTERVAL 9792 MINUTE));
+(18, 11, '毕业前最后一次小组答辩结束了，全组去吃了顿火锅，散伙饭硬是吃出了庆功宴的味道。#校园生活#', '/images/real/weibo_18.jpg', '校园生活', 610, DATE_SUB(NOW(), INTERVAL 9792 MINUTE));
 
 -- 4.2.1 微博点赞数与转发数测试数据（列表页直接展示，按 id 生成保证每条都有值）
 UPDATE zhang_weibo SET like_count = 7 + (id * 13) % 240, share_count = 3 + (id * 3) % 17;

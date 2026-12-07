@@ -13,7 +13,11 @@
    ============================================================ */
 // 头像路径: 提取编号并对 12 取模映射到本地 svg
 function zhangFixAvatar(src) {
-  var match = /avatar(\d+)\.(?:png|jpe?g|svg)$/i.exec(String(src || ''));
+  var raw = String(src || '');
+  if (raw.indexOf('/images/real/') !== -1) {
+    return raw;
+  }
+  var match = /avatar(\d+)\.(?:png|jpe?g|svg)$/i.exec(raw);
   var num = match ? ((parseInt(match[1], 10) - 1) % 12 + 1) : 1;
   return 'images/avatar' + num + '.svg';
 }
@@ -22,6 +26,9 @@ function zhangFixAvatar(src) {
 function zhangFixPics(src) {
   var rawList = String(src || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   return rawList.map(function (item) {
+    if (item.indexOf('/images/real/') !== -1) {
+      return item;
+    }
     var match = /weibo_(\d+)\.(?:png|jpe?g|svg)$/i.exec(item);
     if (!match) {
       return item;
@@ -169,7 +176,6 @@ function zhangBindStatusClick() {
   zhangBindSearchJump('.zhang_search-bar');   // 搜索跳转(JS 效果6, 规划 6.1-6)
   zhangBindCardJump(document.getElementById('zhang_feed-list'));
   zhangBindStatusClick();
-  zhangInitBackTop();                            // 返回顶部(JS 效果4, 规划 6.1-4)
   zhangInitFeedScroll();
   zhangLoadFeed();
 })();
