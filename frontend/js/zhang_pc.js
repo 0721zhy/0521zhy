@@ -18,7 +18,7 @@ function zhangPcHeaderAvatar(src) {
   }
   var match = /avatar(\d+)\.(?:png|jpe?g|svg)$/i.exec(raw);
   var num = match ? ((parseInt(match[1], 10) - 1) % 12 + 1) : 1;
-  return 'images/avatar' + num + '.svg';
+  return 'images/real/avatar' + num + '.jpg';
 }
 
 /* ============================================================
@@ -39,7 +39,7 @@ function zhangPcRenderAuthUser(name, avatar) {
   }
   box.innerHTML =
     '<a class="zhang_header__user" href="profile.html" aria-label="个人中心">' +
-    '<img class="zhang_header__user-avatar" src="' + zhangEscapeHtml(avatar || 'images/avatar1.svg') +
+    '<img class="zhang_header__user-avatar" src="' + zhangEscapeHtml(avatar || 'images/real/avatar1.jpg') +
     '" alt="我的头像">' +
     '<span class="zhang_header__user-name">' + zhangEscapeHtml(name || '我的') + '</span>' +
     '</a>' +
@@ -52,6 +52,12 @@ function zhangPcRenderAuthUser(name, avatar) {
       window.location.href = 'login.html';
     });
   }
+  // 登录态切换后补回顶栏扩展按钮, 并同步第五个导航项头像
+  var navAvatar = document.querySelector('.zhang_tabbar__avatar');
+  if (navAvatar) {
+    navAvatar.src = avatar || 'images/real/avatar1.jpg';
+  }
+  zhangPcInjectHeaderExtras();
 }
 
 function zhangPcInitHeaderAuth() {
@@ -238,9 +244,117 @@ function zhangPcInitAsideSticky() {
 }
 
 /* ============================================================
-   八、页面初始化
+   八、顶栏扩展: 游戏 / 设置下拉菜单 / 第五个导航项真实头像
+   ============================================================ */
+var zhangHeaderMenuBound = false;
+
+// 设置下拉菜单(对照微博网页版: 账号设置 ~ 退出)
+function zhangPcSettingsMenuHtml() {
+  var items = [
+    { text: '账号设置', href: 'profile.html' },
+    { text: 'V认证', href: 'profile.html' },
+    { text: '会员中心', href: 'profile.html' },
+    { text: '账号安全', href: 'profile.html' },
+    { text: '隐私设置', href: 'profile.html' },
+    { text: '消息设置', href: 'message.html' },
+    { text: '屏蔽设置', href: 'profile.html' },
+    { text: '使用偏好', href: 'profile.html' },
+    { text: '意见反馈', href: 'about.html' },
+    { text: '帮助中心', href: 'about.html' }
+  ];
+  var links = items.map(function (item) {
+    return '<a role="menuitem" href="' + item.href + '">' + item.text + '</a>';
+  }).join('');
+  return '<button type="button" class="zhang_header__iconbtn zhang_header__game" title="游戏中心" aria-label="游戏中心">' +
+    '<i class="ri-gamepad-line"></i></button>' +
+    '<div class="zhang_header__settings">' +
+    '<button type="button" class="zhang_header__iconbtn zhang_header__settings-btn" title="设置" aria-label="设置" aria-haspopup="true" aria-expanded="false">' +
+    '<i class="ri-settings-3-line"></i></button>' +
+    '<div class="zhang_header__dropdown" role="menu">' +
+    links +
+    '<div class="zhang_header__dropdown-divider"></div>' +
+    '<button type="button" role="menuitem" class="zhang_header__dropdown-logout" data-header-menu-logout>退出</button>' +
+    '</div></div>';
+}
+
+function zhangPcCloseSettingsMenu() {
+  document.querySelectorAll('.zhang_header__settings.is-open').forEach(function (wrap) {
+    wrap.classList.remove('is-open');
+    var btn = wrap.querySelector('.zhang_header__settings-btn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+// 向登录/注册区注入扩展按钮; 已注入时跳过, 可重复调用(登录态切换后)
+function zhangPcInjectHeaderExtras() {
+  var auth = document.getElementById('zhang_header-auth');
+  if (!auth) {
+    return;
+  }
+  var theme = auth.querySelector('.zhang_header__theme');
+  if (theme && !auth.querySelector('.zhang_header__settings')) {
+    theme.insertAdjacentHTML('beforebegin', zhangPcSettingsMenuHtml());
+  }
+
+  var settings = auth.querySelector('.zhang_header__settings');
+  if (settings && !settings.dataset.bound) {
+    settings.dataset.bound = '1';
+    settings.querySelector('.zhang_header__settings-btn').addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = settings.classList.toggle('is-open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    settings.querySelector('[data-header-menu-logout]').addEventListener('click', function () {
+      zhangClearToken();
+      window.location.href = 'login.html';
+    });
+  }
+
+  var game = auth.querySelector('.zhang_header__game');
+  if (game && !game.dataset.bound) {
+    game.dataset.bound = '1';
+    game.addEventListener('click', function () {
+      zhangToast('游戏中心建设中, 敬请期待');
+    });
+  }
+
+  if (!zhangHeaderMenuBound) {
+    zhangHeaderMenuBound = true;
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.zhang_header__settings')) {
+        zhangPcCloseSettingsMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        zhangPcCloseSettingsMenu();
+      }
+    });
+  }
+}
+
+// 第五个导航项: 默认人形图标替换为真实人物头像(圆形裁剪)
+function zhangPcInitNavAvatar() {
+  var item = document.querySelector('.zhang_tabbar__item[href="profile.html"]');
+  if (!item || item.querySelector('.zhang_tabbar__avatar')) {
+    return;
+  }
+  var icon = item.querySelector('i');
+  if (!icon) {
+    return;
+  }
+  item.classList.add('zhang_tabbar__item--avatar');
+  icon.outerHTML = '<img class="zhang_tabbar__avatar" src="images/real/avatar1.jpg" alt="我的头像">';
+}
+
+/* ============================================================
+   九、页面初始化
    ============================================================ */
 (function zhangPcInit() {
+  zhangPcInitNavAvatar();
+  zhangPcInjectHeaderExtras();
   zhangPcInitHeaderAuth();
   zhangPcInitPromo();
   zhangPcRenderHotList();
