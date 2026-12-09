@@ -3,3 +3,15 @@ backend/.env
 backend/*.sqlite
 backend/*.db
 .DS_Store
+
+# 系统临时文件
+~$*
+Thumbs.db
+Desktop.ini
+
+# IDE / 工具目录
+.trae/
+.screenshots/
+
+# 依赖与构建产物
+dist/
