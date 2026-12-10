@@ -72,7 +72,7 @@
 | 文档 | 说明 |
 | --- | --- |
 | `agents.md` | 项目开发规范（命名、目录、代码风格、记录文件约定） |
-| `zhang_prompt.md` | AI 提示词记录（时间 / 提示词全文 / 大模型） |
+| `521-zhy-prompt.md` | AI 提示词记录（时间 / 提示词全文 / 大模型） |
 | `backend/zhang_interface.md` | 接口文档（路径 / 方法 / 请求参数 / 响应示例 / 修改时间） |
 | `backend/zhang_database.md` | 数据库文档（可独立重建的建表与测试数据 SQL） |
 | `backend/sql/zhang_init.sql` | 一键初始化脚本 |
@@ -82,7 +82,7 @@
 
 ```
 weibo_project/
-├── agents.md / README.md / zhang_prompt.md / .gitignore
+├── agents.md / README.md / 521-zhy-prompt.md / .gitignore
 ├── frontend/
 │   ├── index.html / list.html / detail.html / login.html / register.html
 │   ├── profile.html / search.html / ai_create.html / about.html

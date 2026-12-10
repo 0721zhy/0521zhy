@@ -104,6 +104,7 @@ function zhangSyncFavBtn(active) {
    ============================================================ */
 var zhangId = (zhangQuery('id') || '').trim();
 var zhangDetailData = null;
+var zhangCommentData = null;
 
 // 渲染详情主卡片: 完整正文 + 大图 + 话题 + 浏览量/评论数 + 收藏操作
 function zhangRenderDetail(weibo, commentCount) {
@@ -130,7 +131,7 @@ function zhangRenderDetail(weibo, commentCount) {
     '</div>' +
     '<div class="zhang_detail-actions">' +
     '<button type="button" class="zhang_btn" id="zhang_fav-btn"><i class="ri-heart-line"></i> 收藏</button>' +
-    '<a class="zhang_btn zhang_btn--ghost" href="#zhang_comment-sec"><i class="ri-chat-3-line"></i> 查看评论</a>' +
+    '<button type="button" class="zhang_btn zhang_btn--ghost" id="zhang_view-comments"><i class="ri-chat-3-line"></i> 查看评论</button>' +
     '</div></article>';
 }
 
@@ -156,6 +157,25 @@ function zhangShowError(msg) {
   document.getElementById('zhang_detail-error').classList.remove('zhang_hidden');
 }
 
+// 按需展示评论: 首次点击「查看评论」时渲染并展开评论栏, 之后再次点击仅滚动定位
+function zhangShowComments() {
+  if (!zhangCommentData) {
+    return;
+  }
+  var listEl = document.getElementById('zhang_comment-list');
+  if (!listEl.innerHTML) {
+    listEl.innerHTML = zhangRenderComments(zhangCommentData);
+    document.getElementById('zhang_comment-empty')
+      .classList.toggle('zhang_hidden', zhangCommentData.length > 0);
+  }
+  document.getElementById('zhang_comment-sec').classList.remove('zhang_hidden');
+  document.querySelector('.zhang_pc-detail').classList.remove('zhang_pc-detail--comments-hidden');
+  setTimeout(function () {
+    document.getElementById('zhang_comment-sec')
+      .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
 // 请求详情接口并渲染(浏览量由后端自增后返回)
 function zhangLoadDetail() {
   zhangHttp('/api/weibo/detail?id=' + encodeURIComponent(zhangId)).then(function (json) {
@@ -173,11 +193,8 @@ function zhangLoadDetail() {
     document.getElementById('zhang_detail-box').innerHTML =
       zhangRenderDetail(weibo, commentCount);
     document.getElementById('zhang_comment-count').textContent = commentCount;
-    document.getElementById('zhang_comment-list').innerHTML = zhangRenderComments(comments);
-    document.getElementById('zhang_comment-sec').classList.remove('zhang_hidden');
-    if (!comments.length) {
-      document.getElementById('zhang_comment-empty').classList.remove('zhang_hidden');
-    }
+    // 评论数据先缓存, 默认不渲染, 由「查看评论」按钮触发按需展示
+    zhangCommentData = comments;
     // 恢复收藏态
     zhangSyncFavBtn(zhangIsFavorited(weibo.id, zhangGetFavorites()));
     document.getElementById('zhang_fav-btn').addEventListener('click', zhangToggleFavorite);
@@ -200,5 +217,13 @@ function zhangLoadDetail() {
     zhangShowError('参数错误: 缺少微博 id, 请从列表页进入');
     return;
   }
+  // 「查看评论」按需加载: 详情卡片为动态渲染, 使用事件委托绑定
+  document.getElementById('zhang_detail-box').addEventListener('click', function (e) {
+    if (e.target.closest('#zhang_view-comments')) {
+      e.preventDefault();
+      zhangShowComments();
+    }
+  });
+
   zhangLoadDetail();
 })();
