@@ -70,7 +70,7 @@
 
 | 接口路径 | HTTP 方法 | 请求参数（含示例） | 响应格式（含 JSON 示例） | 修改时间 |
 | --- | --- | --- | --- | --- |
-| `/api/user/login` | POST | JSON：`{"username":"zhang_admin","password":"Admin@521"}` | `data:{token,userInfo:{id,username,nickname,avatar}}`；失败 → 1002；缺参 → 1003 | 2026-11-30 |
+| `/api/user/login` | POST | JSON：`{"username":"zhang_admin","password":"123456"}` | `data:{token,userInfo:{id,username,nickname,avatar}}`；失败 → 1002；缺参 → 1003 | 2026-12-10 |
 
 响应示例：
 

@@ -106,7 +106,7 @@ CREATE TABLE zhang_token (
 
 -- 4. 测试数据
 
--- 4.1 用户 13 条（普通用户密码 Passw0rd521，管理员密码 Admin@521，均为 bcrypt 密文）
+-- 4.1 用户 13 条（普通用户密码 Passw0rd521，管理员密码 123456，均为 bcrypt 密文）
 INSERT INTO zhang_user (id, username, password, nickname, avatar, created_at) VALUES
 (1, 'zhang_szhang', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '数码老张', '/images/real/avatar1.jpg', DATE_SUB(NOW(), INTERVAL 32 DAY)),
 (2, 'zhang_lvyou', '$2b$10$Nuabxhkhpeeixkc2RhDuJOmJ0yQaIkZFe/SE6hVd8.vsTfAwoGsWW', '旅游笔记', '/images/real/avatar2.jpg', DATE_SUB(NOW(), INTERVAL 30 DAY)),
@@ -187,6 +187,9 @@ INSERT IGNORE INTO zhang_token (token, user_id, expired_at) VALUES
 ('8848a0015e543a9c2147ab3d8dceb0ba8848a0015e543a9c2147ab3d8dceb0ba', 6, DATE_ADD(NOW(), INTERVAL 30 DAY)),
 ('3a517916d6dca188740df003b1ca2da93a517916d6dca188740df003b1ca2da9', 7, DATE_ADD(NOW(), INTERVAL 30 DAY)),
 ('9d3700166585641a310b12f3be84023e9d3700166585641a310b12f3be84023e', 8, DATE_ADD(NOW(), INTERVAL 30 DAY));
+
+-- 7. 2026-12-10 管理员账号密码调整为 123456（普通账号保持不变）
+UPDATE zhang_user SET password = '$2b$10$ZjP2PlAuLPz.dcwARvbcRuOdhKDmfpEQBmOo8BXyvhO0lBcgykgtO' WHERE username = 'zhang_admin';
 
 SET FOREIGN_KEY_CHECKS = 1;
 ```

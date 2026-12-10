@@ -63,7 +63,7 @@
 6. 演示账号：
 
    - 普通用户：`zhang_szhang` / `Passw0rd521`
-   - 管理员：`zhang_admin` / `Admin@521`
+   - 管理员：`zhang_admin` / `123456`
 
 7. AI 文案生成需在 `backend/.env` 中配置 `ZHANG_AI_KEY`（密钥仅存后端，前端不可见）。
 
