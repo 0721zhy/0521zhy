@@ -1,9 +1,9 @@
 # 图片素材来源说明（真实照片，全部本地化）
 
-本项目页面中的所有配图与人像均来自 **Unsplash**（https://unsplash.com）的免费授权真实摄影作品，
+本项目页面中的所有配图与人像均来自 **Unsplash**（https://unsplash.com）与 **Pexels**（https://www.pexels.com）的免费授权真实摄影作品，
 不使用 AI 生成图片、不使用带文字截图。所有文件已下载至 `frontend/images/real/`，运行时不请求任何外网资源。
 
-- 授权说明：Unsplash License（可免费用于商业与非商业项目，无需署名，本项目仍在此完整标注来源以示可追溯）。
+- 授权说明：Unsplash License 与 Pexels License 均允许免费用于商业与非商业项目，无需署名，本项目仍在此完整标注来源以示可追溯。
 - 下载参数：微博配图 `w=800&h=600&fit=crop&q=80`；头像 `w=200&h=200&fit=crop&q=80`。
 - 校验：全部文件为 HTTP 200 实际下载所得，已逐张人工查看确认为真实摄影照片。
 
@@ -48,6 +48,26 @@
 | avatar12.jpg | https://images.unsplash.com/photo-1438761681033-6461ffad8d80 |
 | avatar13.jpg | https://images.unsplash.com/photo-1487412720507-e7ab37603c6f |
 | avatar_admin.jpg | https://images.unsplash.com/photo-1472099645785-5658abf4ff4e |
+
+## 2026-12-10 生活化实拍素材替换（Pexels）
+
+为降低图库棚拍感、贴近微博用户日常随拍，以下 10 张正在展示的微博配图替换为 Pexels 真实生活照片，
+统一中心裁切为 800×600、JPEG 质量 82 后本地保存。Pexels License 允许免费商用、无需署名。
+
+| 文件 | Pexels 原图页 | 内容 |
+| --- | --- | --- |
+| weibo_1.jpg | https://www.pexels.com/photo/a-person-picking-up-a-phone-on-the-table-6814347/ | 桌面上的手机与文件，随手拍视角（数码） |
+| weibo_4.jpg | https://www.pexels.com/photo/silhouette-of-man-riding-bicycle-during-sunset-7410244/ | 日落骑行剪影（旅行） |
+| weibo_5.jpg | https://www.pexels.com/photo/yellow-trees-along-a-road-in-autumn-10024162/ | 银杏大道（旅行） |
+| weibo_7.jpg | https://www.pexels.com/photo/female-barista-using-filter-drippers-while-pouring-fresh-coffee-6205728/ | 手冲咖啡制作（美食） |
+| weibo_9.jpg | https://www.pexels.com/photo/gourmet-chinese-eggplant-with-chili-and-garlic-29305975/ | 辣味川菜特写（美食） |
+| weibo_10.jpg | https://www.pexels.com/photo/group-of-people-watching-in-a-movie-theater-7991262/ | 电影院观众（影视） |
+| weibo_11.jpg | https://www.pexels.com/photo/man-and-woman-sitting-on-a-couch-watching-4009397/ | 客厅沙发追剧（影视） |
+| weibo_13.jpg | https://www.pexels.com/photo/a-woman-about-to-carry-a-barbell-4944006/ | 健身房杠铃深蹲（健身） |
+| weibo_16.jpg | https://www.pexels.com/photo/college-students-reading-a-book-inside-the-library-9572630/ | 图书馆学习（校园） |
+| weibo_18.jpg | https://www.pexels.com/photo/steaming-hot-pot-with-fresh-ingredients-on-table-29479440/ | 聚餐火锅（校园） |
+
+> 其余 `weibo_2/3/6/8/12/14/15/17.jpg` 当前未被微博数据引用，保留原 Unsplash 素材作为备用。
 
 ## 说明
 
