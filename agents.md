@@ -6,10 +6,11 @@
 ## 项目结构与技术栈
 
 - 前端：`frontend/` 目录
-- 端形态：**网页端（PC 桌面浏览器）**，1180px 居中三栏布局，不做响应式适配，不保留移动端断点与移动端专属交互。
+- 端形态：**网页端（PC 桌面浏览器）**，内容区最大宽度 1440px 的三栏布局；页面整体滚动，左右栏位置稳定；在 1280px / 1100px 断点下逐级收窄或隐藏右栏，不做移动端专属适配。
 - viewport 统一为 `width=1200`。
 - 原生 HTML、CSS、JavaScript，禁止使用任何前端框架（Vue / React / Angular / jQuery / Bootstrap）与任何 UI 组件库，禁止任何 CDN 链接。
-  - 说明：课程评分明确要求「ECharts 仪表盘」「iconfont 自定义图标」等，因此允许 **ECharts、Swiper、animate.css、iconfont 四类资源以本地文件形式** 引入（分别位于 `frontend/js/lib/`、`frontend/css/lib/`、`frontend/fonts/`），全部随项目打包，不访问外网。
+  - 说明：课程评分明确要求「ECharts 仪表盘」「iconfont 自定义图标」等，因此允许 **ECharts、animate.css、iconfont、RemixIcon 四类资源以本地文件形式** 引入（分别位于 `frontend/js/lib/`、`frontend/css/lib/`、`frontend/fonts/`），全部随项目打包，不访问外网；Swiper 已移除，不再使用。
+- 所有图片、视频等素材统一本地化到 `frontend/images/`、`frontend/videos/`，禁止外链引用。
 - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；`fonts/` 存放 iconfont 图标文件。
 - 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格（`routes/` → `controllers/` → `models/` → `config/`），所有接口以 `/api/` 为前缀，端口固定为 **521**，并以 `express.static` 托管 `frontend/` 目录。
 - 后端支持所有跨域访问（`Access-Control-Allow-Origin: *`，放行 `Authorization`、`Content-Type`，处理 `OPTIONS` 预检）。

@@ -104,4 +104,5 @@ weibo_project/
 
 ## 六、Git 仓库地址
 
-待发布后填写
+- GitHub：https://github.com/0721zhy/0521zhy
+- Gitee：https://gitee.com/zhang2261957216/qimodabian

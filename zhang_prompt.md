@@ -282,3 +282,54 @@
 
 - AI 产出：`zhang_pc.js` 新增第八节——`zhangPcInitNavAvatar()` 将第五个导航项的人形图标替换为 `images/real/avatar1.jpg` 真实人物头像（28px、`border-radius:50%`、`object-fit:cover`，保留原链接跳转与悬停效果）；`zhangPcInjectHeaderExtras()` 按参考照片补齐顶栏右侧「游戏 / 设置（下拉菜单）/ 日间模式 / 发微博 / 无障碍」，设置菜单含账号设置、V认证、会员中心、账号安全、隐私设置、消息设置、屏蔽设置、使用偏好、意见反馈、帮助中心、退出，支持点击外部与 ESC 关闭；登录态切换后自动重新注入并同步用户头像；`zhangPcHeaderAvatar` 头衔兜底图统一为 `images/real/*.jpg`。`zhang_pc.css` 新增第二十九节样式与 ≤1366 / ≤1160 响应式收起规则。
 - 人工修改：1440 与 1280 宽截图核对头像圆形裁剪、按钮顺序与间距，均无溢出；浏览器实测头像点击跳转 profile.html、设置菜单 11 项展开/关闭正常、控制台无报错。
+
+## 记录 26
+
+- 时间：2026-12-10
+- 大模型：Glm.5.3.flash
+- 提示词全文：
+
+> 在当前项目根目录创建 AGENTS.md，写入以下规则。
+> ## 项目结构与技术栈
+> - 前端：frontend/ 目录
+>   - 原生 HTML、CSS、JavaScript，禁止使用任何第三方库、框架、CDN 链接
+>   - 目录结构：frontend/ 下建 css/、js/、fonts/、images/ 子目录；fonts/ 存放 iconfont 图标文件（如果有）
+> - 后端：backend/ 目录，Node.js + Express，RESTful+MVC 风格，所有接口以 /api/ 为前缀，端口固定为 521，并以 express.static 托管 frontend/ 目录；后端支持所有跨域访问。
+> - 后端依赖安装：优先 cnpm i 包名；失败或超时则使用 npm i 包名
+> - 数据库：MySQL（用户名 root、密码：******，按安全要求脱敏）
+> - 数据库凭据写入 backend/.env（变量名：DB_USER、DB_PASSWORD、DB_HOST、DB_NAME），不得出现在代码或 AGENTS.md 中；.env 同时加入 .gitignore
+> - 根据后端的要求自行建立和修改数据库表，每张表建立后，插入至少 8 条有真实业务意义的测试数据
+> ## 命名与注释
+> - CSS 类名、JS 变量名、JS 函数名、数据库表名（及字段相关命名）一律以 zhang_ 开头
+> - 每个文件头部包含注释块：姓名：【张海玉】 | 学号：【24001010521】 | 时间：2026.11.30 | 大模型：{Glm.5.3.flash}
+> ## 记录文件（一律追加写入，禁止覆盖已有内容）
+> - zhang_prompt.md（项目根目录）：每次向 AI 发出开发指令后，追加记录：时间 | 提示词全文 | 大模型名称
+> - backend/zhang_interface.md：每次创建或修改接口后，追加：接口路径 | HTTP 方法 | 请求参数（含示例）| 响应格式（含 JSON 示例）| 修改时间
+> - backend/zhang_database.md：每次建表、改表或插入数据后，按执行顺序追加对应 SQL 语句（含测试数据的 INSERT），要求仅凭此文件即可在新机器上完整重建数据库
+> - 统一 JSON 响应格式：{ "code": 0, "msg": "提示信息", "data": {...} }，code=0 表示成功，非 0 表示失败
+> ## 前端约定
+> - 服务器返回的数据和错误信息输出到浏览器控制台（console.log / console.error）；
+> - 新建 HTML 页面后，在 frontend/index.html 中追加超链接入口；文件名包含 detail 的页面除外
+
+- AI 产出：按规则核对项目并更新根目录 AGENTS.md——将过时的「1180px 居中、不做响应式适配」修正为「内容区最大宽度 1440px 三栏、1280 / 1100 断点逐级收窄或隐藏右栏」；允许的本地资源由「ECharts、Swiper、animate.css、iconfont」更新为「ECharts、animate.css、iconfont、RemixIcon」并注明 Swiper 已移除；新增「图片、视频等素材统一本地化、禁止外链」规则。
+- 人工核对：12 个前台页面均已在 index.html 中有超链接入口（detail 类除外）；除第三方字体样式 iconfont.css / remixicon.css 外，全部 HTML / CSS / JS 文件头部均含姓名、学号、时间与大模型注释；.env 仅含 DB_USER、DB_PASSWORD、DB_HOST、DB_NAME、PORT 与 AI 配置且已被 .gitignore 忽略；后端已设置 Access-Control-Allow-Origin:*，接口统一 /api 前缀与 {code,msg,data} 响应；zhang_user 13 条、zhang_weibo 18 条、zhang_comment 24 条测试数据，zhang_token 为登录时动态写入的会话表，不预置测试数据。
+
+## 记录 27
+
+- 时间：2026-12-10
+- 大模型：Glm.5.3.flash
+- 提示词全文：
+
+> 1 — 单项 0.5～2 分扣分风险 5.`zhang_token` 表 0 条测试数据 （user 13 / weibo 18 / comment 24 均达标）→ 评分项 15 每表扣 1 分。
+> 6. 仓库中跟踪了中文文件名`微博网站项目说明.docx` → 评分项 2 扣 1 分，且属"无关文件"风险。
+> 7. README「六、Git 仓库地址」仍为"待发布后填写"，附录 B 要求写入发布链接。
+> 8. 报告写"共 25 条记录"，实际为 26 条 ，记录与代码不一致。
+> 9. 报告未标注动画的触发条件、时长与缓动方式 → 评分项 9 每项 0.5 分。
+> 10. 报告未单列 LLM 的调用目的/实现方式/效果与运行截图 → 评分项 14 说明不全。
+> 11. 后台只有`admin-login.html` ，无管理员注册页 → 评分项 12"后台实现登录注册"表述存在 0.5～1 分风险。
+> P2 — 轻微风险 12.`weibo-pc.html` 为遗留页面、无页脚且被首页导航链接，存在"结构残缺/无关文件"风险。
+> 13. 3 条早期 commit 无`feat/fix` 前缀（29 条中其余均规范）。
+> 14. 报告 2.1.6"其他页面"放了热搜/视频/私信截图，未放 AI 文案页运行截图。完善上面未完善的内容
+
+- AI 产出：为 zhang_token 补充 8 条令牌测试数据（SQL 种子、数据库文档、实际库同步，现共 30 条）；`git mv` 将《微博网站项目说明.docx》重命名为 `docs/project_description.docx`；README 第六节写入 GitHub 与 Gitee 地址；报告修正为 26 条记录，新增 1.6 动画设计说明（触发条件、时长、缓动）与 1.7 LLM 调用说明，并在 2.1.6 补入 AI 文案页运行截图；后台登录页新增注册入口链接；复核 weibo-pc.html 已含页脚（`zhang_pc-footer`），无需修改。
+- 说明：3 条早期提交无前缀属于已发布历史，改写需重写历史并强制推送，故保留现状；重新导出数据库 SQL（含 token 数据）到作业根目录。
