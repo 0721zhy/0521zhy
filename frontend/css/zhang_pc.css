@@ -4575,3 +4575,43 @@ body.zhang_app::-webkit-scrollbar-thumb:hover {
     display: none;
   }
 }
+
+/* 详情页窄屏适配: 760 + 400 两栏在 1240px 以下会超出视口, 评论区右侧被裁切;
+   1240~901px 压缩正文宽度并保留评论侧栏, 900px 以下评论下沉为单栏 */
+@media (max-width: 1240px) and (min-width: 901px) {
+  .zhang_pc-detail {
+    gap: 16px;
+    max-width: none;
+  }
+
+  .zhang_pc-detail__main {
+    width: auto;
+    flex: 1 1 auto;
+  }
+
+  .zhang_pc-detail__aside {
+    width: 360px;
+    flex: 0 0 360px;
+  }
+
+  .zhang_pc-detail__aside .zhang_comment-sec {
+    max-height: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .zhang_pc-detail {
+    flex-direction: column;
+    gap: 16px;
+    max-width: none;
+  }
+
+  .zhang_pc-detail__main,
+  .zhang_pc-detail__aside {
+    width: 100%;
+  }
+
+  .zhang_pc-detail__aside .zhang_comment-sec {
+    max-height: none;
+  }
+}
